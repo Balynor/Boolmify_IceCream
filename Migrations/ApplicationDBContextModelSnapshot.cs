@@ -719,6 +719,9 @@ namespace Boolmify.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int>("Stock")
+                        .HasColumnType("int");
+
                     b.HasKey("ProductAddOnId");
 
                     b.ToTable("ProductAddOns");

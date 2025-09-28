@@ -1,5 +1,6 @@
     using AutoMapper;
     using Boolmify.Dtos.Account;
+    using Boolmify.Dtos.AddOn;
     using Boolmify.Dtos.BannerDto;
     using Boolmify.Dtos.Cart;
     using Boolmify.Dtos.Category;
@@ -20,6 +21,11 @@
     {
         public MappingProfile()
         {
+            
+            // addonproduct
+            CreateMap<ProductAddOn, ProductAddOnDto>().ReverseMap();
+            CreateMap<CreateProductAddOnDto, ProductAddOn>();
+            CreateMap<UpdateProductAddOnDto, ProductAddOn>();
               // Account / User
             CreateMap<AppUser, UserDto>().ReverseMap();
             CreateMap<CreateUserDto, AppUser>();

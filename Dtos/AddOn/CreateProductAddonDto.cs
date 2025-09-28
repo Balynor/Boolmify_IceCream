@@ -2,7 +2,7 @@
 
     namespace Boolmify.Dtos.AddOn;
 
-    public class CreateProductAddonDto
+    public class CreateProductAddOnDto
     {
         [Required]
         [StringLength(100)]
@@ -10,5 +10,7 @@
         [Required]
         [Range(0.0 , double.MaxValue , ErrorMessage = "Price must be a positive value.")]
         public decimal  Price { get; set; }
+        [Range(0, int.MaxValue)]
+        public int  Stock { get; set; } 
         
     }

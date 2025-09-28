@@ -12,6 +12,8 @@
         [Range(0, double.MaxValue)]
         [Column(TypeName = "decimal(8, 2)")]
         public decimal Price { get; set; }
+        [Range(0, int.MaxValue)]
+        public int Stock { get; set; } = 0;
 
         public virtual List<OrderItemAddOn>  OrderItemsAddOns { get; set; }  = new();
 
@@ -19,6 +21,6 @@
         
         public virtual List<ProductAddOnMap> ProductAddOnMaps { get; set; } = new();
 
-
+        
 
     }

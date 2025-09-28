@@ -77,7 +77,7 @@
                                 
                             }).ToList(),
                             
-                            AddOns = p.AddOns.Select(a=>new ProductAddonDto
+                            AddOns = p.AddOns.Select(a=>new ProductAddOnDto
                             {
                                 ProductAddOnId = a.ProductAddOnId,
                                 Price = a.ProductAddOn.Price,
@@ -151,7 +151,7 @@
                     IconUrl = po.Occasion.IconUrl
                 }).ToList(),
 
-                AddOns = product.AddOns.Select(a => new ProductAddonDto
+                AddOns = product.AddOns.Select(a => new ProductAddOnDto
                 {
                     ProductAddOnId = a.ProductAddOnId,
                     ProductAddOnsName = a.ProductAddOn.ProductAddOnsName,

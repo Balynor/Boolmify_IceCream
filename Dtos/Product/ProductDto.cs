@@ -22,6 +22,6 @@
         public List<CommentDto> Comments { get; set; } = new ();
         public List<ReviewDto> Reviews { get; set; } = new();
         public  List<ProductOccasionDto> ProductOccasions { get; set; } = new(); 
-        public List<ProductAddonDto> AddOns { get; set; } = new();
+        public List<ProductAddOnDto> AddOns { get; set; } = new();
         public DateTime  CreatedAt { get; set; } 
     }
