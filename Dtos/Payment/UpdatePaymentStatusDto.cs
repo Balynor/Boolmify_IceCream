@@ -5,7 +5,7 @@
     public class UpdatePaymentStatusDto
     {
         [Required]
-        public int  paymentId { get; set; }
+        public int  PaymentId { get; set; }
         [Required]
         public string  Status { get; set; } =  default!;
     }

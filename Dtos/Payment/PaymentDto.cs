@@ -4,10 +4,9 @@
     {
         public int  PaymentId { get; set; }
         public int  OrderId { get; set; }
-
         public decimal  Amount { get; set; }
-        public string Method { get; set; } = default!;
         public string  Status { get; set; } =  default!;
-
-        public DateTime  PaidAt { get; set; }
+        
+        public string? GatewayMessage { get; set; }
+        public DateTime?  PaidAt { get; set; }
     }

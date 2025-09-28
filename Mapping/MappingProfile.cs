@@ -114,10 +114,19 @@
             CreateMap<CreateOccasionDto, Occasion>();
             CreateMap<UpdateOccasionDto, Occasion>();
 
-            // Payment
-            CreateMap<Payment, PaymentDto>().ReverseMap();
-            CreateMap<CraetePaymentDto, Payment>();
-            CreateMap<UpdatePaymentStatusDto, Payment>();
+            // Payment → PaymentDto
+            CreateMap<Payment, PaymentDto>()
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()))
+                .ForMember(dest => dest.PaidAt, opt => opt.MapFrom(src => src.PaidAt))
+                .ForMember(dest => dest.GatewayMessage, opt => opt.MapFrom(src => src.GatewayMessage));
+
+            // CreatePaymentDto → Payment
+            CreateMap<CreatePaymentDto, Payment>();
+
+            // UpdatePaymentStatusDto → Payment
+            CreateMap<UpdatePaymentStatusDto, Payment>()
+                .ForMember(dest => dest.Status, opt
+                    => opt.MapFrom(src => Enum.Parse<PaymentStatus>(src.Status, true)));
         }
     }
     

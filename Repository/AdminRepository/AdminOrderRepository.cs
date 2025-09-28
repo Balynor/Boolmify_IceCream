@@ -59,7 +59,6 @@
                 {
                     PaymentId = p.PaymentId,
                     Amount = p.Amount,
-                    Method = p.Method.ToString(),
                     Status = p.Status.ToString(),
                     PaidAt = p.PaidAt
                 }).ToList(),
@@ -199,7 +198,6 @@
             PaymentId = p.PaymentId,
             OrderId = p.OrderId,
             Amount = p.Amount,
-            Method = p.Method.ToString(),
             Status = p.Status.ToString(),
             PaidAt = p.PaidAt
         }).ToList(),
