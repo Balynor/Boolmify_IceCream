@@ -641,20 +641,21 @@ namespace Boolmify.Migrations
                     b.Property<DateTime>("CreateAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("Method")
-                        .HasColumnType("int");
+                    b.Property<string>("GatewayMessage")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("PaidAt")
+                    b.Property<DateTime?>("PaidAt")
                         .HasColumnType("datetime2");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<string>("TransactionId")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("PaymentId");
 
@@ -682,9 +683,6 @@ namespace Boolmify.Migrations
 
                     b.Property<decimal?>("DiscountPrice")
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("ImageUrl")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
@@ -752,6 +750,38 @@ namespace Boolmify.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ProductAddOnMaps");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.ProductImage", b =>
+                {
+                    b.Property<int>("ProductImageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductImageId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsPrimary")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("ProductImageId");
+
+                    b.HasIndex("ProductId", "SortOrder");
+
+                    b.ToTable("ProductImages");
                 });
 
             modelBuilder.Entity("Boolmify.Models.ProductOccasion", b =>
@@ -1257,6 +1287,17 @@ namespace Boolmify.Migrations
                     b.Navigation("ProductAddOn");
                 });
 
+            modelBuilder.Entity("Boolmify.Models.ProductImage", b =>
+                {
+                    b.HasOne("Boolmify.Models.Product", "Product")
+                        .WithMany("Images")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Boolmify.Models.ProductOccasion", b =>
                 {
                     b.HasOne("Boolmify.Models.Occasion", "Occasion")
@@ -1464,6 +1505,8 @@ namespace Boolmify.Migrations
                     b.Navigation("AddOns");
 
                     b.Navigation("Comments");
+
+                    b.Navigation("Images");
 
                     b.Navigation("ProductOccasions");
 

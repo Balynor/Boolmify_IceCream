@@ -21,5 +21,6 @@
         
         public List<int>? AddOnIds { get; set; }
         
+        public List<UpdateProductImageDto>? Images { get; set; }
         public List<int>? OccasionIds { get; set; } 
     }

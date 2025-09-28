@@ -127,6 +127,12 @@
             CreateMap<UpdatePaymentStatusDto, Payment>()
                 .ForMember(dest => dest.Status, opt
                     => opt.MapFrom(src => Enum.Parse<PaymentStatus>(src.Status, true)));
+            
+            //productImage
+            CreateMap<ProductImage, ProductImageDto>().ReverseMap();
+            CreateMap<CreateProductImageDto, ProductImage>();
+            CreateMap<UpdateProductImageDto, ProductImage>()
+                .ForAllMembers(opt => opt.Condition((src, dest, srcMember) => srcMember != null));
         }
     }
     

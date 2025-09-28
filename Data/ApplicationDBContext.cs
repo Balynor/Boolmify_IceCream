@@ -74,9 +74,20 @@
                     CreateAt = new DateTime(2025, 01, 04)
                 }
             );
-            
-            
-            
+            //productImage
+            builder.Entity<ProductImage>(cfg =>
+            {
+                cfg.HasKey(pi => pi.ProductImageId);
+                cfg.Property(pi => pi.ImageUrl).IsRequired().HasMaxLength(500);
+
+                cfg.HasOne(pi => pi.Product)
+                    .WithMany(p => p.Images)
+                    .HasForeignKey(pi => pi.ProductId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                cfg.HasIndex(pi => new { pi.ProductId, pi.SortOrder });
+
+            });
             //Rfresh Token 
 
             builder.Entity<RefreshToken>().HasOne(rt => rt.User).WithMany(u => u.RefreshTokens)
@@ -232,6 +243,7 @@
         public DbSet<OrderItemAddOn> OrderItemAddOns { get; set; } = default!;
 
         // Product
+        public DbSet<ProductImage> ProductImages { get; set; } = default!;
         public DbSet<Product> Products { get; set; } = default!;
         public DbSet<ProductAddOn> ProductAddOns { get; set; } = default!;
         public DbSet<ProductAddOnMap> ProductAddOnMaps { get; set; } = default!;

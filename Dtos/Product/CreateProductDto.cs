@@ -32,5 +32,6 @@
         
         public List<int> AddOnIds { get; set; } = new();
         
+        public List<CreateProductImageDto>? Images { get; set; }
         public List<int> OccasionIds { get; set; } = new();
     }

@@ -9,15 +9,16 @@
 
     namespace Boolmify.Repository.AdminRepository;
 
-    public class AdminProductRepository:IAdminProductService
+    public class AdminProductRepository : IAdminProductService
     {
-        
+
         private readonly ApplicationDBContext _Context;
 
         public AdminProductRepository(ApplicationDBContext context)
         {
-            _Context=context;
+            _Context = context;
         }
+
         public async Task<IEnumerable<ProductDto>> GetAllAsync(string? search, int pageNumber, int pageSize)
         {
             var query = _Context.Products
@@ -27,8 +28,8 @@
                 .Include(p => p.ProductOccasions).ThenInclude(po => po.Occasion)
                 .Include(p => p.AddOns).ThenInclude(pa => pa.ProductAddOn)
                 .AsQueryable();
-            if (!string.IsNullOrEmpty(search)) 
-                query = query.Where(q=>q.ProductName.Contains(search));
+            if (!string.IsNullOrEmpty(search))
+                query = query.Where(q => q.ProductName.Contains(search));
             var product = await query.OrderByDescending(q => q.CreatedAt).Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize).Select(p => new ProductDto
                 {
@@ -41,7 +42,13 @@
                     CategoryId = p.CategoryId,
                     Sku = p.Sku,
                     Slug = p.Slug,
-                    ImageUrl = p.ImageUrl,
+                    Images = p.Images.OrderBy(i => i.SortOrder).Select(i => new ProductImageDto
+                    {
+                        ProductImageId = i.ProductImageId,
+                        ImageUrl = i.ImageUrl,
+                        IsPrimary = i.IsPrimary,
+                        SortOrder = i.SortOrder
+                    }).ToList(),
                     DiscountPrice = p.DiscountPrice,
                     IsActive = p.IsActive,
                     Comments = p.Comments.Select(c => new CommentDto
@@ -63,32 +70,32 @@
                         }).ToList(),
 
                     }).ToList(),
-                            Reviews = p.Reviews.Select(r=>new ReviewDto
-                            {
-                                ReviewId = r.ReviewId,
-                                Rating = r.Rating,
-                                Comment = r.Comment
-                            }).ToList(),
-                            ProductOccasions = p.ProductOccasions.Select(po=>new ProductOccasionDto
-                            {
-                                OccasionId = po.OccasionId,
-                                Name = po.Occasion.Name,
-                                IconUrl = po.Occasion.IconUrl,
-                                
-                            }).ToList(),
-                            
-                            AddOns = p.AddOns.Select(a=>new ProductAddOnDto
-                            {
-                                ProductAddOnId = a.ProductAddOnId,
-                                Price = a.ProductAddOn.Price,
-                                ProductAddOnsName = a.ProductAddOn.ProductAddOnsName
-                                
-                                
-                            }).ToList(),
+                    Reviews = p.Reviews.Select(r => new ReviewDto
+                    {
+                        ReviewId = r.ReviewId,
+                        Rating = r.Rating,
+                        Comment = r.Comment
+                    }).ToList(),
+                    ProductOccasions = p.ProductOccasions.Select(po => new ProductOccasionDto
+                    {
+                        OccasionId = po.OccasionId,
+                        Name = po.Occasion.Name,
+                        IconUrl = po.Occasion.IconUrl,
+
+                    }).ToList(),
+
+                    AddOns = p.AddOns.Select(a => new ProductAddOnDto
+                    {
+                        ProductAddOnId = a.ProductAddOnId,
+                        Price = a.ProductAddOn.Price,
+                        ProductAddOnsName = a.ProductAddOn.ProductAddOnsName
+
+
+                    }).ToList(),
 
 
                 }).ToListAsync();
-            
+
             return product;
         }
 
@@ -101,8 +108,8 @@
                 .Include(p => p.ProductOccasions)
                 .ThenInclude(po => po.Occasion)
                 .Include(p => p.AddOns).ThenInclude(pa => pa.ProductAddOn)
-                .FirstOrDefaultAsync(p=>p.ProductId == id);
-            if(product==null) return null;
+                .FirstOrDefaultAsync(p => p.ProductId == id);
+            if (product == null) return null;
             return new ProductDto
             {
                 ProductId = product.ProductId,
@@ -114,7 +121,13 @@
                 CategoryId = product.CategoryId,
                 Sku = product.Sku,
                 Slug = product.Slug,
-                ImageUrl = product.ImageUrl,
+                Images = product.Images.OrderBy(i => i.SortOrder).Select(i => new ProductImageDto
+                {
+                    ProductImageId = i.ProductImageId,
+                    ImageUrl = i.ImageUrl,
+                    IsPrimary = i.IsPrimary,
+                    SortOrder = i.SortOrder
+                }).ToList(),
                 DiscountPrice = product.DiscountPrice,
                 IsActive = product.IsActive,
 
@@ -173,13 +186,14 @@
                 Sku = dto.Sku,
                 Slug = dto.Slug,
                 Description = dto.Description,
-                ImageUrl = dto.ImageUrl,
                 DiscountPrice = dto.DiscountPrice,
                 IsActive = dto.IsActive,
-
             };
+
             _Context.Products.Add(product);
             await _Context.SaveChangesAsync();
+
+            // ✅ ذخیره مناسبت‌ها
             if (dto.OccasionIds != null && dto.OccasionIds.Any())
             {
                 foreach (var occId in dto.OccasionIds)
@@ -192,6 +206,7 @@
                 }
             }
 
+            // ✅ ذخیره AddOnها
             if (dto.AddOnIds != null && dto.AddOnIds.Any())
             {
                 foreach (var addOnId in dto.AddOnIds)
@@ -203,22 +218,38 @@
                     });
                 }
             }
+
+            // ✅ ذخیره تصاویر
+            if (dto.Images != null && dto.Images.Any())
+            {
+                int order = 0;
+                foreach (var img in dto.Images)
+                {
+                    _Context.ProductImages.Add(new ProductImage
+                    {
+                        ProductId = product.ProductId,
+                        ImageUrl = img.ImageUrl,
+                        IsPrimary = img.IsPrimary,
+                        SortOrder = order++
+                    });
+                }
+            }
+
             await _Context.SaveChangesAsync();
-            
+
             return await GetByIdAsync(product.ProductId) ?? throw new Exception("Product creation failed");
         }
 
-        public async Task<ProductDto> UpdateAsync(int id ,UpdateProductDto dto)
+        public async Task<ProductDto> UpdateAsync(int id, UpdateProductDto dto)
         {
-            var product = await _Context.Products.Include(p=>p.ProductOccasions)
-                .Include(p=>p.AddOns).FirstOrDefaultAsync(p=>p.ProductId == id);
+            var product = await _Context.Products.Include(p => p.ProductOccasions)
+                .Include(p => p.AddOns).FirstOrDefaultAsync(p => p.ProductId == id);
             if (product == null) return null;
-            
-            if (dto.CategoryId.HasValue)  product.CategoryId = dto.CategoryId.Value;
-            if (!string.IsNullOrWhiteSpace(dto.Sku))  product.Sku = dto.Sku;
-            if (!string.IsNullOrWhiteSpace(dto.Slug))  product.Slug = dto.Slug;
-            if (!string.IsNullOrWhiteSpace(dto.Description))  product.Description = dto.Description;
-            if (!string.IsNullOrWhiteSpace(dto.ImageUrl))  product.ImageUrl = dto.ImageUrl;
+
+            if (dto.CategoryId.HasValue) product.CategoryId = dto.CategoryId.Value;
+            if (!string.IsNullOrWhiteSpace(dto.Sku)) product.Sku = dto.Sku;
+            if (!string.IsNullOrWhiteSpace(dto.Slug)) product.Slug = dto.Slug;
+            if (!string.IsNullOrWhiteSpace(dto.Description)) product.Description = dto.Description;
             if (!string.IsNullOrWhiteSpace(dto.ProductName)) product.ProductName = dto.ProductName;
             if (dto.DiscountPrice.HasValue) product.DiscountPrice = dto.DiscountPrice.Value;
             if (dto.IsActive.HasValue) product.IsActive = dto.IsActive.Value;
@@ -236,7 +267,7 @@
                         OccasionId = occid
                     });
                 }
-                
+
             }
 
             if (dto.AddOnIds != null)
@@ -249,14 +280,35 @@
                         ProductId = product.ProductId,
                         ProductAddOnId = addOnId
                     });
-                    
+
                 }
             }
+
+            if (dto.Images != null)
+            {
+                // حذف تصاویر قدیمی
+                _Context.ProductImages.RemoveRange(product.Images);
+
+                // اضافه کردن تصاویر جدید
+                int order = 0;
+                foreach (var img in dto.Images)
+                {
+                    _Context.ProductImages.Add(new ProductImage
+                    {
+                        ProductId = product.ProductId,
+                        ImageUrl = img.ImageUrl,
+                        IsPrimary = img.IsPrimary,
+                        SortOrder = order++
+                    });
+                }
+            }
+
             await _Context.SaveChangesAsync();
             return await GetByIdAsync(product.ProductId);
+            
+            
         }
-
-        public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id)
         {
             var product = await _Context.Products.Include(p => p.ProductOccasions).Include(p => p.AddOns)
                 .FirstOrDefaultAsync(p => p.ProductId == id);

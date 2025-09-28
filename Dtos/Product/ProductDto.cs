@@ -14,7 +14,6 @@
         public string? Slug { get; set; }
         public string? Sku { get; set; }
         public string? Description { get; set; }
-        public string? ImageUrl { get; set; }
         public decimal Price { get; set; }
         public decimal?  DiscountPrice { get; set; }
         public int StockQuantity { get; set; } = 0;
@@ -23,5 +22,8 @@
         public List<ReviewDto> Reviews { get; set; } = new();
         public  List<ProductOccasionDto> ProductOccasions { get; set; } = new(); 
         public List<ProductAddOnDto> AddOns { get; set; } = new();
+        
+        public List<ProductImageDto> Images { get; set; } = new();
+        
         public DateTime  CreatedAt { get; set; } 
     }
