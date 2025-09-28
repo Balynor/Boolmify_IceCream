@@ -5,7 +5,7 @@
     
     namespace Boolmify.Controllers;
     [ApiController]
-    [Route("Api/Admin/Banner")]
+    [Route("api/admin/[controller]")]
     [Authorize(Roles = "Admin")]
     public class AdminBannerController:ControllerBase
     {
@@ -57,7 +57,7 @@
 
         }
         
-        [HttpDelete("{id}")]
+        [HttpDelete("Delete/{id}")]
         public async Task<IActionResult> DeleteBannerAsync(int id)
         {
             var deleted = await _bannerService.DeleteBannerAsync(id);

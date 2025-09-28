@@ -7,7 +7,7 @@
 
     namespace Boolmify.Controllers;
         [ApiController]
-        [Route("Api/Admin/Ticket")]
+        [Route("api/admin/[controller]")]
         [Authorize(Roles = "Admin")]
     public class AdminTicketController: ControllerBase
     {

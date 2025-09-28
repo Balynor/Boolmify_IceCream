@@ -8,7 +8,7 @@
 
     namespace Boolmify.Controllers;
     [ApiController]
-    [Route("Api/Admin/FAQ")]
+    [Route("api/admin/[controller]")]
     [Authorize(Roles = "Admin")]
     public class AdminFAQController: ControllerBase
     {

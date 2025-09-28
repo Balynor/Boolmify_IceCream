@@ -11,6 +11,10 @@
         public string RecipientName { get; set; } = default!;
         public string RecipientPhone { get; set; } = default!;
         public string RecipientAddress { get; set; } = default!;
+        
+        public string? Description { get; set; }
+        public string? GiftMessage { get; set; }
+        public string? GiftFrom { get; set; }
 
         public DateTime DeliveryDate { get; set; }
         public string Status { get; set; } = default!;

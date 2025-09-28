@@ -8,8 +8,8 @@
     using Microsoft.EntityFrameworkCore;
 
     namespace Boolmify.Controllers;
-[Route("Api/Account")]
 [ApiController]
+[Route("Api/[Controller]")]
     public class AccountController: ControllerBase
     {
         private readonly UserManager<AppUser> _userManager;

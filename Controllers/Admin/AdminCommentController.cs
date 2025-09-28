@@ -6,7 +6,7 @@
 
     namespace Boolmify.Controllers;
     [ApiController]
-    [Route("Api/Admin/Comments")]
+    [Route("api/admin/[controller]")]
     [Authorize(Roles = "Admin")]
     public class AdminCommentController: ControllerBase
     {

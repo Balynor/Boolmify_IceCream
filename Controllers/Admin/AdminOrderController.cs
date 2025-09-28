@@ -5,7 +5,7 @@
 
     namespace Boolmify.Controllers;
         [ApiController]
-        [Route("Api/Admin/Order")]
+        [Route("api/admin/[controller]")]
         [Authorize(Roles = "Admin")]
     public class AdminOrderController: ControllerBase
     {
