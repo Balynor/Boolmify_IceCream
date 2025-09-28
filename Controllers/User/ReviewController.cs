@@ -7,7 +7,7 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/Reviews")]
+    [Route("Api/[controller]")]
     
     public class ReviewController: ControllerBase
     {
@@ -20,7 +20,7 @@
         private int GetUserId() =>
             int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-        [HttpPost("AddReview")]
+        [HttpPost]
         public async Task<ActionResult<ReviewDto>> AddReview([FromBody] CreateReviewDto dto)
         {
             var  userId = GetUserId();
@@ -28,7 +28,7 @@
             return Ok(review);
         }
         [AllowAnonymous]
-        [HttpGet("GetReviews/{id}")]
+        [HttpGet("{id}" ,  Name = "GetReviews")]
         public async Task<ActionResult<IEnumerable<ReviewDto>>> GetAllReviews(int id)
         {
             var reviews = await _reviewService.GetReviewsForProductAsync(id);
@@ -53,9 +53,9 @@
             if(!success) return NotFound("Review not found or not Yours");
             return NoContent();
         }
-
-        [AllowAnonymous]
-        [HttpGet("GetAllReviews")]
+        
+        [HttpGet("GetAllreviews")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetAllReviews([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
             var reviews =await _reviewService.GetAllReviewsAsync(pageNumber, pageSize);

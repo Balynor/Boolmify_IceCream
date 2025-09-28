@@ -16,7 +16,7 @@
             _couponService = couponService;   
         }
 
-        [HttpGet("GetAll")]
+        [HttpGet]
         public async Task<ActionResult<IEnumerable<CouponDto>>> GetAllCouponsAsync([FromQuery] string? search = null,
             int pageNumber = 1, int pageSize = 10)
         {
@@ -24,7 +24,7 @@
             return Ok(coupons);
         }
 
-        [HttpGet("GetById/{id}")]
+        [HttpGet("{id}", Name = "GetCouponById")]
         public async Task<ActionResult<CouponDto>> GetById(int id)
         {
             var coupon = await _couponService.GetByIdAsync(id);
@@ -32,14 +32,14 @@
             return Ok(coupon);
         }
 
-        [HttpPost("Create")]
+        [HttpPost]
         public async Task<ActionResult<CouponDto>> CreateCouponAsync([FromBody] CreateCouponDto dto)
         {
                 var coupon = await _couponService.CreateAsync(dto);
                 return Ok(coupon);
         }
 
-        [HttpPut("Update/{id}")]
+        [HttpPut("{id}")]
         public async Task<ActionResult> UpdateCouponAsync(int id , [FromBody] UpdateCouponDto dto)
         {
             if (id != dto.CouponId)  return BadRequest("ID mismatch");
@@ -57,7 +57,7 @@
              return NoContent();
         }
 
-        [HttpPatch("Toggle/Active/{id}")]
+        [HttpPatch("{id}/toggle")]
         public async Task<ActionResult> ToggleActive(int id)
         {
             var result = await _couponService.ToggleActiveAsync(id);

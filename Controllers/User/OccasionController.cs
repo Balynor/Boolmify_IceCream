@@ -4,20 +4,20 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/User/Occasion")]
+    [Route("Api/[controller]")]
     public class OccasionController:ControllerBase
     {
-        private readonly ICategoryService _categoryService;
+        private readonly IOccasionService _occasionService;
 
-        public OccasionController(ICategoryService categoryService)
+        public OccasionController(IOccasionService occasionService)
         {
-            _categoryService = categoryService;
+            _occasionService = occasionService;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllCategoriesAsync()
         {
-            var resualt = await _categoryService.GetAllCategoriesAsync();
+            var resualt = await _occasionService.GetOccasionsAsync();
             return Ok(resualt);
             
         }

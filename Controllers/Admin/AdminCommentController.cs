@@ -16,14 +16,14 @@
         {
          _commentService = commentService;
         }
-        [HttpGet("GetAllComments")]
+        [HttpGet]
         public async Task<IActionResult> GetAllCommentsAsync([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
             var comment = _commentService.GetAllCommentsAsync(pageNumber, pageSize);
             return Ok(comment);
         }
 
-        [HttpPut("UpdateComment")]
+        [HttpPut]
         public async Task<IActionResult> UpdateCommentAsync([FromBody] UpdateCommentDto dto)
         {
            var updated =await _commentService.UpdateCommentAsync(dto);
@@ -31,7 +31,7 @@
            return Ok(updated);
         }
 
-        [HttpDelete("DeleteComment")]
+        [HttpDelete("{commentId}")]
         public async Task<IActionResult> DeleteCommentAsync(int commentId)
         {
            var success = await _commentService.DeleteCommentAsync(commentId);

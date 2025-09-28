@@ -17,14 +17,14 @@
             _reviewService = reviewService;
         }
 
-        [HttpGet("GetAll")]
+        [HttpGet]
         public async Task<IActionResult> GetAllReviewsAsync()
         {
             var reviews = await _reviewService.GetAllReviewsAsync();
             return Ok(reviews); 
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id}",  Name = "GetReviewById")]
         public async Task<IActionResult> GetReviewAsync(int reviewId)
         {
             var  review = await _reviewService.GetReviewAsync(reviewId);
@@ -32,7 +32,7 @@
             return Ok(review);
         }
        
-        [HttpPost("AddReview")]
+        [HttpPost]
         public async Task<IActionResult> CreateReviewAsync([FromBody] CreateReviewDto dto)
         {
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);

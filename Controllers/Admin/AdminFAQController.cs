@@ -19,7 +19,7 @@
             _FAQService = FAQService;
         }
 
-        [HttpGet("GetAll")]
+        [HttpGet]
         public async Task<ActionResult<IEnumerable<FAQDto>>> GetAllFAQsAsync([FromQuery] string? search , [FromQuery] int pageNumbe = 1, [FromQuery] int pageSize = 10 )
         {
             var  result = await _FAQService.GetAllAsync(search, pageNumbe, pageSize);
@@ -27,7 +27,7 @@
             return Ok(result);
         }
 
-        [HttpGet("GetById/{id}" , Name = "GetById")]
+        [HttpGet("{id}" , Name = "GetFaqById")]
         public async Task<ActionResult<FAQDto>> GetByIdAsync(int id)
         {
             var faq = await _FAQService.GetByIdAsync(id);
@@ -35,7 +35,7 @@
             return Ok(faq);
         }
 
-        [HttpPost("Create")]
+        [HttpPost]
         public async Task<ActionResult<FAQDto>> CreateFAQAsync( CreateFAQDto dto)
         {
             var faq = await _FAQService.CreateAsync(dto);
@@ -43,7 +43,7 @@
             
         }
 
-        [HttpPut("Update")]
+        [HttpPut("{id}")]
         public async Task<ActionResult<FAQDto>> UpdateFAQAsync(int id , UpdateFAQDto dto)
         {
           if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -60,7 +60,7 @@
             return Ok(faq);
         }
 
-        [HttpPatch("{id}/Toggle/Active")]
+        [HttpPatch("{id}/toggle")]
         public async Task<ActionResult> ToggleActiveAsync(int id)
         {
             var faq = await _FAQService.ToogleActiveAsync(id);

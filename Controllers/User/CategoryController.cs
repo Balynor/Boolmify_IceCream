@@ -1,9 +1,11 @@
     using Boolmify.Interfaces.USerService;
+    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/User/Category")]
+    [Route("api/[controller]")]
+    [AllowAnonymous]
     public class CategoryController:ControllerBase
     {
         private readonly ICategoryService _categoryService;

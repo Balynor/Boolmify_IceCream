@@ -6,8 +6,8 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/USer")]
-    [Authorize(Roles = "User,Admin")]
+    [Route("Api/[controller]")]
+    [Authorize(Roles = "Customer,Admin")]
     public class UserController:ControllerBase
     {
         private readonly IUserService _userService;
@@ -22,7 +22,7 @@
             return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
         }
 
-        [HttpGet("Profile")]
+        [HttpGet]
         public async Task<ActionResult<UserDto>> GetProfile()
         {
             var UserId =  GetUserId();
@@ -31,7 +31,7 @@
             return Ok(profile);
         }
 
-        [HttpPut("Profile")]
+        [HttpPut]
         public async Task<ActionResult<UserDto>> UpdateProfile([FromBody] UpdateUserDto dto)
         {
             var UserId =  GetUserId();
@@ -40,7 +40,7 @@
             return Ok(update);
         }
 
-        [HttpPost("ChangePassword")]
+        [HttpPost("Change_Password")]
         public async Task<ActionResult<bool>> ChangePassword([FromBody] ChangePassDto dto)
         {
             var UserId =  GetUserId();

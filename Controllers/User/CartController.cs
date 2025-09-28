@@ -6,8 +6,8 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("[controller]")]
-    [Authorize("User,Admin")]
+    [Route("api/[controller]")]
+    [Authorize("Customer,Admin")]
     public class CartController: ControllerBase
     {
         private readonly ICartService _cartService;
@@ -31,7 +31,7 @@
             return Ok(cart);
         }
         
-        [HttpPost("AddProduct")]
+        [HttpPost("items")]
         public async Task<IActionResult> AddToCart([FromBody] AddToCartDto dto)
         {
             var userId = GetUserId();
@@ -39,7 +39,7 @@
              return Ok(new { message = "Product added to cart" });
         }
 
-        [HttpPost("Remove/{id}")]
+        [HttpDelete("items/{id}")]
         public async Task<IActionResult> RemoveFromCart([FromRoute] int id)
         {
             var userId = GetUserId();
@@ -47,7 +47,7 @@
             return Ok(new { message = "Product removed from cart" });
         }
 
-        [HttpPut("UpdateQuantity")]
+        [HttpPut(" items/UpdateQuantity")]
         public async Task<IActionResult> UpdateQuantity([FromBody] AddToCartDto dto)
         {
             var userId = GetUserId();

@@ -6,8 +6,8 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/Order")]
-    [Authorize(Roles = "User , Admin")]
+    [Route("Api/[controller]")]
+    [Authorize(Roles = "Customer,Admin")]
     public class OrderController: ControllerBase
     {
         private readonly IOrderService _orderService;
@@ -19,7 +19,7 @@
         private int GetUserId() =>
             int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-        [HttpPost("Checkout")]
+        [HttpPost]
         public async Task<ActionResult<OrderDto>> CreateOrder([FromBody] CreateOrderDto dto)
         {
             var userId = GetUserId();
@@ -28,7 +28,7 @@
             return Ok(order);
         }
 //History
-        [HttpGet("My/Orders")]
+        [HttpGet("{id}" , Name = "GetMyOrderById")]
         public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrderById(int id)
         {
             var userId = GetUserId();
@@ -37,7 +37,7 @@
             return Ok(order);
         }
 
-        [HttpGet("Orders/{id}")]
+        [HttpGet("{id}" ,  Name = "GetOrderById")]
         public async Task<ActionResult<OrderDto>> GetOrderByIdAsync(int id)
         {
             var userId = GetUserId();

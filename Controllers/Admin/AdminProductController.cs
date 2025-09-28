@@ -16,7 +16,7 @@
                 _productService = productService;
             }
 
-            [HttpGet("GetAll")]
+            [HttpGet]
             public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllAsync([FromQuery] string? search = null,
                 int pageNumbe = 1, int pageSize = 10)
             {
@@ -24,7 +24,7 @@
                 return Ok(product);
             }
 
-            [HttpGet("GetById/{id}")]
+            [HttpGet("{id}" ,  Name = "GetProductById")]
             public async Task<ActionResult<ProductDto>> GetByIdAsync(int id)
             {
                 var product = await _productService.GetByIdAsync(id);
@@ -32,14 +32,14 @@
                 return Ok(product);
             }
 
-            [HttpPost("Create")]
+            [HttpPost]
             public async Task<ActionResult<ProductDto>> CreateProductAsync([FromBody] CreateProductDto dto)
             {
                 var product = await _productService.CreateAsync(dto);
                 return CreatedAtRoute("GetById",new {id= product.ProductId} ,  product);
             }
 
-            [HttpPut("Update/{id}")]
+            [HttpPut("{id}")]
             public async Task<ActionResult<ProductDto>> UpdateProductAsync(int id ,[FromBody] UpdateProductDto dto)
             {
                 var update = await _productService.UpdateAsync(id,dto);
@@ -63,7 +63,7 @@
                 return Ok("Product status toggled");
             }
 
-            [HttpPatch("Stock/Set/{id}")]
+            [HttpPatch("{id}/stock/set")]
             public async Task<IActionResult> SetStockAsync(int id, int newquantity)
             {
                 var result = await _productService.SetStockAsync(id, newquantity);
@@ -71,7 +71,7 @@
                 return Ok("Product Stock set");
             }
 
-            [HttpPatch("Stock/AddJust/{id}")]
+            [HttpPatch("{id}/stock/addJust")]
             public async Task<IActionResult> AddjustStockAsync(int id,[FromQuery] int addquantity)
             {
                 var result = await _productService.AddjustStockAsync(id, addquantity);
@@ -79,7 +79,7 @@
                 return Ok("Product Stock added");
             }
 
-            [HttpPatch("Price/{id}")]
+            [HttpPatch("{id}/price")]
             public async Task<IActionResult> SetPriceAsync(int id, Decimal newprice, decimal? discountprice = null)
             {
                 var price = await _productService.UpdatePriceAsync(id, newprice, discountprice);

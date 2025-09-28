@@ -16,14 +16,14 @@
             _orderService = orderService;
         }
 
-        [HttpGet("GetAll")]
+        [HttpGet]
         public async Task<ActionResult<IEnumerable<OrderDto>>> GetAllOrders(int pageNumber = 1, int pageSize = 10, int? userId = null, string? status = null)
         {
             var  orders = await _orderService.GetAllAsync(pageNumber, pageSize, userId, status);
             return Ok(orders);
         }
 
-        [HttpGet("GetById/{id}")]
+        [HttpGet("{id}" , Name = "GetOrderById")]
         public async Task<ActionResult<OrderDto>> GetById(int id)
         {
             var order = await _orderService.GetByIdAsync(id);
@@ -31,7 +31,7 @@
             return Ok(order);
         }
 
-        [HttpPatch("Update/{id}")]
+        [HttpPatch("{id}")]
         public async Task<IActionResult> UpdateStatusOrder(int id ,[FromQuery] string newStatus )
         {
             var updated = await _orderService.UpdateStatusAsync(id, newStatus);

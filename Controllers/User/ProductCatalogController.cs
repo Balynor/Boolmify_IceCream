@@ -7,7 +7,7 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/ProductCatalog")]
+    [Route("Api/[controller]")]
     public class ProductCatalogController: ControllerBase
     {
         private readonly IProductCatalogService _productService;
@@ -30,7 +30,7 @@
             return Ok(product);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id}" , Name = "GetProduct")]
         [AllowAnonymous]
         public async Task<ActionResult<ProductDto>> GetProduct([FromRoute] int id)
         {

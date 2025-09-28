@@ -18,7 +18,7 @@
             _ticketService = ticketService;
         }
 
-        [HttpGet("GetAll")]
+        [HttpGet]
         public async Task<ActionResult<IEnumerable<TicketDto>>> GetAllTicketsAsync([FromQuery]TicketStatus?  status =null,[FromQuery] int? userId = null
                ,  [FromQuery]  string? search = null ,[FromQuery] int pageNumber = 1,[FromQuery] int pageSize = 10)
         {
@@ -26,7 +26,7 @@
             return Ok(tickets);
         }
 
-        [HttpGet("GetById/{id}")]
+        [HttpGet("{id}" , Name = "GetTicketById")]
         public async Task<ActionResult<TicketDto>> GetTicketByIdAsync(int id)
         {
             var Ticket = await _ticketService.GetById(id);
@@ -34,7 +34,7 @@
             return Ok(Ticket);
         }
 
-        [HttpPost("Create")]
+        [HttpPost]
         public async Task<ActionResult<TicketDto>> CreateTicketAsync(int id , [FromBody] CreateTicketDto dto)
         {
             var Ticket = await _ticketService.CreateAsync(dto);
@@ -50,7 +50,7 @@
             return Ok(reply);
         }
 
-        [HttpPut("Update/{id}")]
+        [HttpPut("{id}")]
         public async Task<ActionResult<TicketDto>> UpdateTicketAsync([FromBody]UpdateTicketStatusDto dto)
         {
             var  Ticket = await _ticketService.UpdateAsync(dto);

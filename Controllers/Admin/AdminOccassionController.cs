@@ -16,7 +16,7 @@
                 _occasionService = occasionService;
             }
             
-            [HttpGet("GetAll")]
+            [HttpGet]
             public async Task<ActionResult<IEnumerable<OccasionDto>>> GetAllOccassionsAsync (string? search = null, int pageNumber = 1, int pageSize = 10)
             {
                 var occasions = await _occasionService.GetAllOccasionsAsync(search, pageNumber, pageSize);
@@ -24,7 +24,7 @@
                 
             }
 
-            [HttpGet("GetById/{id}")]
+            [HttpGet("{id}", Name = "GetOccassionById")]
             public async Task<ActionResult<OccasionDto>> GetOccasionByIdAsync(int id)
             {
                 var occasion = await _occasionService.GetByIdAsync(id);
@@ -32,7 +32,7 @@
                 return Ok(occasion);
             }
 
-            [HttpPost("Create")]
+            [HttpPost]
             public async Task<ActionResult<OccasionDto>> CreateOccasionAsync([FromBody]CreateOccasionDto dto)
             {
                 if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -41,7 +41,7 @@
                 return Ok(occasion);
             }
 
-            [HttpPut("Update/{id}")]
+            [HttpPut("{id}")]
             public async Task<ActionResult<OccasionDto>> UpdateOccasionAsync(int id, [FromBody] UpdateOccasionDto dto)
             {
                 var updated = await _occasionService.UpdateAsync(id,dto);
@@ -49,7 +49,7 @@
                 return Ok(updated);
             }
 
-            [HttpPatch("Toggle/Active/{id}")]
+            [HttpPatch("{id}/toggle")]
             public async Task<ActionResult<OccasionDto>> ToggleActiveOccasionAsync(int id)
             {
                 var occasion = await _occasionService.ToggleActiveAsync(id);

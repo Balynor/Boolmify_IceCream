@@ -6,7 +6,7 @@
 
     namespace Boolmify.Controllers.User;
         [ApiController]
-        [Route("Api/User/Comments")]
+        [Route("api/[controller]")]
     public class CommentController: ControllerBase
     {
         private readonly ICommentService _commentService;

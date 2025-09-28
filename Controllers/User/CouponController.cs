@@ -6,8 +6,8 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/Coupon")]
-    [Authorize(Roles = "Admin , Customer")]
+    [Route("api/[controller]")]
+    [Authorize(Roles ="Admin,Customer")]
     public class CouponController: ControllerBase
     {
         private readonly ICouponService _couponService;
@@ -19,7 +19,7 @@
         private int GetUserId() =>
             int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-        [HttpPost("Apply")]
+        [HttpPost("apply")]
         public async Task<ActionResult<CouponDto>> ApplyCoupon(int id,[FromQuery] string code)
         {
             var userId = GetUserId();

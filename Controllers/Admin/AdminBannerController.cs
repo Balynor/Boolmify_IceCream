@@ -16,7 +16,7 @@
             _bannerService = bannerService;
         }
     
-        [HttpGet("GetAll")]
+        [HttpGet]
         public async Task<ActionResult<IEnumerable<BannerDto>>> GetAllBannersAsync()
         {
             var banners = await _bannerService.GetAllBannersAsync();
@@ -24,7 +24,7 @@
         }
         
         
-        [HttpGet("GetById/{id}")]
+        [HttpGet("{id}" ,  Name = "GetBannerById")]
         public async Task<ActionResult<BannerDto?>> GetByIdBannerAsync(int id)
         {
             var banner = await _bannerService.GetByIdBannerAsync(id);
@@ -32,7 +32,7 @@
             return Ok(banner);
         }
     
-        [HttpPost("Create")]
+        [HttpPost]
         public async Task<ActionResult<BannerDto>> CreateBannerAsync(CreateBannerDto dto)
         {
             if(!ModelState.IsValid) return BadRequest(ModelState);
@@ -40,7 +40,7 @@
             return CreatedAtRoute("GetById",new {id = banner.BannerId},  banner);
         }
     
-        [HttpPut("Update")]
+        [HttpPut("{id}")]
         public async Task<ActionResult<BannerDto?>> UpdateBannerAsync ( int id ,UpdateBannerDto dto)
         {
             var updated =  await _bannerService.UpdateBannerAsync(id , dto);
@@ -48,7 +48,7 @@
             return Ok(updated);
         }
     
-        [HttpPatch("ToogleBanner/{id}")]
+        [HttpPatch("{id}/toggle")]
         public async Task<IActionResult> ToggleActiveBannerAsync(int id)
         {
             var result = await _bannerService.toggleActiveBannerAsync(id);
@@ -57,7 +57,7 @@
 
         }
         
-        [HttpDelete("Delete/{id}")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteBannerAsync(int id)
         {
             var deleted = await _bannerService.DeleteBannerAsync(id);

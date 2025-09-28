@@ -19,14 +19,14 @@
            _UserService = adminUserService;
        }
        
-        [HttpGet("GetAll")]
+        [HttpGet]
        public async Task<ActionResult<QueryObject<UserDto>>> GetAllUsers([FromQuery] string? search , [FromQuery] int pageNumbe = 1, [FromQuery] int pageSize = 10)
        {
            var result = await _UserService.GetAllAsync(search, pageNumbe, pageSize);
            return Ok(result);
        }
 
-        [HttpGet("GetById/{id}")]
+        [HttpGet("{id}" , Name = "GetUserById")]
         public async Task<ActionResult<UserDto>> GetUserByID([FromRoute] int id)
         {
             var user = await _UserService.GetByIdAsync(id);
@@ -34,14 +34,14 @@
             return Ok(user);
         }
 
-        [HttpPost("Create")]
+        [HttpPost]
         public async Task<ActionResult<UserDto>> CreateUser([FromBody] CreateUserDto dto)
         {
             var user = await _UserService.CreateAsync(dto);
             return CreatedAtAction(nameof(GetUserByID), new {id = user.Id}, user);
         }
 
-        [HttpPut("Update/{id}")]
+        [HttpPut("{id}")]
         public async Task<ActionResult<UserDto>> UpdateUser([FromRoute] int id ,[FromBody] UpdateUserDto dto  )
         {
             var  user = await _UserService.UpdateAsync(id, dto);
@@ -58,7 +58,7 @@
             
         }
 
-        [HttpPut("ChangeRole{id}")]
+        [HttpPut("{id}/changeRole")]
         public async Task<ActionResult> ChangeRole([FromQuery] int userId, [FromQuery] string newRole)
         {
             var user = await _UserService.ChangeRoleAsync(userId ,  newRole);
@@ -66,7 +66,7 @@
             return Ok(true);
         }
 
-        [HttpPut("Change/Password{id}")]
+        [HttpPut("{id}/changePass")]
         public async Task<ActionResult> ChangePassword([FromQuery] int userId, [FromQuery] string newPassword)
         {
             var user = await _UserService.ChangePasswordAsync(userId, newPassword);

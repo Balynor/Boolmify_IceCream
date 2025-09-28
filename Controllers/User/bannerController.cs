@@ -4,7 +4,8 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/User/Banner")]
+    [Route("api/user/[controller]")]
+    [AllowAnonymous]
     public class bannerController: ControllerBase
     {
         private readonly IBannerService _bannerService;
@@ -13,7 +14,7 @@
         {
             _bannerService = bannerService;
         }
-        [AllowAnonymous]
+        
         [HttpGet]
         public async Task<IActionResult> GetBannersAsync()
         {
