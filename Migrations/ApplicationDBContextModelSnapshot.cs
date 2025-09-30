@@ -425,6 +425,27 @@ namespace Boolmify.Migrations
                     b.ToTable("FAQs");
                 });
 
+            modelBuilder.Entity("Boolmify.Models.Favorite", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("FavoriteId")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserId", "ProductId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Favorites");
+                });
+
             modelBuilder.Entity("Boolmify.Models.Occasion", b =>
                 {
                     b.Property<int>("OccasionId")
@@ -1193,6 +1214,25 @@ namespace Boolmify.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("Boolmify.Models.Favorite", b =>
+                {
+                    b.HasOne("Boolmify.Models.Product", "Product")
+                        .WithMany("Favorites")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Boolmify.Models.AppUser", "User")
+                        .WithMany("Favorites")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Boolmify.Models.Order", b =>
                 {
                     b.HasOne("Boolmify.Models.AppUser", "User")
@@ -1440,6 +1480,8 @@ namespace Boolmify.Migrations
                 {
                     b.Navigation("Comments");
 
+                    b.Navigation("Favorites");
+
                     b.Navigation("Orders");
 
                     b.Navigation("RefreshTokens");
@@ -1505,6 +1547,8 @@ namespace Boolmify.Migrations
                     b.Navigation("AddOns");
 
                     b.Navigation("Comments");
+
+                    b.Navigation("Favorites");
 
                     b.Navigation("Images");
 

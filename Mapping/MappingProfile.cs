@@ -7,6 +7,7 @@
     using Boolmify.Dtos.Coupon;
     using Boolmify.Dtos.Delivery;
     using Boolmify.Dtos.FAQ;
+    using Boolmify.Dtos.Favorite;
     using Boolmify.Dtos.Occasion;
     using Boolmify.Dtos.Order;
     using Boolmify.Dtos.Payment;
@@ -133,6 +134,13 @@
             CreateMap<CreateProductImageDto, ProductImage>();
             CreateMap<UpdateProductImageDto, ProductImage>()
                 .ForAllMembers(opt => opt.Condition((src, dest, srcMember) => srcMember != null));
+            
+            // Favorite
+            CreateMap<Favorite, FavoriteDto>()
+                .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product.ProductName))
+                .ForMember(dest => dest.ImageUrls, opt => opt.MapFrom(src =>
+                    src.Product.Images.Select(i => i.ImageUrl).ToList()
+                ));
         }
     }
     

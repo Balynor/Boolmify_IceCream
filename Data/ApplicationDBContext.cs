@@ -226,7 +226,21 @@
             builder.Entity<Delivery>().HasOne(d=>d.Order).WithOne(d=>d.Delivery)
                 .HasForeignKey<Delivery>(d=>d.OrderId).OnDelete(DeleteBehavior.Cascade);
             
-            
+            //Favorite
+            builder.Entity<Favorite>()
+                .HasKey(f => new { f.UserId, f.ProductId });
+
+            builder.Entity<Favorite>()
+                .HasOne(f => f.User)
+                .WithMany(u => u.Favorites)
+                .HasForeignKey(f => f.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<Favorite>()
+                .HasOne(f => f.Product)
+                .WithMany(p => p.Favorites)
+                .HasForeignKey(f => f.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
             
         }
         //RefreshToken
@@ -255,6 +269,8 @@
 
         // Other
         public DbSet<Banner> Banners { get; set; } = default!;
+        
+        public DbSet<Favorite> Favorites { get; set; } = default!;
         public DbSet<Category> Categories { get; set; } = default!;
         public DbSet<Comment> Comments { get; set; } = default!;
         public DbSet<Review> Reviews { get; set; } = default!;

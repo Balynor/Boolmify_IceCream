@@ -27,8 +27,9 @@
         public virtual List<Review> Reviews { get; set; } = new();
         public virtual List<ProductOccasion> ProductOccasions { get; set; } = new(); 
         public virtual List<ProductAddOnMap> AddOns { get; set; } = new();
-        
-        public virtual List<ProductImage> Images { get; set; } = new(); 
+        public virtual List<ProductImage> Images { get; set; } = new();
+
+        public virtual List<Favorite> Favorites { get; set; } = new();
         public DateTime  CreatedAt { get; set; } = DateTime.Now;
     }
     

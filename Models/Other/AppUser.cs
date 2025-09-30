@@ -23,7 +23,8 @@
         public virtual List<Comment> Comments { get; set; } = new();
         
         public virtual List<Review> Reviews { get; set; } = new();
-
+        
+        public virtual List<Favorite> Favorites { get; set; } = new();
         public List<RefreshToken> RefreshTokens { get; set; } = new ();
 
         public virtual List<Ticket> Tickets { get; set; } = new();
