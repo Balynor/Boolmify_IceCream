@@ -1,10 +1,12 @@
     using Boolmify.Dtos.Category;
     using Boolmify.Interfaces.USerService;
+    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
 
     namespace Boolmify.Controllers.User;
     [ApiController]
     [Route("Api/[controller]")]
+    [AllowAnonymous]
     public class OccasionController:ControllerBase
     {
         private readonly IOccasionService _occasionService;
@@ -13,7 +15,7 @@
         {
             _occasionService = occasionService;
         }
-
+       
         [HttpGet]
         public async Task<IActionResult> GetAllCategoriesAsync()
         {

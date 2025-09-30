@@ -3,6 +3,7 @@
     using Boolmify.Dtos.Account;
     using Boolmify.Interfaces;
     using Boolmify.Models;
+    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Mvc;
     using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,7 @@
             _signInManager = signInManager;
             
         }
+            [AllowAnonymous]
            [HttpPost("Login")]
         public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
         {
@@ -53,7 +55,7 @@
           });
             
         }
-
+        [AllowAnonymous]
         [HttpPost("Register")]
         public async Task<IActionResult> Register([FromBody] RegisterDto registerDto)
         {

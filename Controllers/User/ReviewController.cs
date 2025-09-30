@@ -21,6 +21,7 @@
             int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
         [HttpPost]
+        [Authorize(Roles="Customer")]
         public async Task<ActionResult<ReviewDto>> AddReview([FromBody] CreateReviewDto dto)
         {
             var  userId = GetUserId();
@@ -36,6 +37,7 @@
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles="Customer")]
         public async Task<ActionResult<ReviewDto>> UpdateReview(int id, [FromBody] UpdateReviewDto dto)
         {
             if(id != dto.ReviewId) return BadRequest("Id mismatch");
@@ -46,6 +48,7 @@
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles="Customer")]
         public async Task<ActionResult> DeleteReview(int id)
         {
             var userId = GetUserId();
@@ -54,8 +57,8 @@
             return NoContent();
         }
         
+        [AllowAnonymous]
         [HttpGet("GetAllreviews")]
-        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetAllReviews([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
             var reviews =await _reviewService.GetAllReviewsAsync(pageNumber, pageSize);

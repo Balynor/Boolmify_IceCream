@@ -17,8 +17,8 @@
             _productService =  productService;
         }
 
-        [HttpGet]
         [AllowAnonymous]
+        [HttpGet]
         public async Task<ActionResult<QueryObject<ProductDto>>> GetProducts([FromQuery] string? search,
             [FromQuery] int pageNumber = 1,
             [FromQuery] int pageSize = 10,
@@ -30,8 +30,8 @@
             return Ok(product);
         }
 
-        [HttpGet("{id}" , Name = "GetProduct")]
         [AllowAnonymous]
+        [HttpGet("{id}" , Name = "GetProduct")]
         public async Task<ActionResult<ProductDto>> GetProduct([FromRoute] int id)
         {
             var product = await _productService.GetByIdAsync(id);
