@@ -12,16 +12,16 @@
     public class AdminProductRepository : IAdminProductService
     {
 
-        private readonly ApplicationDBContext _Context;
+        private readonly ApplicationDBContext _context;
 
         public AdminProductRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
 
         public async Task<IEnumerable<ProductDto>> GetAllAsync(string? search, int pageNumber, int pageSize)
         {
-            var query = _Context.Products
+            var query = _context.Products
                 .Include(p => p.Comments).ThenInclude(c => c.User)
                 .Include(p => p.Comments).ThenInclude(c => c.Replies)
                 .Include(p => p.Reviews)
@@ -101,7 +101,7 @@
 
         public async Task<ProductDto?> GetByIdAsync(int id)
         {
-            var product = await _Context.Products
+            var product = await _context.Products
                 .Include(p => p.Comments).ThenInclude(comment => comment.User).Include(product => product.Comments)
                 .ThenInclude(comment => comment.Replies).ThenInclude(comment => comment.User)
                 .Include(p => p.Reviews)
@@ -190,15 +190,15 @@
                 IsActive = dto.IsActive,
             };
 
-            _Context.Products.Add(product);
-            await _Context.SaveChangesAsync();
+            _context.Products.Add(product);
+            await _context.SaveChangesAsync();
 
             // ✅ ذخیره مناسبت‌ها
             if (dto.OccasionIds != null && dto.OccasionIds.Any())
             {
                 foreach (var occId in dto.OccasionIds)
                 {
-                    _Context.ProductOccasions.Add(new ProductOccasion
+                    _context.ProductOccasions.Add(new ProductOccasion
                     {
                         OccasionId = occId,
                         ProductId = product.ProductId,
@@ -211,7 +211,7 @@
             {
                 foreach (var addOnId in dto.AddOnIds)
                 {
-                    _Context.ProductAddOnMaps.Add(new ProductAddOnMap
+                    _context.ProductAddOnMaps.Add(new ProductAddOnMap
                     {
                         ProductId = product.ProductId,
                         ProductAddOnId = addOnId
@@ -225,7 +225,7 @@
                 int order = 0;
                 foreach (var img in dto.Images)
                 {
-                    _Context.ProductImages.Add(new ProductImage
+                    _context.ProductImages.Add(new ProductImage
                     {
                         ProductId = product.ProductId,
                         ImageUrl = img.ImageUrl,
@@ -235,14 +235,14 @@
                 }
             }
 
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
             return await GetByIdAsync(product.ProductId) ?? throw new Exception("Product creation failed");
         }
 
         public async Task<ProductDto> UpdateAsync(int id, UpdateProductDto dto)
         {
-            var product = await _Context.Products.Include(p => p.ProductOccasions)
+            var product = await _context.Products.Include(p => p.ProductOccasions)
                 .Include(p => p.AddOns).FirstOrDefaultAsync(p => p.ProductId == id);
             if (product == null) return null;
 
@@ -258,10 +258,10 @@
 
             if (dto.OccasionIds != null)
             {
-                _Context.ProductOccasions.RemoveRange(product.ProductOccasions);
+                _context.ProductOccasions.RemoveRange(product.ProductOccasions);
                 foreach (var occid in dto.OccasionIds)
                 {
-                    _Context.ProductOccasions.Add(new ProductOccasion
+                    _context.ProductOccasions.Add(new ProductOccasion
                     {
                         ProductId = product.ProductId,
                         OccasionId = occid
@@ -272,10 +272,10 @@
 
             if (dto.AddOnIds != null)
             {
-                _Context.ProductAddOnMaps.RemoveRange(product.AddOns);
+                _context.ProductAddOnMaps.RemoveRange(product.AddOns);
                 foreach (var addOnId in dto.AddOnIds)
                 {
-                    _Context.ProductAddOnMaps.Add(new ProductAddOnMap
+                    _context.ProductAddOnMaps.Add(new ProductAddOnMap
                     {
                         ProductId = product.ProductId,
                         ProductAddOnId = addOnId
@@ -287,14 +287,14 @@
             if (dto.Images != null)
             {
                 // حذف تصاویر قدیمی
-                _Context.ProductImages.RemoveRange(product.Images);
+                _context.ProductImages.RemoveRange(product.Images);
                 //set kardan primery
                 bool hasPrimery = dto.Images.Any(i=>i.IsPrimary);
                 // اضافه کردن تصاویر جدید
                 int order = 0;
                 foreach (var img in dto.Images)
                 {
-                    _Context.ProductImages.Add(new ProductImage
+                    _context.ProductImages.Add(new ProductImage
                     {
                         ProductId = product.ProductId,
                         ImageUrl = img.ImageUrl,
@@ -304,61 +304,61 @@
                 }
             }
 
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             return await GetByIdAsync(product.ProductId);
             
             
         }
     public async Task<bool> DeleteAsync(int id)
         {
-            var product = await _Context.Products.Include(p => p.ProductOccasions).Include(p => p.AddOns)
+            var product = await _context.Products.Include(p => p.ProductOccasions).Include(p => p.AddOns)
                 .FirstOrDefaultAsync(p => p.ProductId == id);
             if (product == null) return false;
-            _Context.ProductOccasions.RemoveRange(product.ProductOccasions);
-            _Context.ProductAddOnMaps.RemoveRange(product.AddOns);
-            _Context.Products.Remove(product);
-            await _Context.SaveChangesAsync();
+            _context.ProductOccasions.RemoveRange(product.ProductOccasions);
+            _context.ProductAddOnMaps.RemoveRange(product.AddOns);
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();
             return true;
         }
 
         public async Task<bool> ToggleActiveAsync(int id, bool isActive)
         {
-            var product = await _Context.Products.FindAsync(id);
+            var product = await _context.Products.FindAsync(id);
             if (product == null) return false;
             product.IsActive = !product.IsActive;
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             return true;
 
         }
 
         public async Task<bool> AddjustStockAsync(int id, int addquantity)
         {
-            var  product = await _Context.Products.FindAsync(id);
+            var  product = await _context.Products.FindAsync(id);
             if (product == null) return false;
             product.StockQuantity += addquantity;
             if (product.StockQuantity < 0) product.StockQuantity = 0;
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             return true;
         }
 
         public async Task<bool> SetStockAsync(int id, int newquantity)
         {
-            var  product = await _Context.Products.FindAsync(id);
+            var  product = await _context.Products.FindAsync(id);
             if (product == null) return false;
             product.StockQuantity = newquantity < 0 ?  0 : newquantity;
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             return true;
         }
         
 
         public async Task<bool> UpdatePriceAsync(int id, decimal newprice, decimal? discountprice = null)
         {
-           var  product = await _Context.Products.FindAsync(id);
+           var  product = await _context.Products.FindAsync(id);
            if (product == null) return false;
            product.Price = newprice;
            if (discountprice.HasValue) product.DiscountPrice = discountprice.Value;
            else  product.DiscountPrice = null;
-           await _Context.SaveChangesAsync();
+           await _context.SaveChangesAsync();
            return true;
         }
     }

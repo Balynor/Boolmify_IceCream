@@ -14,19 +14,19 @@
     public class AdminUserRepository : IAdminUserService
     {
 
-        private readonly ApplicationDBContext _Context;
+        private readonly ApplicationDBContext _context;
         private readonly UserManager<AppUser> _UserManager;
 
         public AdminUserRepository(ApplicationDBContext context, UserManager<AppUser> userManager)
         {
-            _Context = context;
+            _context = context;
             _UserManager = userManager;
         }
 
         public async Task<QueryObject<UserDto>> GetAllAsync(string? search = null, int pageNumber = 1,
             int pageSize = 10)
         {
-            var query = _Context.Users.AsQueryable();
+            var query = _context.Users.AsQueryable();
             if (!string.IsNullOrWhiteSpace(search))
             {
                 var Lowered = search.ToLower();
@@ -63,7 +63,7 @@
 
         public async Task<UserDto?> GetByIdAsync(int id)
         {
-            var user = await _Context.Users.FindAsync(id);
+            var user = await _context.Users.FindAsync(id);
             if (user == null) return null;
             var roles = await _UserManager.GetRolesAsync(user);
             return new UserDto
@@ -109,7 +109,7 @@
 
         public async Task<UserDto> UpdateAsync(int id, UpdateUserDto userDto)
         {
-            var user = await _Context.Users.FindAsync(id);
+            var user = await _context.Users.FindAsync(id);
             if (user == null) throw new Exception("User not found");
             user.Identifier = userDto.Identifier;
             user.Email = userDto.Identifier;
@@ -152,7 +152,7 @@
 
         public async Task<bool> DeleteAsync(int id)
             {
-              var user = await _Context.Users.FindAsync(id);
+              var user = await _context.Users.FindAsync(id);
               if (user == null) throw new Exception("User not found");
             var userresult=  await _UserManager.DeleteAsync(user);
               return userresult.Succeeded;
@@ -162,7 +162,7 @@
 
             public async Task<bool> ChangeRoleAsync(int UserId, string newRole)
             {
-               var user = await _Context.Users.FindAsync(UserId);
+               var user = await _context.Users.FindAsync(UserId);
                if (user == null) throw new Exception("User not found");
                var roles = await _UserManager.GetRolesAsync(user);
                if (roles.Any())
@@ -190,7 +190,7 @@
 
             public async Task<bool> ToggleBlockAsync(int UserId, bool isBlock)
             {
-             var  user = await _Context.Users.FindAsync(UserId);
+             var  user = await _context.Users.FindAsync(UserId);
              if (user == null) throw new Exception("User not found");
              if (isBlock)
              {
@@ -212,7 +212,7 @@
 
             public async Task<bool> ChangePasswordAsync(int UserId, string newPassword)
             {
-               var user = await _Context.Users.FindAsync(UserId);
+               var user = await _context.Users.FindAsync(UserId);
                if (user == null) throw new Exception("User not found");
                var removepassword = await _UserManager.RemovePasswordAsync(user);
                if (!removepassword.Succeeded)

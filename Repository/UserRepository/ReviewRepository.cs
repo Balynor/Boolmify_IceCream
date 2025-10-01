@@ -11,18 +11,18 @@
 
     public class ReviewRepository:IReviewService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
 
         public ReviewRepository(ApplicationDBContext context, IMapper mapper)
         {
-            _Context = context;
+            _context = context;
             _mapper = mapper;
         }
 
         public async Task<QueryObject<ReviewDto>> GetAllReviewsAsync(int pageNumber = 1, int pageSize = 10)
         {
-           var query =  _Context.Reviews
+           var query =  _context.Reviews
                 .Include(r => r.User)
                 .OrderByDescending(r => r.CreatedAt).AsQueryable();
            var totalCount = await query.CountAsync();
@@ -45,21 +45,21 @@
             var review = _mapper.Map<Review>(dto);
             review.UserId = userId;
             review.CreatedAt = DateTime.Now;
-            await _Context.Reviews.AddAsync(review);
-            await _Context.SaveChangesAsync();
+            await _context.Reviews.AddAsync(review);
+            await _context.SaveChangesAsync();
             return _mapper.Map<ReviewDto>(review);
         }
 
         public async Task<IEnumerable<ReviewDto>> GetReviewsForProductAsync(int productId)
         {
-           var  reviews = await _Context.Reviews.Include(r=>r.User)
+           var  reviews = await _context.Reviews.Include(r=>r.User)
                .Where(r=>r.ProductId == productId).OrderByDescending(r=>r.CreatedAt).ToListAsync();
            return _mapper.Map<IEnumerable<ReviewDto>>(reviews);
         }
 
         public async Task<ReviewDto?> UpdateUserReviewAsync(int userId, UpdateReviewDto dto)
         {
-            var review = await _Context.Reviews
+            var review = await _context.Reviews
                 .Include(r => r.User)
                 .FirstOrDefaultAsync(r => r.ReviewId == dto.ReviewId && r.UserId == userId);
 
@@ -69,7 +69,7 @@
             review.Comment = dto.Comment;
             review.UpdateAt = DateTime.Now;
 
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
             return _mapper.Map<ReviewDto>(review);
         }
@@ -77,13 +77,13 @@
         public async Task<bool> DeleteUserReviewAsync(int userId, int reviewId)
         {
           
-            var review = await _Context.Reviews
+            var review = await _context.Reviews
                 .FirstOrDefaultAsync(r => r.ReviewId == reviewId && r.UserId == userId);
 
             if (review == null) return false;
 
-            _Context.Reviews.Remove(review);
-            await _Context.SaveChangesAsync();
+            _context.Reviews.Remove(review);
+            await _context.SaveChangesAsync();
             return true;
         }
     }

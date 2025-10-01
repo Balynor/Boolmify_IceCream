@@ -9,17 +9,17 @@
 
     public class UserRepository:IUserService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
         private readonly UserManager<AppUser>  _UserManager;
 
         public UserRepository(ApplicationDBContext context , UserManager<AppUser> userManager)
         {
-            _Context =  context;
+            _context =  context;
             _UserManager = userManager;
         }
         public async Task<UserDto?> GetProfileAsync(int id)
         {
-            var user = await _Context.Users.FirstOrDefaultAsync(u=>u.Id == id);
+            var user = await _context.Users.FirstOrDefaultAsync(u=>u.Id == id);
             if (user==null) return null;
 
             return new UserDto
@@ -36,11 +36,11 @@
 
         public async Task<UserDto?> UpdateProfileAsync(int id, UpdateUserDto dto)
         {
-            var user = _Context.Users.FirstOrDefault(u => u.Id == id);
+            var user = _context.Users.FirstOrDefault(u => u.Id == id);
             if (user == null) return null;
             if (!string.IsNullOrWhiteSpace(dto.Identifier)) user.Identifier = dto.Identifier;
             
-           await _Context.SaveChangesAsync();
+           await _context.SaveChangesAsync();
            return new UserDto
            {
                Id = user.Id,
@@ -55,7 +55,7 @@
 
         public async Task<bool> ChangePasswordAsync(int id, ChangePassDto dto)
         {
-            var user = _Context.Users.FirstOrDefault(u => u.Id == id);
+            var user = _context.Users.FirstOrDefault(u => u.Id == id);
             if (user == null) return false;
             if (dto.NewPassword != dto.ConfirmPassword) throw new Exception("Passwords do not match");
             

@@ -7,15 +7,15 @@
 
     public class FaqRepository: IFaqService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
 
         public FaqRepository(ApplicationDBContext context)
         {
-            _Context =  context;
+            _context =  context;
         }
         public async Task<IEnumerable<FAQDto>> GetActiveFAQsAsync()
         {
-            return await _Context.FAQs
+            return await _context.FAQs
                 .Where(f => f.IsActive) // فقط سوالات فعال
                 .OrderByDescending(f => f.CreatedAt)
                 .Select(f => new FAQDto

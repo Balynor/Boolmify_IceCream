@@ -8,11 +8,11 @@
     public class CategoryRepository: ICategoryService
     {
         
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
 
         public CategoryRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
         
         private CategoryTreeDto MapToTreeDto(Models.Category category)
@@ -27,7 +27,7 @@
         }
         public async Task<List<CategoryTreeDto>> GetAllCategoriesAsync()
         {
-            var category = await _Context.Categories.Include
+            var category = await _context.Categories.Include
                 (c=>c.Children).Where(c=>c.ParentId==null).ToListAsync();
 
             return category.Select(MapToTreeDto).ToList();

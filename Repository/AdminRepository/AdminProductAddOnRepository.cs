@@ -10,56 +10,56 @@
 
     public class AdminProductAddOnRepository:IAdminProductAddOnService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
         
 
         public AdminProductAddOnRepository(ApplicationDBContext Context , IMapper mapper)
         {
-            _Context = Context;
+            _context = Context;
             _mapper = mapper;
         }
         public async Task<List<ProductAddOnDto>> GetAllAsync()
         {
-            return await _Context.ProductAddOns.ProjectTo<ProductAddOnDto>(_mapper.ConfigurationProvider).ToListAsync();
+            return await _context.ProductAddOns.ProjectTo<ProductAddOnDto>(_mapper.ConfigurationProvider).ToListAsync();
         }
 
         public async Task<ProductAddOnDto?> GetByIdAsync(int id)
         {
-            var addon = await _Context.ProductAddOns.FindAsync(id);
+            var addon = await _context.ProductAddOns.FindAsync(id);
             return addon == null ? null : _mapper.Map<ProductAddOnDto>(addon);
         }
 
         public async Task<ProductAddOnDto> CreateAsync(CreateProductAddOnDto dto)
         {
             var addOn= _mapper.Map<ProductAddOn>(dto);
-            await _Context.ProductAddOns.AddAsync(addOn);
-            await _Context.SaveChangesAsync();
+            await _context.ProductAddOns.AddAsync(addOn);
+            await _context.SaveChangesAsync();
             return _mapper.Map<ProductAddOnDto>(addOn);
         }
 
         public async Task<ProductAddOnDto?> UpdateAsync(UpdateProductAddOnDto dto)
         {
-            var addOn = await _Context.ProductAddOns.FindAsync(dto.Id);
+            var addOn = await _context.ProductAddOns.FindAsync(dto.Id);
             if (addOn == null) return null;
             _mapper.Map(dto, addOn);
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             return _mapper.Map<ProductAddOnDto>(addOn);
             
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            var addOn = await _Context.ProductAddOns.FindAsync(id);
+            var addOn = await _context.ProductAddOns.FindAsync(id);
             if (addOn == null) return false;
-            _Context.ProductAddOns.Remove(addOn);
-            await _Context.SaveChangesAsync();
+            _context.ProductAddOns.Remove(addOn);
+            await _context.SaveChangesAsync();
             return true;
         }
 
         public async Task<bool> SetStockAsync(int addOnId, int newStock)
         {
-           var addOn = await _Context.ProductAddOns.FindAsync(addOnId);
+           var addOn = await _context.ProductAddOns.FindAsync(addOnId);
            if (addOn == null) return false;
            addOn.Stock = newStock;
            return true;
@@ -67,7 +67,7 @@
 
         public async Task<bool> AdjustStockAsync(int addOnId, int quantityChange)
         {
-            var addOn =await _Context.ProductAddOns.FindAsync(addOnId);
+            var addOn =await _context.ProductAddOns.FindAsync(addOnId);
             if (addOn == null) return false;
             var newStock = addOn.Stock + quantityChange;
             addOn.Stock = newStock;

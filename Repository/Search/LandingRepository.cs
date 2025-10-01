@@ -10,11 +10,11 @@
 
     public class LandingRepository:ILandingService 
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
 
         public LandingRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
         public async Task<GlobalSearchResultDto> GlobalSearchAsync(string query, int take = 10)
         {
@@ -22,7 +22,7 @@
              var result = new GlobalSearchResultDto();
 
             // محصولات
-            result.Products = await _Context.Products
+            result.Products = await _context.Products
                 .Include(p => p.Images)
                 .Where(p => p.IsActive &&
                             (p.ProductName.ToLower().Contains(queryLower) ||
@@ -40,7 +40,7 @@
                 .ToListAsync();
 
             // دسته‌بندی‌ها
-            result.Categorys = await _Context.Categories
+            result.Categorys = await _context.Categories
                 .Where(c => c.Name.ToLower().Contains(queryLower) ||
                             (c.Description != null && c.Description.ToLower().Contains(queryLower)))
                 .Take(take)
@@ -54,7 +54,7 @@
                 .ToListAsync();
 
             // مناسبت‌ها
-            result.Occasions = await _Context.Occasions
+            result.Occasions = await _context.Occasions
                 .Where(o => o.Name.ToLower().Contains(queryLower) ||
                             (o.Description != null && o.Description.ToLower().Contains(queryLower)))
                 .Take(take)
@@ -67,7 +67,7 @@
                 .ToListAsync();
 
             // سوالات متداول
-            result.FAQS = await _Context.FAQs
+            result.FAQS = await _context.FAQs
                 .Where(f => f.Question.ToLower().Contains(queryLower) ||
                             f.Answer.ToLower().Contains(queryLower))
                 .Take(take)
@@ -97,7 +97,7 @@
             if (string.IsNullOrWhiteSpace(query))
             {
                 // اگر هیچ چیزی وارد نشده بود → ۵ محصول رندوم
-                suggestions = await _Context.Products
+                suggestions = await _context.Products
                     .Where(p => p.IsActive)
                     .OrderBy(r => Guid.NewGuid()) // انتخاب رندوم
                     .Take(take)
@@ -115,7 +115,7 @@
             var productsuggestions = new List<SuggestionDto>();
 
             // محصولات
-            var productSuggestions = await _Context.Products
+            var productSuggestions = await _context.Products
                 .Where(p => p.IsActive &&
                             (p.ProductName.ToLower().Contains(queryLower) ||
                              (p.Description != null && p.Description.ToLower().Contains(queryLower))))
@@ -131,7 +131,7 @@
             suggestions.AddRange(productSuggestions);
 
             // دسته‌بندی‌ها
-            var categorySuggestions = await _Context.Categories
+            var categorySuggestions = await _context.Categories
                 .Where(c => c.Name.ToLower().Contains(queryLower))
                 .Take(take)
                 .Select(c => new SuggestionDto
@@ -144,7 +144,7 @@
             suggestions.AddRange(categorySuggestions);
 
             // مناسبت‌ها
-            var occasionSuggestions = await _Context.Occasions
+            var occasionSuggestions = await _context.Occasions
                 .Where(o => o.Name.ToLower().Contains(queryLower))
                 .Take(take)
                 .Select(o => new SuggestionDto
@@ -157,7 +157,7 @@
             suggestions.AddRange(occasionSuggestions);
 
             // FAQ
-            var faqSuggestions = await _Context.FAQs
+            var faqSuggestions = await _context.FAQs
                 .Where(f => f.Question.ToLower().Contains(queryLower))
                 .Take(take)
                 .Select(f => new SuggestionDto

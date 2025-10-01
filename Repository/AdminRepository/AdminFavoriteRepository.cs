@@ -9,17 +9,17 @@
 
     public class AdminFavoriteRepository:IAdminFavoriteService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
         
         public AdminFavoriteRepository(ApplicationDBContext context, IMapper mapper)
         {
-            _Context = context;
+            _context = context;
             _mapper = mapper;
         }
         public async Task<IEnumerable<FavoriteDto>> GetAllFavoritesAsync(int pageNumber = 1, int pageSize = 10)
         {
-            return await _Context.Favorites.Include(f => f.Product)
+            return await _context.Favorites.Include(f => f.Product)
                 .ThenInclude(p => p.Images).Include(f => f.User)
                 .OrderByDescending(f => f.CreatedAt).Skip((pageNumber - 1) * pageSize).Take(pageSize)
                 .ProjectTo<FavoriteDto>(_mapper.ConfigurationProvider).ToListAsync();
@@ -27,7 +27,7 @@
 
         public async Task<IEnumerable<FavoriteDto>> GetFavoritesByProductAsync(int productId)
         {
-            return await _Context.Favorites
+            return await _context.Favorites
                 .Where(f => f.ProductId == productId)
                 .Include(f => f.Product)
                 .ThenInclude(p => p.Images)

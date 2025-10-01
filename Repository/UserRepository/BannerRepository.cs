@@ -7,15 +7,15 @@
 
     public class BannerRepository: IBannerService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
 
         public BannerRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
         public async Task<List<BannerDto>> GetAllBannersAsync()
         {
-            var banner = await _Context.Banners.Where(b => b.IsActive).OrderBy(b => b.CreatedAt).ToListAsync();
+            var banner = await _context.Banners.Where(b => b.IsActive).OrderBy(b => b.CreatedAt).ToListAsync();
             return banner.Select(b=>new BannerDto
             {
                 BannerId = b.BannerId,

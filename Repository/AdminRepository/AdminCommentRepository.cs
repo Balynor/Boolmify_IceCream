@@ -11,17 +11,17 @@
 
     public class AdminCommentRepository:IAdminCommentService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
 
         public AdminCommentRepository(ApplicationDBContext context , IMapper mapper)
         {
-            _Context = context;
+            _context = context;
             _mapper = mapper;
         }
         public async Task<QueryObject<CommentDto>> GetAllCommentsAsync(int pageNumber = 1, int pageSize = 10)
         {
-            var query = _Context.Comments
+            var query = _context.Comments
                 .Include(c => c.User)
                 .Include(c => c.Replies)
                 .OrderByDescending(c => c.CreatedAt)
@@ -45,27 +45,27 @@
 
         public async Task<CommentDto?> UpdateCommentAsync(UpdateCommentDto dto)
         {
-            var comment = await _Context.Comments.Include(c => c.User)
+            var comment = await _context.Comments.Include(c => c.User)
                 .FirstOrDefaultAsync(c => c.CommentId == dto.CommentId);
 
             if (comment == null) return null;
 
             comment.Content = dto.Content;
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
             return _mapper.Map<CommentDto>(comment);
         }
 
         public async Task<bool> DeleteCommentAsync(int commentId)
         {
-            var comment = await _Context.Comments
+            var comment = await _context.Comments
                 .Include(c => c.Replies) // تا ریپلای‌ها هم حذف بشن
                 .FirstOrDefaultAsync(c => c.CommentId == commentId);
 
             if (comment == null) return false;
 
-            _Context.Comments.Remove(comment);
-            await _Context.SaveChangesAsync();
+            _context.Comments.Remove(comment);
+            await _context.SaveChangesAsync();
             return true;
         }
     }

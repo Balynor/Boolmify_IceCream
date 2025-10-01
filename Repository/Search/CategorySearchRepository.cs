@@ -7,23 +7,23 @@
 
     public class CategorySearchRepository:ICategorySearchService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
 
         public CategorySearchRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
         public async Task<IEnumerable<ProductSearchDto>> SearchProductsInCategoryAsync(int categoryId, string query, int take = 10)
         {
             var queryLower = query.ToLower();
 
             // همه زیر‌دسته‌ها رو هم بگیریم
-            var categoryIds = await _Context.Categories
+            var categoryIds = await _context.Categories
                 .Where(c => c.CategoryId == categoryId || c.ParentId == categoryId)
                 .Select(c => c.CategoryId)
                 .ToListAsync();
 
-            return await _Context.Products
+            return await _context.Products
                 .Where(p => p.IsActive 
                             && categoryIds.Contains(p.CategoryId)
                             && (p.ProductName.ToLower().Contains(queryLower) 

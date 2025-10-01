@@ -11,16 +11,16 @@
 
     public class CommentRepository: ICommentService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
         public CommentRepository(ApplicationDBContext context , IMapper mapper)
         {
-            _Context = context;
+            _context = context;
             _mapper = mapper;
         }
         public async Task<QueryObject<CommentDto>> GetCommentsByProductAsync(int productId, int pageNumber = 1, int pageSize = 10)
         {
-            var query = _Context.Comments
+            var query = _context.Comments
                 .Include(c => c.User)
                 .Include(c => c.Replies)
                 .Where(c => c.ProductId == productId && c.ParentCommentId == null) // فقط ریشه‌ها
@@ -50,10 +50,10 @@
             comment.UserId = userId;
             comment.CreatedAt = DateTime.Now;
 
-            _Context.Comments.Add(comment);
-            await _Context.SaveChangesAsync();
+            _context.Comments.Add(comment);
+            await _context.SaveChangesAsync();
 
-            var fullComment = await _Context.Comments
+            var fullComment = await _context.Comments
                 .Include(c => c.User)
                 .FirstAsync(c => c.CommentId == comment.CommentId);
 
@@ -62,27 +62,27 @@
 
         public async Task<CommentDto?> UpdateUserCommentAsync(int userId, UpdateCommentDto dto)
         {
-            var comment = await _Context.Comments
+            var comment = await _context.Comments
                 .Include(c => c.User)
                 .FirstOrDefaultAsync(c => c.CommentId == dto.CommentId && c.UserId == userId);
 
             if (comment == null) return null;
 
             comment.Content = dto.Content;
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
             return _mapper.Map<CommentDto>(comment);
         }
 
         public async Task<bool> DeleteUserCommentAsync(int userId, int commentId)
         {
-            var comment = await _Context.Comments
+            var comment = await _context.Comments
                 .FirstOrDefaultAsync(c => c.CommentId == commentId && c.UserId == userId);
 
             if (comment == null) return false;
 
-            _Context.Comments.Remove(comment);
-            await _Context.SaveChangesAsync();
+            _context.Comments.Remove(comment);
+            await _context.SaveChangesAsync();
             return true;
         }
     }

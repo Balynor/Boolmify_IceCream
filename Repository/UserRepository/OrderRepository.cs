@@ -9,17 +9,17 @@
 
     public class OrderRepository:IOrderService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
 
         public OrderRepository(ApplicationDBContext context,  IMapper mapper)
         {
-            _Context = context;
+            _context = context;
             _mapper = mapper;
         }
         public async Task<OrderDto> CreateOrderAsync(int userId, CreateOrderDto dto)
         {
-          var cart = await _Context.Carts.Include(c=>c.Items)
+          var cart = await _context.Carts.Include(c=>c.Items)
               .ThenInclude(i => i.Product).FirstOrDefaultAsync(c=>c.USerId == userId);
           if (cart == null || !cart.Items.Any()) throw new Exception("No cart found");
           var totalAmount = cart.Items.Sum(i => i.Quantity * i.Product.Price);
@@ -50,16 +50,16 @@
           {
               order.DeliveryDate = DateTime.Now.AddDays(1);
           }
-          await _Context.Orders.AddAsync(order);
+          await _context.Orders.AddAsync(order);
           cart.Items.Clear();
-          await _Context.SaveChangesAsync();
+          await _context.SaveChangesAsync();
           
           return _mapper.Map<OrderDto>(order);
         }
 
         public async Task<IEnumerable<OrderDto>> GetMyOrdersAsync(int id)
         {
-            var orders = await _Context.Orders.Include(o=>o.OrderItems)
+            var orders = await _context.Orders.Include(o=>o.OrderItems)
                 .ThenInclude(oi=>oi.Product).Where(o=>o.UserId == id).OrderByDescending(o=>o.CreateAt)
                 .ToListAsync();
             
@@ -68,7 +68,7 @@
 
         public async Task<OrderDto?> GetOrderByIdAsync(int UserId, int OrderId)
         {
-            var order = await _Context.Orders.Include(o=>o.OrderItems).ThenInclude(oi=>oi.Product)
+            var order = await _context.Orders.Include(o=>o.OrderItems).ThenInclude(oi=>oi.Product)
                 .FirstOrDefaultAsync(o=>o.UserId == UserId && o.OrderId == OrderId);
             return _mapper.Map<OrderDto?>(order);
         }

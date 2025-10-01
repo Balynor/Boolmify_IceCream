@@ -8,15 +8,15 @@
 
     public class AdminOccasionRepository:IAdminOccasionService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
 
         public AdminOccasionRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
         public async Task<IEnumerable<OccasionDto>> GetAllOccasionsAsync(string? search = null, int pageNumber = 1, int pageSize = 10)
         {
-            var query = _Context.Occasions.AsQueryable();
+            var query = _context.Occasions.AsQueryable();
             
             if (!string.IsNullOrWhiteSpace(search))
                 query = query.Where(o => o.Name.Contains(search)|| o.Description.Contains(search));
@@ -35,7 +35,7 @@
 
         public async Task<OccasionDto?> GetByIdAsync(int id)
         {
-            var occasion = await _Context.Occasions.FindAsync(id);
+            var occasion = await _context.Occasions.FindAsync(id);
             if (occasion == null) return null;
             return new OccasionDto
             {
@@ -57,38 +57,38 @@
                 IsActive = true,
                 CreateAt = DateTime.Now
             };
-            await _Context.Occasions.AddAsync(occasion);
-            await _Context.SaveChangesAsync();
+            await _context.Occasions.AddAsync(occasion);
+            await _context.SaveChangesAsync();
             return await GetByIdAsync(occasion.OccasionId) ?? throw new Exception("Occasion creation failed");
         }
 
         public async Task<OccasionDto> UpdateAsync(int id ,UpdateOccasionDto dto)
         {
-            var occasion = await _Context.Occasions.FindAsync(id);
+            var occasion = await _context.Occasions.FindAsync(id);
             if (occasion == null) return null;
             if (!string.IsNullOrWhiteSpace(dto.Name)) occasion.Name = dto.Name;
             if (!string.IsNullOrWhiteSpace(dto.description)) occasion.Description = dto.description;
             if (!string.IsNullOrWhiteSpace(dto.IconUrl)) occasion.IconUrl = dto.IconUrl;
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             return await GetByIdAsync(occasion.OccasionId) ??  throw new Exception("Occasion updation failed");
 
         }
 
         public async Task<bool> DeleteOccasionAsync(int id)
         {
-            var occasion = await _Context.Occasions.FindAsync(id);
+            var occasion = await _context.Occasions.FindAsync(id);
             if (occasion == null) return false;
-            _Context.Occasions.Remove(occasion);
-            await _Context.SaveChangesAsync();
+            _context.Occasions.Remove(occasion);
+            await _context.SaveChangesAsync();
             return true;
         }
 
         public async Task<bool> ToggleActiveAsync(int id)
         {
-            var occasion = await _Context.Occasions.FindAsync(id);
+            var occasion = await _context.Occasions.FindAsync(id);
             if (occasion == null) return false;
             occasion.IsActive = !occasion.IsActive;
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             return true;
         }
     }

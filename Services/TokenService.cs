@@ -19,14 +19,14 @@
              
              private readonly UserManager<AppUser> _UserManager;
              
-             private readonly ApplicationDBContext  _Context;
+             private readonly ApplicationDBContext  _context;
      
              public TokenService(IConfiguration config ,  UserManager<AppUser> userManager , ApplicationDBContext context)
              {
                  _config = config;
                  _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["JWT:SigninKey"]));
                  _UserManager = userManager;
-                 _Context = context;
+                 _context = context;
                  
              }
              
@@ -64,13 +64,13 @@
                  var token = TokenHandeler.CreateToken(tokenDescriptor);
                  var AccessToken = TokenHandeler.WriteToken(token);
                  var refreshToken = GenerateRefreshToken();
-                 _Context.RefreshTokens.Add(new RefreshToken
+                 _context.RefreshTokens.Add(new RefreshToken
                  {
                      Token = refreshToken,
                      Expires = DateTime.Now.AddDays(7),
                      UserId = user.Id
                  });
-                 await _Context.SaveChangesAsync();
+                 await _context.SaveChangesAsync();
                  
                  return (AccessToken, refreshToken);
              }

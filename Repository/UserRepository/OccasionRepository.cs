@@ -7,16 +7,16 @@
 
     public class OccasionRepository: IOccasionService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
 
         public OccasionRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
         
         public async Task<List<OccasionDto>> GetOccasionsAsync()
         {
-            var Occasions = await _Context.Occasions.Where(o => o.IsActive).OrderBy(o => o.CreateAt).ToListAsync();
+            var Occasions = await _context.Occasions.Where(o => o.IsActive).OrderBy(o => o.CreateAt).ToListAsync();
             return  Occasions.Select(o=>new  OccasionDto
             {
                 OccasionId = o.OccasionId,

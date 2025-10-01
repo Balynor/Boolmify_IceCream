@@ -8,16 +8,16 @@
 
         public class AdminTicketRepository :IAdminTicketService
         {
-            private readonly ApplicationDBContext _Context;
+            private readonly ApplicationDBContext _context;
 
             public AdminTicketRepository(ApplicationDBContext context)
             {
-                _Context = context;
+                _context = context;
             }
             public async Task<IEnumerable<TicketDto>> GetAllAsync(TicketStatus? status =null, int? userId = null
                 , string? search = null , int pageNumber = 1, int pageSize = 10)
             {
-             var query =  _Context.Tickets.Include(t => t.User)
+             var query =  _context.Tickets.Include(t => t.User)
                  .Include(t => t.Order).Include(t=>t.Messages)
                  .AsQueryable();
              
@@ -56,7 +56,7 @@
 
             public async Task<TicketDto?> GetById(int id)
             {
-                var ticket = await _Context.Tickets.Include(t => t.User)
+                var ticket = await _context.Tickets.Include(t => t.User)
                     .Include(t => t.Order).Include(t=>t.Messages)
                     .ThenInclude(t=>t.Sender)
                     .FirstOrDefaultAsync(i => i.TicketId == id);
@@ -92,13 +92,13 @@
                     Status = TicketStatus.Open,
                     CreatedAt = DateTime.UtcNow,
                 };
-                _Context.Tickets.Add(ticket);
-                await _Context.SaveChangesAsync();
+                _context.Tickets.Add(ticket);
+                await _context.SaveChangesAsync();
                 return  new TicketDto
                 {
                     TicketId = ticket.TicketId,
                     UserId = ticket.UserId,
-                    UserName = (await _Context.Users.FindAsync(ticket.UserId))?.UserName ?? "",
+                    UserName = (await _context.Users.FindAsync(ticket.UserId))?.UserName ?? "",
                     OrderId = ticket.OrderId,
                     Subject = ticket.Subject,
                     Status = ticket.Status.ToString(),
@@ -109,7 +109,7 @@
 
             public async Task<TicketMessageDto> ReplyAsync(int ticketId, CreateTicketMessageDto dto)
             {
-                var ticket = await _Context.Tickets.Include(t => t.User)
+                var ticket = await _context.Tickets.Include(t => t.User)
                     .Include(t=>t.Messages).FirstOrDefaultAsync(t=>t.TicketId == ticketId);
                 if (ticket == null) throw new Exception("Ticket not found");
                 var message = new TicketMessage
@@ -120,8 +120,8 @@
                     CreatedAt = DateTime.Now
                 };
                 ticket.Messages.Add(message);
-                await _Context.SaveChangesAsync();
-                var sender = await _Context.Users.FindAsync(dto.SenderId);
+                await _context.SaveChangesAsync();
+                var sender = await _context.Users.FindAsync(dto.SenderId);
 
                 return new TicketMessageDto
                 {
@@ -136,12 +136,12 @@
 
             public async Task<TicketDto> UpdateAsync(UpdateTicketStatusDto dto)
             {
-               var ticket = await _Context.Tickets.Include(t => t.User)
+               var ticket = await _context.Tickets.Include(t => t.User)
                    .Include(t=>t.Messages).ThenInclude(t=>t.Sender).FirstOrDefaultAsync(t=>t.TicketId==dto.TicketId);
                if(ticket==null) throw new Exception("Ticket not found");
                ticket.Status = dto.Status;
                ticket.UpdateAt = DateTime.Now;
-               await _Context.SaveChangesAsync();
+               await _context.SaveChangesAsync();
 
                return new TicketDto
                {
@@ -167,13 +167,13 @@
 
             public async Task<bool> DeleteAsync(int id)
             {
-                var ticket = await _Context.Tickets.Include(t => t.Messages)
+                var ticket = await _context.Tickets.Include(t => t.Messages)
                     .Include(t=>t.User)
                     .FirstOrDefaultAsync(t=>t.TicketId == id);
               if(ticket == null) return false;
-              _Context.TicketMessages.RemoveRange(ticket.Messages);
-              _Context.Tickets.Remove(ticket);
-              await _Context.SaveChangesAsync();
+              _context.TicketMessages.RemoveRange(ticket.Messages);
+              _context.Tickets.Remove(ticket);
+              await _context.SaveChangesAsync();
               return true;
             }
         }

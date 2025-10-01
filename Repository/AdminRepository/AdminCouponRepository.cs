@@ -8,15 +8,15 @@
 
     public class AdminCouponRepository:IAdminCouponService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
 
         public AdminCouponRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
         public async Task<IEnumerable<CouponDto>> GetAllAsync(string? search = null, int pageNumber = 1, int pageSize = 10)
         {
-            var query = _Context.Coupons.AsQueryable();
+            var query = _context.Coupons.AsQueryable();
             if (!string.IsNullOrWhiteSpace(search)) query = query.Where(c=>c.Code.Contains(search));
 
             return await query.OrderByDescending(c => c.CouponId)
@@ -37,7 +37,7 @@
 
         public async Task<CouponDto?> GetByIdAsync(int id)
         {
-           var coupon = await _Context.Coupons.FirstOrDefaultAsync(c => c.CouponId == id);
+           var coupon = await _context.Coupons.FirstOrDefaultAsync(c => c.CouponId == id);
            if (coupon == null) return null;
            return new CouponDto
            {
@@ -58,7 +58,7 @@
             if (!Enum.TryParse<DiscountType>(dto.DiscountType, true, out var discountType))
                 throw new Exception("Invalid discount type");
             
-            if (await _Context.Coupons.AnyAsync(c => c.Code == dto.Code))
+            if (await _context.Coupons.AnyAsync(c => c.Code == dto.Code))
                 throw new Exception("Coupon code already exists.");
 
             var coupon = new Coupon
@@ -71,14 +71,14 @@
                 IsActive = true,
                 ValidFrom = DateTime.Now
             };
-            _Context.Coupons.Add(coupon);
-            await _Context.SaveChangesAsync();
+            _context.Coupons.Add(coupon);
+            await _context.SaveChangesAsync();
             return await GetByIdAsync(coupon.CouponId) ?? throw new Exception("Coupon creation failed");
         }
 
         public async Task<CouponDto> UpdateAsync(UpdateCouponDto dto)
         {
-           var  coupon = await _Context.Coupons.FindAsync(dto.CouponId);
+           var  coupon = await _context.Coupons.FindAsync(dto.CouponId);
            if (coupon == null) return null;
            if (!string.IsNullOrWhiteSpace(dto.Code))  coupon.Code = dto.Code;
            if (!string.IsNullOrWhiteSpace(dto.DiscountType) &&
@@ -92,27 +92,27 @@
            if (dto.ValidFrom.HasValue) coupon.ValidFrom = dto.ValidFrom.Value;
            if (dto.ValidTo.HasValue) coupon.ValidTo = dto.ValidTo.Value;
            if (dto.IsActive.HasValue) coupon.IsActive = dto.IsActive.Value;
-           await _Context.SaveChangesAsync();
+           await _context.SaveChangesAsync();
            return await GetByIdAsync(coupon.CouponId);
            
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            var coupon = await _Context.Coupons.FindAsync(id);
+            var coupon = await _context.Coupons.FindAsync(id);
             if (coupon == null) return false;
-            _Context.Coupons.Remove(coupon);
-            await _Context.SaveChangesAsync();
+            _context.Coupons.Remove(coupon);
+            await _context.SaveChangesAsync();
             return true;
         }
 
         public async Task<bool> ToggleActiveAsync(int id)
         {
-            var  coupon = await _Context.Coupons.FindAsync(id);
+            var  coupon = await _context.Coupons.FindAsync(id);
             if (coupon == null) return false;
             
             coupon.IsActive = !coupon.IsActive;
-            await _Context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             return true ;
         }
     }

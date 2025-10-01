@@ -9,15 +9,15 @@
     public class AdminFAQRepository:IAdminFAQService
     {
         
-        private readonly ApplicationDBContext _Context;
+        private readonly ApplicationDBContext _context;
 
         public AdminFAQRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
         public async Task<IEnumerable<FAQDto>> GetAllAsync(string? search = null, int pageNumber = 1, int pageSize = 10)
         {
-          var query = _Context.FAQs.AsQueryable();
+          var query = _context.FAQs.AsQueryable();
           if (!string.IsNullOrWhiteSpace(search)) query= query.Where
               (f=>f.Question.Contains(search)|| f.Answer.Contains(search));
           return await query.OrderByDescending(f => f.CreatedAt).Skip((pageNumber - 1) * pageSize)
@@ -34,7 +34,7 @@
 
         public async Task<FAQDto?> GetByIdAsync(int id)
         {
-            var faq = await _Context.FAQs.FindAsync(id);
+            var faq = await _context.FAQs.FindAsync(id);
             if (faq == null) return null;
             return new FAQDto
             {
@@ -56,29 +56,29 @@
                 CreatedAt = DateTime.Now,
                 IsActive = true
             };
-             _Context.FAQs.Add(faq);
-             await _Context.SaveChangesAsync();
+             _context.FAQs.Add(faq);
+             await _context.SaveChangesAsync();
              return await GetByIdAsync(faq.FaqId) ?? throw new Exception("FAQ creation failed");
         }
 
         public async Task<FAQDto> UpdateAsync(UpdateFAQDto dto)
         {
-           var faq = await _Context.FAQs.FindAsync(dto.FaqId);
+           var faq = await _context.FAQs.FindAsync(dto.FaqId);
            if (faq == null) return null;
            if (!string.IsNullOrWhiteSpace(dto.Question)) faq.Question = dto.Question;
            if (!string.IsNullOrWhiteSpace(dto.Answer)) faq.Answer = dto.Answer;
            faq.UpdateAt = DateTime.Now;
-           await _Context.SaveChangesAsync();
+           await _context.SaveChangesAsync();
            return await GetByIdAsync(faq.FaqId);
         }
 
         public async Task<FAQDto?> ToogleActiveAsync(int id)
         {
-            var faq = await _Context.FAQs.FirstOrDefaultAsync(f=>f.FaqId == id);
+            var faq = await _context.FAQs.FirstOrDefaultAsync(f=>f.FaqId == id);
             if (faq == null) return null;
             faq.IsActive = !faq.IsActive;
-            await _Context.SaveChangesAsync();
-             return await _Context.FAQs.Select(f=>new FAQDto
+            await _context.SaveChangesAsync();
+             return await _context.FAQs.Select(f=>new FAQDto
             {
                 FaqId = faq.FaqId,
                 Question = faq.Question,
@@ -89,10 +89,10 @@
         }
         public async Task<bool> DeleteAsync(int id)
         {
-            var faq = await _Context.FAQs.FindAsync(id);
+            var faq = await _context.FAQs.FindAsync(id);
             if (faq == null) return false;
-            _Context.FAQs.Remove(faq);
-             await _Context.SaveChangesAsync();
+            _context.FAQs.Remove(faq);
+             await _context.SaveChangesAsync();
              return true;
             
         }

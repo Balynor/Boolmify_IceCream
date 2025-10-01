@@ -8,15 +8,15 @@
 
     public class AdminOrderRepository:IAdminOrderService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
 
         public AdminOrderRepository(ApplicationDBContext context)
         {
-            _Context = context;
+            _context = context;
         }
         public async Task<IEnumerable<OrderDto>> GetAllAsync(int pageNumber = 1, int pageSize = 10, int? userId = null, string? status = null)
         {
-            var query = _Context.Orders
+            var query = _context.Orders
                 .Include(o => o.OrderItems)
                 .ThenInclude(oi=>oi.Product)
                 .Include(o => o.OrderItems)
@@ -85,7 +85,7 @@
 
         public async Task<OrderDto> GetByIdAsync(int id)
         { 
-            var order = await _Context.Orders
+            var order = await _context.Orders
                 .Include(o => o.OrderItems).ThenInclude(oi => oi.Product)
                 .Include(o => o.OrderItems).ThenInclude(oi => oi.OrderItemsAddOns).ThenInclude(oa => oa.ProductAddOn)
                 .Include(o => o.Payments)
@@ -151,7 +151,7 @@
         public async Task<OrderDto> UpdateStatusAsync(int id, string newStatus)
         {
             
-            var order = await _Context.Orders
+            var order = await _context.Orders
                 .Include(o => o.OrderItems).ThenInclude(oi => oi.Product)
                 .Include(o => o.OrderItems).ThenInclude(oi => oi.OrderItemsAddOns).ThenInclude(oa => oa.ProductAddOn)
                 .Include(o => o.Payments)
@@ -165,7 +165,7 @@
         throw new Exception($"Invalid status: {newStatus}");
 
     order.Status = parsedStatus;
-    await _Context.SaveChangesAsync();
+    await _context.SaveChangesAsync();
 
     // همون خروجی مشابه GetByIdAsync
     return new OrderDto
@@ -224,12 +224,12 @@
 
         public async Task<bool> DeleteAsync(int id)
         {
-            var order = await _Context.Orders.Include
+            var order = await _context.Orders.Include
                 (o=>o.OrderItems).FirstOrDefaultAsync(o=>o.OrderId == id);
             if (order == null) return false;
-            _Context.OrderItems.RemoveRange(order.OrderItems);
-            _Context.Orders.Remove(order);
-            await _Context.SaveChangesAsync();
+            _context.OrderItems.RemoveRange(order.OrderItems);
+            _context.Orders.Remove(order);
+            await _context.SaveChangesAsync();
             return true;
 
         }

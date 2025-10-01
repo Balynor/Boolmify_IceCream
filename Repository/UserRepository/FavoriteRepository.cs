@@ -10,22 +10,22 @@
 
     public class FavoriteRepository:IFavoriteService
     {
-        private readonly ApplicationDBContext  _Context;
+        private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
 
         public FavoriteRepository(ApplicationDBContext context, IMapper mapper)
         {
-            _Context = context;
+            _context = context;
             _mapper = mapper;
         }
         public async Task<bool> ToggleFavoriteAsync(int userId, int productId)
         {
-          var existing = await _Context.Favorites.
+          var existing = await _context.Favorites.
               FirstOrDefaultAsync(f=>f.UserId == userId && f.ProductId == productId);
 
           if (existing != null)
           {
-              _Context.Favorites.Remove(existing);
+              _context.Favorites.Remove(existing);
           }
           else
           {
@@ -36,20 +36,20 @@
                   CreatedAt = DateTime.Now
 
               };
-              await _Context.Favorites.AddAsync(favorite);
+              await _context.Favorites.AddAsync(favorite);
               
           }
-          return await _Context.SaveChangesAsync() > 0;
+          return await _context.SaveChangesAsync() > 0;
         }
         //برای چک‌کردن توی UI که مثلا دکمه Like روشن باشه یا نه
         public async Task<bool> IsFavoriteAsync(int userId, int productId)
         {
-          return await _Context.Favorites.AnyAsync(f => f.UserId == userId && f.ProductId == productId);
+          return await _context.Favorites.AnyAsync(f => f.UserId == userId && f.ProductId == productId);
         }
 
         public async Task<IEnumerable<FavoriteDto>> GetFavoritesAsync(int userId)
         {
-            return await _Context.Favorites.Where(f => f.UserId == userId)
+            return await _context.Favorites.Where(f => f.UserId == userId)
                 .Include(f => f.Product).ThenInclude(p => p.Images)
                 .OrderByDescending(f => f.CreatedAt)
                 .ProjectTo<FavoriteDto>(_mapper.ConfigurationProvider).ToListAsync();
