@@ -47,7 +47,7 @@
         public async Task<int> MarkAllAsReadAsynce(int userId)
         {
           var items = await _context.Notifications.Where
-              (n => n.UserId == userId && n.IsRead).ToListAsync();
+              (n => n.UserId == userId && !n.IsRead).ToListAsync();
 
           foreach (var n in items) n.IsRead = true;
           await _context.SaveChangesAsync();
