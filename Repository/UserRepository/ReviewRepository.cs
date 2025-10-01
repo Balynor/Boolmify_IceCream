@@ -52,7 +52,7 @@
 
         public async Task<IEnumerable<ReviewDto>> GetReviewsForProductAsync(int productId)
         {
-           var  reviews = _Context.Reviews.Include(r=>r.User)
+           var  reviews = await _Context.Reviews.Include(r=>r.User)
                .Where(r=>r.ProductId == productId).OrderByDescending(r=>r.CreatedAt).ToListAsync();
            return _mapper.Map<IEnumerable<ReviewDto>>(reviews);
         }

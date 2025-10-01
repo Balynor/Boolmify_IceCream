@@ -29,19 +29,27 @@
               RecipientName = dto.RecipientName,
               RecipientPhone = dto.RecipientPhone,
               RecipientAddress = dto.RecipientAddress,
-              DeliveryDate = dto.DeliveryDate,
               Status = OrderStatus.Pending,
               TotalAmount = totalAmount,
               DiscountAmount = 0, // بعداً اگر کوپن اعمال شد تغییر می‌کنه
               FinalAmouont = totalAmount,
-              CreateAt = DateTime.UtcNow,
+              CreateAt = DateTime.Now,
+              
               OrderItems = cart.Items.Select(i => new OrderItem
               {
                   ProductId = i.ProductId,
                   Quantity = i.Quantity,
                   UnitPrice = i.Product.Price
               }).ToList()
-          };  
+          };
+          if (dto.DeliveryDate.HasValue)
+          {
+              order.RequestedDeliveryDate = dto.DeliveryDate.Value;
+          }
+          else
+          {
+              order.DeliveryDate = DateTime.Now.AddDays(1);
+          }
           await _Context.Orders.AddAsync(order);
           cart.Items.Clear();
           await _Context.SaveChangesAsync();

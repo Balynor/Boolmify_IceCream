@@ -28,7 +28,7 @@
             await _Context.SaveChangesAsync();
             
             var reviewwithUser = await _Context.Reviews.Include(r=>r.User)
-                .FirstOrDefaultAsync(r=>r.UserId == id);
+                .FirstOrDefaultAsync(r=>r.ReviewId ==review.ReviewId);
             return _mapper.Map<ReviewDto>(reviewwithUser);
         }
 

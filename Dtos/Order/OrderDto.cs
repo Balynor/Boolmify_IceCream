@@ -17,6 +17,7 @@
         public string? GiftFrom { get; set; }
 
         public DateTime DeliveryDate { get; set; }
+        public DateTime? RequestedDeliveryDate { get; set; }
         public string Status { get; set; } = default!;
         public decimal TotalAmount { get; set; }
         public DateTime CreateAt { get; set; }

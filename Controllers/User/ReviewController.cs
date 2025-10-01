@@ -30,7 +30,7 @@
         }
         [AllowAnonymous]
         [HttpGet("{id}" ,  Name = "GetReviews")]
-        public async Task<ActionResult<IEnumerable<ReviewDto>>> GetAllReviews(int id)
+        public async Task<ActionResult<IEnumerable<ReviewDto>>> GetReviewsForProduct(int id)
         {
             var reviews = await _reviewService.GetReviewsForProductAsync(id);
             return Ok(reviews);
@@ -57,11 +57,4 @@
             return NoContent();
         }
         
-        [AllowAnonymous]
-        [HttpGet("GetAllreviews")]
-        public async Task<IActionResult> GetAllReviews([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
-        {
-            var reviews =await _reviewService.GetAllReviewsAsync(pageNumber, pageSize);
-            return Ok(reviews);
-        }
     }

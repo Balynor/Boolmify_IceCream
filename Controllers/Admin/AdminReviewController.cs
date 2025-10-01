@@ -25,9 +25,9 @@
         }
 
         [HttpGet("{id}",  Name = "GetReviewById")]
-        public async Task<IActionResult> GetReviewAsync(int reviewId)
+        public async Task<IActionResult> GetReviewAsync( [FromRoute] int id)
         {
-            var  review = await _reviewService.GetReviewAsync(reviewId);
+            var  review = await _reviewService.GetReviewAsync(id);
             if (review == null) return NotFound("Review not found");
             return Ok(review);
         }

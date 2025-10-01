@@ -1,12 +1,20 @@
 {
   "Version": 1,
-  "Hash": "u18F0FDR5LMoEhkD7LKkvgm5yNF+y03OTgaEycCRejE=",
+  "Hash": "lRjoBHUwYrApNj6RXBtJ4OUFYqvYrAIxLcyKxPJjBVs=",
   "Source": "Boolmify",
   "BasePath": "_content/Boolmify",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "Boolmify/wwwroot",
+      "Source": "Boolmify",
+      "ContentRoot": "/Users/mamali/RiderProjects/Boolmify/Boolmify/wwwroot/",
+      "BasePath": "_content/Boolmify",
+      "Pattern": "**"
+    }
+  ],
   "Assets": [],
   "Endpoints": []
 }
