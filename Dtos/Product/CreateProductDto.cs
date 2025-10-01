@@ -16,8 +16,6 @@
         [StringLength(1000)]
         public string? Description { get; set; }
         
-        public string? ImageUrl { get; set; }
-        
         [Required]
         [Range(0.0, double.MaxValue)]
         public decimal Price { get; set; }

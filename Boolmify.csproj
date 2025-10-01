@@ -30,6 +30,7 @@
 
     <ItemGroup>
       <Folder Include="Extentions\" />
+      <Folder Include="wwwroot\Uploads\Product\" />
     </ItemGroup>
 
 </Project>

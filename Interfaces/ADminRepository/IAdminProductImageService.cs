@@ -13,4 +13,6 @@
 
         Task<bool> SetPrimaryAsync(int imageId); // ضمانت حداکثر یکی Primary
         Task<bool> ReorderAsync(int imageId, int newSortOrder);
+        
+        
     }

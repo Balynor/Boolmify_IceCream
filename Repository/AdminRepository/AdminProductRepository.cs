@@ -288,7 +288,8 @@
             {
                 // حذف تصاویر قدیمی
                 _Context.ProductImages.RemoveRange(product.Images);
-
+                //set kardan primery
+                bool hasPrimery = dto.Images.Any(i=>i.IsPrimary);
                 // اضافه کردن تصاویر جدید
                 int order = 0;
                 foreach (var img in dto.Images)

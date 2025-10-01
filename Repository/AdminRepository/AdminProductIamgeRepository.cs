@@ -12,11 +12,14 @@
     {
         private readonly ApplicationDBContext _Context;
         private readonly IMapper _mapper;
+        private readonly IWebHostEnvironment _env;
 
-        public AdminProductIamgeRepository(ApplicationDBContext context, IMapper mapper)
+        public AdminProductIamgeRepository(ApplicationDBContext context, IMapper mapper , IWebHostEnvironment env)
         {
             _Context = context;
             _mapper = mapper;
+            _env = env;
+            
         }
         public async Task<List<ProductImageDto>> GetByProductAsync(int productId)
         {
@@ -103,4 +106,6 @@
             await _Context.SaveChangesAsync();
             return true;
         }
+
+     
     }
