@@ -9,12 +9,12 @@
 
     namespace Boolmify.Repository.UserRepository;
 
-    public class ReviewRep:IReviewService
+    public class ReviewRepository:IReviewService
     {
         private readonly ApplicationDBContext  _Context;
         private readonly IMapper _mapper;
 
-        public ReviewRep(ApplicationDBContext context, IMapper mapper)
+        public ReviewRepository(ApplicationDBContext context, IMapper mapper)
         {
             _Context = context;
             _mapper = mapper;

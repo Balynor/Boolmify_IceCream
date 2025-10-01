@@ -7,12 +7,12 @@
 
     namespace Boolmify.Repository.AdminRepository;
 
-    public class AdminPaymentAsync:IAdminPaymentService
+    public class AdminPaymentRepository:IAdminPaymentService
     {
         private readonly ApplicationDBContext  _Context;
         private readonly IMapper _mapper;
 
-        public AdminPaymentAsync(ApplicationDBContext context, IMapper mapper)
+        public AdminPaymentRepository(ApplicationDBContext context, IMapper mapper)
         {
             _Context = context;
             _mapper = mapper;

@@ -4,9 +4,12 @@
     using Boolmify.Helper;
     using Boolmify.Interfaces;
     using Boolmify.Interfaces.ADminRepository;
+    using Boolmify.Interfaces.USerService;
     using Boolmify.Mapping;
     using Boolmify.Models;
+    using Boolmify.Repository;
     using Boolmify.Repository.AdminRepository;
+    using Boolmify.Repository.UserRepository;
     using Boolmify.Services;
     using Microsoft.AspNetCore.Authentication.JwtBearer;
     using Microsoft.AspNetCore.Identity;
@@ -81,6 +84,31 @@
     builder.Services.AddScoped<IAdminOrderService, AdminOrderRepository>();
     builder.Services.AddScoped<IAdminProductService, AdminProductRepository>();
     builder.Services.AddScoped<IAdminTicketService, AdminTicketRepository>();
+    builder.Services.AddScoped<IAdminCommentService, AdminCommentRepository>();
+    builder.Services.AddScoped<IAdminFavoriteService, AdminFavoriteRepository>();
+    builder.Services.AddScoped<IAdminPaymentService, AdminPaymentRepository>();
+    builder.Services.AddScoped<IAdminProductAddOnService, AdminProductAddOnRepository>();
+    builder.Services.AddScoped<IAdminProductImageService, AdminProductIamgeRepository>();
+    builder.Services.AddScoped<IAdminReviewService, AdminReviewRepository>();
+    builder.Services.AddScoped<IUploadService, UploadRepository>();
+    builder.Services.AddScoped<ICategorySearchService, CategorySearchRepository>();
+    builder.Services.AddScoped<IOccasionSearchService, OccasionSearchRepository>();
+    builder.Services.AddScoped<ILandingService, LandingRepository>();
+    builder.Services.AddScoped<IBannerService, BannerRepository>();
+    builder.Services.AddScoped<ICartService, CartRepository>();
+    builder.Services.AddScoped<ICategoryService,CategoryRepository >();
+    builder.Services.AddScoped<ICommentService, CommentRepository>();
+    builder.Services.AddScoped<ICouponService, CouponRepository>();
+    builder.Services.AddScoped<IFaqService, FaqRepository>();
+    builder.Services.AddScoped<IFavoriteService, FavoriteRepository>();
+    builder.Services.AddScoped<IOccasionService, OccasionRepository>();
+    builder.Services.AddScoped<IOrderService, OrderRepository>();
+    builder.Services.AddScoped<IPaymentService, PaymentRepository>();
+    builder.Services.AddScoped<IProductAddOnService, ProductAddOnRepository>();
+    builder.Services.AddScoped<IProductCatalogService, ProductCatalogRepository>();
+    builder.Services.AddScoped<IReviewService, ReviewRepository>();
+    builder.Services.AddScoped<IUserService, UserRepository>();
+    
     
     
     builder.Services.AddIdentity<AppUser, IdentityRole<int>>(option =>
