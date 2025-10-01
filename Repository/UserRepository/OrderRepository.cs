@@ -1,6 +1,7 @@
     using AutoMapper;
     using Boolmify.Data;
     using Boolmify.Dtos.Order;
+    using Boolmify.Interfaces;
     using Boolmify.Interfaces.USerService;
     using Boolmify.Models;
     using Microsoft.EntityFrameworkCore;
@@ -11,11 +12,12 @@
     {
         private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
-
-        public OrderRepository(ApplicationDBContext context,  IMapper mapper)
+        private readonly INotificationService  _notifService;
+        public OrderRepository(ApplicationDBContext context,  IMapper mapper , INotificationService notifService)
         {
             _context = context;
             _mapper = mapper;
+            _notifService = notifService;
         }
         public async Task<OrderDto> CreateOrderAsync(int userId, CreateOrderDto dto)
         {
@@ -53,6 +55,11 @@
           await _context.Orders.AddAsync(order);
           cart.Items.Clear();
           await _context.SaveChangesAsync();
+          await _notifService.CreateAsync(userId: userId,
+              title: "سفارش شما ثبت شد",
+              message: $"سفارش #{order.OrderId} با مبلغ {order.FinalAmouont:n0} ثبت شد.",
+              type: NotificationType.OrderCreated,
+              orderId: order.OrderId);
           
           return _mapper.Map<OrderDto>(order);
         }

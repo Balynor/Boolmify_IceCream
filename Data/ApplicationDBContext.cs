@@ -242,7 +242,24 @@
                 .HasForeignKey(f => f.ProductId)
                 .OnDelete(DeleteBehavior.Cascade);
             
+            //notfication
+            builder.Entity<Notification>(cfg =>
+            {
+                cfg.HasKey(n => n.NotificationId);
+                cfg.HasOne(n => n.User)
+                    .WithMany(u => u.Notifications)
+                    .HasForeignKey(n => n.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                cfg.Property(n => n.Title).HasMaxLength(150).IsRequired();
+                cfg.Property(n => n.Message).HasMaxLength(1000).IsRequired();
+            });
+            
         }
+        
+        //Notification
+        public DbSet<Notification> Notifications { get; set; } = default!;
+        
         //RefreshToken
         public DbSet<RefreshToken> RefreshTokens { get; set; } = default!;
         

@@ -26,7 +26,7 @@
         
         public virtual List<Favorite> Favorites { get; set; } = new();
         public List<RefreshToken> RefreshTokens { get; set; } = new ();
-
+        public virtual List<Notification> Notifications { get; set; } = new();
         public virtual List<Ticket> Tickets { get; set; } = new();
 
     }

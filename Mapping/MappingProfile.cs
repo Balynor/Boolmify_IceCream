@@ -1,4 +1,5 @@
     using AutoMapper;
+    using Boolmify.Dtos;
     using Boolmify.Dtos.Account;
     using Boolmify.Dtos.AddOn;
     using Boolmify.Dtos.BannerDto;
@@ -141,6 +142,12 @@
                 .ForMember(dest => dest.ImageUrls, opt => opt.MapFrom(src =>
                     src.Product.Images.Select(i => i.ImageUrl).ToList()
                 ));
+            
+            //Notification
+            CreateMap<Notification, NotificationDto>()
+                .ForMember(d => d.Type, opt => opt.MapFrom(s => s.Type.ToString()));
+
+
         }
     }
     

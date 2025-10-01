@@ -1,5 +1,6 @@
     using Boolmify.Data;
     using Boolmify.Dtos.Order;
+    using Boolmify.Interfaces;
     using Boolmify.Interfaces.ADminRepository;
     using Boolmify.Models;
     using Microsoft.EntityFrameworkCore;
@@ -9,10 +10,11 @@
     public class AdminOrderRepository:IAdminOrderService
     {
         private readonly ApplicationDBContext  _context;
-
-        public AdminOrderRepository(ApplicationDBContext context)
+        private readonly INotificationService _notifService;
+        public AdminOrderRepository(ApplicationDBContext context ,  INotificationService notifService)
         {
             _context = context;
+            _notifService = notifService;
         }
         public async Task<IEnumerable<OrderDto>> GetAllAsync(int pageNumber = 1, int pageSize = 10, int? userId = null, string? status = null)
         {
@@ -166,6 +168,51 @@
 
     order.Status = parsedStatus;
     await _context.SaveChangesAsync();
+    string title;
+    string message;
+    NotificationType type;
+
+    switch (parsedStatus)
+    {
+        case OrderStatus.Paid:
+            title = "پرداخت موفق";
+            message = $"سفارش #{order.OrderId} با موفقیت پرداخت شد.";
+            type = NotificationType.PaymentSucceeded;
+            break;
+
+        case OrderStatus.Shipped:
+            title = "سفارش ارسال شد";
+            message = $"سفارش #{order.OrderId} برای شما ارسال گردید.";
+            type = NotificationType.OrderShipped;
+            break;
+
+        case OrderStatus.Delivered:
+            title = "تحویل موفق";
+            message = $"سفارش #{order.OrderId} تحویل داده شد.";
+            type = NotificationType.OrderDelivered;
+            break;
+
+        case OrderStatus.Cancelled:
+            title = "سفارش لغو شد";
+            message = $"سفارش #{order.OrderId} لغو شد.";
+            type = NotificationType.OrderCancelled;
+            break;
+        default:
+            title = "وضعیت سفارش تغییر کرد";
+            message = $"سفارش #{order.OrderId} الان در وضعیت {parsedStatus} قرار گرفت.";
+            type = NotificationType.GeneralMessage;
+            break;
+
+    }
+
+    // 🔔 نوتیفیکیشن به کاربر
+    await _notifService.CreateAsync(
+        userId: order.UserId,
+        title: title,
+        message: message,
+        type: type,
+        orderId: order.OrderId
+    );
 
     // همون خروجی مشابه GetByIdAsync
     return new OrderDto

@@ -1,6 +1,7 @@
     using AutoMapper;
     using Boolmify.Data;
     using Boolmify.Dtos.Payment;
+    using Boolmify.Interfaces;
     using Boolmify.Interfaces.USerService;
     using Boolmify.Models;
     using Microsoft.EntityFrameworkCore;
@@ -11,11 +12,14 @@
     {
         private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
+        private readonly INotificationService _notifService;
+        
 
-        public PaymentRepository(ApplicationDBContext context, IMapper mapper)
+        public PaymentRepository(ApplicationDBContext context, IMapper mapper , INotificationService notifService)
         {
             _context = context;
             _mapper = mapper;
+            _notifService = notifService;
         }
         public async Task<PaymentDto?> CreatePaymentAsync(CreatePaymentDto dto, int userId)
         {
@@ -30,6 +34,15 @@
            };
             _context.Payments.Add(payment);
            await _context.SaveChangesAsync();
+           
+           await _notifService.CreateAsync(
+               userId: order.UserId,
+               title: "پرداخت موفق",
+               message: $"پرداخت سفارش #{order.OrderId} با موفقیت انجام شد.",
+               type: NotificationType.PaymentSucceeded,
+               orderId: order.OrderId
+           );
+
            return _mapper.Map<PaymentDto>(payment);
         }
 
@@ -57,12 +70,26 @@
                payment.TransactionId = transactionId;
                payment.PaidAt = DateTime.Now;
                payment.GatewayMessage = message ?? "Payment successful";
+               await _notifService.CreateAsync(
+                   userId: payment.Order.UserId,
+                   title: "پرداخت موفق",
+                   message: $"پرداخت سفارش #{payment.OrderId} با موفقیت انجام شد.",
+                   type: NotificationType.PaymentSucceeded,
+                   orderId: payment.OrderId
+               );
            }
            else
            {
                payment.Status = PaymentStatus.Failed;
                payment.TransactionId = transactionId;
                payment.GatewayMessage = message ?? "Payment failed";
+               await _notifService.CreateAsync(
+                   userId: payment.Order.UserId,
+                   title: "پرداخت ناموفق",
+                   message: $"پرداخت سفارش #{payment.OrderId} کامل نشد. لطفاً مجدداً تلاش کنید.",
+                   type: NotificationType.PaymentFailed,
+                   orderId: payment.OrderId
+               );
            }
            await _context.SaveChangesAsync();
            return _mapper.Map<PaymentDto>(payment);

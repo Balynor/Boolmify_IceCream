@@ -73,6 +73,9 @@
         options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             
     });
+    builder.Services.AddSignalR();
+
+    
     
     builder.Services.AddScoped<ITokenService , TokenService > ();
     builder.Services.AddScoped<IAdminUserService, AdminUserRepository>();
@@ -108,6 +111,7 @@
     builder.Services.AddScoped<IProductCatalogService, ProductCatalogRepository>();
     builder.Services.AddScoped<IReviewService, ReviewRepository>();
     builder.Services.AddScoped<IUserService, UserRepository>();
+    builder.Services.AddScoped<INotificationService, NotificationRepository>();
     
     
     
@@ -147,6 +151,7 @@
     });
     var app = builder.Build();
 
+    app.MapHub<Boolmify.Hub.NotificationsHub>("/hubs/notifications");
     // Seed roles & admin
     using (var scope = app.Services.CreateScope())
     {
