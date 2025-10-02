@@ -167,6 +167,7 @@
         app.UseSwagger();
         app.UseSwaggerUI();
     }
+    app.UseStaticFiles();
     app.UseHttpsRedirection();
     app.UseMiddleware<Boolmify.Middleware.ErrorHandlingMiddleware>();
     app.UseAuthentication();

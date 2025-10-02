@@ -23,7 +23,7 @@
             return Ok(orders);
         }
 
-        [HttpGet("{id}" , Name = "GetOrderById")]
+        [HttpGet("{id}" , Name = "AdminGetOrderById")]
         public async Task<ActionResult<OrderDto>> GetById(int id)
         {
             var order = await _orderService.GetByIdAsync(id);

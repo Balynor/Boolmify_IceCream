@@ -28,7 +28,7 @@
             return Ok(order);
         }
 //History
-        [HttpGet("{id}" , Name = "GetMyOrderById")]
+        [HttpGet("{id}" , Name = "UserGetMyOrderById")]
         public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrderById(int id)
         {
             var userId = GetUserId();
@@ -37,7 +37,7 @@
             return Ok(order);
         }
 
-        [HttpGet("{id}" ,  Name = "GetOrderById")]
+        [HttpGet("order/{id}" ,  Name = "GetOrderById")]
         public async Task<ActionResult<OrderDto>> GetOrderByIdAsync(int id)
         {
             var userId = GetUserId();

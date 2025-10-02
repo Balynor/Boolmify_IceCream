@@ -4,7 +4,7 @@
 
     namespace Boolmify.Controllers;
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/[controller]")]
     [AllowAnonymous]
     public class CategorySearchController:ControllerBase
     {
@@ -14,6 +14,7 @@
         {
             _searchService = searchService;
         }
+        [HttpGet("{categoryId}/search")]
         public async Task<IActionResult> SearchInCategory(int categoryId, [FromQuery] string query, [FromQuery] int take = 10)
         {
             if (string.IsNullOrWhiteSpace(query))

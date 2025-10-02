@@ -1,24 +1,35 @@
+    using Boolmify.Dtos.Product;
     using Boolmify.Interfaces;
     using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
 
     namespace Boolmify.Controllers;
+
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/[controller]")]
     [Authorize(Roles = "Admin")]
-    public class UploadController: ControllerBase
+    public class UploadController : ControllerBase
     {
         private readonly IUploadService _service;
 
         public UploadController(IUploadService service)
         {
-         _service = service;   
+            _service = service;
         }
+
         [HttpPost("UploadImage")]
-        public async Task<IActionResult> UploadImage([FromForm] IFormFile file)
+        [Consumes("multipart/form-data")]
+        public async Task<ActionResult<UploadImageResponseDto>> UploadImage([FromForm] UploadImageDto dto
+            , [FromServices]  IUploadService uploadService)
         {
-            if (file == null || file.Length == 0) return BadRequest("File is empty");
-            var imageUrl = await _service.UploadImageAsync(file);
-            return Ok(new { url = imageUrl });
+            var relativePath = await uploadService.UploadImageAsync(dto.File);
+
+            var url = $"{Request.Scheme}://{Request.Host}{relativePath}";
+
+            return Ok(new UploadImageResponseDto
+            {
+                FileName = Path.GetFileName(relativePath),
+                Url = url
+            });
         }
     }
