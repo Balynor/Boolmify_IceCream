@@ -9,4 +9,7 @@
         Task<UserDto?> UpdateProfileAsync(int id , UpdateUserDto dto);
         
         Task<bool> ChangePasswordAsync(int id, ChangePassDto dto);
+        
+        Task<bool> RevokeTokenAsync(int userId);
+        
      }

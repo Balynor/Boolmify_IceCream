@@ -63,4 +63,13 @@
             
             return resualt.Succeeded;
         }
+
+        public async Task<bool> RevokeTokenAsync(int userId)
+        {
+            var token = _context.RefreshTokens.Where(t => t.UserId == userId && !t.IsRevoked);
+            if (!token.Any())  return false;
+            foreach(var t in token) t.IsRevoked = true;
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }

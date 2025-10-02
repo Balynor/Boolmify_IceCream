@@ -48,5 +48,15 @@
             if (!resualt) return BadRequest("Password change failed. Current password might be incorrect.");
             return Ok(resualt);
         }
+        [Authorize]
+        [HttpPost("Logout")]
+        public async Task<IActionResult> Logout()
+        {
+            var UserId =  GetUserId();
+            var resualt = await _userService.RevokeTokenAsync(UserId);
+            if (!resualt) return NotFound(new {message =  "token not found"});
+            return Ok(new {message = "token revoked"});
+            
+        }
         
     }
