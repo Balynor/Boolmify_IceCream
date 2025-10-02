@@ -112,6 +112,7 @@
     builder.Services.AddScoped<IReviewService, ReviewRepository>();
     builder.Services.AddScoped<IUserService, UserRepository>();
     builder.Services.AddScoped<INotificationService, NotificationRepository>();
+    builder.Services.AddScoped<IProductLandingService, ProductLandingRepository>();
     
     
     

@@ -465,7 +465,7 @@ namespace Boolmify.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
-                    b.Property<int>("OrderId")
+                    b.Property<int?>("OrderId")
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
@@ -480,6 +480,8 @@ namespace Boolmify.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("NotificationId");
+
+                    b.HasIndex("OrderId");
 
                     b.HasIndex("UserId");
 
@@ -736,6 +738,9 @@ namespace Boolmify.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductId"));
 
+                    b.Property<int>("ArrangementType")
+                        .HasColumnType("int");
+
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
@@ -759,6 +764,9 @@ namespace Boolmify.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<long>("SalesCount")
+                        .HasColumnType("bigint");
+
                     b.Property<string>("Sku")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -770,9 +778,20 @@ namespace Boolmify.Migrations
                     b.Property<int>("StockQuantity")
                         .HasColumnType("int");
 
+                    b.Property<long>("ViewsCount")
+                        .HasColumnType("bigint");
+
                     b.HasKey("ProductId");
 
+                    b.HasIndex("ArrangementType");
+
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("Price");
+
+                    b.HasIndex("SalesCount");
+
+                    b.HasIndex("ViewsCount");
 
                     b.ToTable("Products");
                 });
@@ -1278,11 +1297,17 @@ namespace Boolmify.Migrations
 
             modelBuilder.Entity("Boolmify.Models.Notification", b =>
                 {
+                    b.HasOne("Boolmify.Models.Order", "Order")
+                        .WithMany()
+                        .HasForeignKey("OrderId");
+
                     b.HasOne("Boolmify.Models.AppUser", "User")
                         .WithMany("Notifications")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Order");
 
                     b.Navigation("User");
                 });

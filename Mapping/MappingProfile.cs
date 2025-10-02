@@ -38,6 +38,19 @@
                 .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name));
             CreateMap<CreateProductDto, Product>();
             CreateMap<UpdateProductDto, Product>();
+            
+            // Product → ProductListItemDto (برای Landing)
+            CreateMap<Product, ProductListItemDto>()
+                .ForMember(dest => dest.Arrangement, opt => opt.MapFrom(src => src.ArrangementType.ToString()))
+                .ForMember(dest => dest.ImageUrl, opt => opt.MapFrom(src => 
+                    src.Images.FirstOrDefault() != null ? src.Images.First().ImageUrl : null
+                ));
+            
+            //productImage
+            CreateMap<ProductImage, ProductImageDto>().ReverseMap();
+            CreateMap<CreateProductImageDto, ProductImage>();
+            CreateMap<UpdateProductImageDto, ProductImage>()
+                .ForAllMembers(opt => opt.Condition((src, dest, srcMember) => srcMember != null));
 
             // Category
             // Entity -> CategoryDto
@@ -130,11 +143,7 @@
                 .ForMember(dest => dest.Status, opt
                     => opt.MapFrom(src => Enum.Parse<PaymentStatus>(src.Status, true)));
             
-            //productImage
-            CreateMap<ProductImage, ProductImageDto>().ReverseMap();
-            CreateMap<CreateProductImageDto, ProductImage>();
-            CreateMap<UpdateProductImageDto, ProductImage>()
-                .ForAllMembers(opt => opt.Condition((src, dest, srcMember) => srcMember != null));
+           
             
             // Favorite
             CreateMap<Favorite, FavoriteDto>()

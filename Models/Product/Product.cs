@@ -23,6 +23,11 @@
         [Range(0, int.MaxValue)]
         public int StockQuantity { get; set; } = 0;
         public bool IsActive { get; set; } = true;
+
+        public ArrangementType  ArrangementType { get; set; }
+
+        public long ViewsCount { get; set; } = 0;
+        public long SalesCount { get; set; } = 0;
         public virtual List<Comment> Comments { get; set; } = new ();
         public virtual List<Review> Reviews { get; set; } = new();
         public virtual List<ProductOccasion> ProductOccasions { get; set; } = new(); 
@@ -33,3 +38,9 @@
         public DateTime  CreatedAt { get; set; } = DateTime.Now;
     }
     
+    public enum ArrangementType
+    {
+        Box = 1,     // باکس گل
+        Bouquet = 2, // دسته گل
+        Basket = 3   // سبد گل
+    }

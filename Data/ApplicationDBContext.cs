@@ -101,6 +101,19 @@
             builder.Entity<Product>().HasOne(p=>p.Category).WithMany(p=>p.Products)
                 .HasForeignKey(p=>p.CategoryId).OnDelete(DeleteBehavior.Restrict); // ta hazf daste bandi ba eth hazf hame mahsolat nashe
             
+            // Product index configs
+            builder.Entity<Product>()
+                .HasIndex(p => p.Price);
+
+            builder.Entity<Product>()
+                .HasIndex(p => p.ArrangementType);
+
+            builder.Entity<Product>()
+                .HasIndex(p => p.ViewsCount);
+
+            builder.Entity<Product>()
+                .HasIndex(p => p.SalesCount);
+            
             //Produc--Comment (1-n)
             builder.Entity<Product>().HasMany(p=>p.Comments).WithOne(p=>p.Product)
                 .HasForeignKey(p=>p.ProductId).OnDelete(DeleteBehavior.Cascade);//product hazf shod commentasham hazf she
