@@ -113,6 +113,8 @@
     builder.Services.AddScoped<IUserService, UserRepository>();
     builder.Services.AddScoped<INotificationService, NotificationRepository>();
     builder.Services.AddScoped<IProductLandingService, ProductLandingRepository>();
+    builder.Services.AddScoped<ISmsSender, ConsoleSmsSender>();
+    builder.Services.AddScoped<IOtpService, OtpService>();
     
     
     

@@ -1,0 +1,61 @@
+    using Boolmify.Dtos.RefreshToken;
+    using Boolmify.Interfaces;
+    using Boolmify.Models;
+    using Microsoft.AspNetCore.Identity;
+    using Microsoft.AspNetCore.Mvc;
+
+    namespace Boolmify.Controllers;
+    [ApiController]
+    [Route("api/auth/[controller]")]
+    public class AuthOtpController: ControllerBase
+    {
+        private readonly IOtpService _otpService;
+        private readonly UserManager<AppUser> _userManager;
+        private readonly ITokenService _tokenService;
+
+        public AuthOtpController(IOtpService otpService, UserManager<AppUser> userManager, ITokenService tokenService)
+        {
+            _otpService = otpService;
+            _userManager = userManager;
+            _tokenService = tokenService;
+        }
+        
+        [HttpPost("request")]
+        [ProducesResponseType(200)]
+        [ProducesResponseType(400)]
+        public async Task<IActionResult> Request([FromBody] RequestOtpDto dto)
+        {
+            if (!ModelState.IsValid) return ValidationProblem(ModelState);
+
+            try
+            {
+                await _otpService.RequestAsync(dto);
+                return Ok(new { message = "کد ارسال شد" });
+            }
+            catch (InvalidOperationException ex)
+            {
+                // ریت‌لیمیت یا شرایط نامعتبر
+                return BadRequest(new { error = ex.Message });
+            }
+        }
+
+        // تایید کد OTP و صدور توکن‌ها (ثبت‌نام خودکار در صورت نبود کاربر)
+        [HttpPost("verify")]
+        [ProducesResponseType(typeof(AuthResultDto), 200)]
+        [ProducesResponseType(400)]
+        public async Task<IActionResult> Verify([FromBody] VerifyOtpDto dto)
+        {
+            if (!ModelState.IsValid) return ValidationProblem(ModelState);
+
+            try
+            {
+                // VerifyAsync خودش: کد را اعتبارسنجی می‌کند، کاربر را پیدا/ایجاد می‌کند و توکن برمی‌گرداند
+                var result = await _otpService.VerifyAsync(dto);
+                return Ok(result);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+        }
+    }

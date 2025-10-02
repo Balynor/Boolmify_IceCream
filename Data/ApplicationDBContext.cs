@@ -1,4 +1,5 @@
     using Boolmify.Models;
+    using Boolmify.Models.OTP;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
     using Microsoft.EntityFrameworkCore;
@@ -267,7 +268,14 @@
                 cfg.Property(n => n.Title).HasMaxLength(150).IsRequired();
                 cfg.Property(n => n.Message).HasMaxLength(1000).IsRequired();
             });
-            
+            builder.Entity<OtpToken>(cfg =>
+            {
+                cfg.HasKey(x => x.OtpTokenId);
+                cfg.Property(x => x.Phone).IsRequired().HasMaxLength(20);
+                cfg.Property(x => x.CodeHash).IsRequired().HasMaxLength(128);
+                cfg.HasIndex(x => new { x.Phone, x.IsUsed }); // برای جستجوی آخرین کد فعال
+                cfg.HasIndex(x => x.CreatedAt);
+            });
         }
         
         //Notification
@@ -310,4 +318,7 @@
         public DbSet<Ticket> Tickets { get; set; } = default!;
         public DbSet<FAQ> FAQs { get; set; } = default!;
         public DbSet<TicketMessage> TicketMessages { get; set; } = default!;
+        
+        public DbSet<OtpToken> OtpTokens { get; set; } = default!;
+
     }

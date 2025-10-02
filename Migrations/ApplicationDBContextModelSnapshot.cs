@@ -488,6 +488,51 @@ namespace Boolmify.Migrations
                     b.ToTable("Notifications");
                 });
 
+            modelBuilder.Entity("Boolmify.Models.OTP.OtpToken", b =>
+                {
+                    b.Property<int>("OtpTokenId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OtpTokenId"));
+
+                    b.Property<int>("AttemptCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CodeHash")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeviceId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsUsed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Purpose")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("OtpTokenId");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("Phone", "IsUsed");
+
+                    b.ToTable("OtpTokens");
+                });
+
             modelBuilder.Entity("Boolmify.Models.Occasion", b =>
                 {
                     b.Property<int>("OccasionId")
