@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Boolmify.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20250928150151_AddGatewayMessageToPayment")]
-    partial class AddGatewayMessageToPayment
+    [Migration("20251003122459_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -428,6 +428,114 @@ namespace Boolmify.Migrations
                     b.ToTable("FAQs");
                 });
 
+            modelBuilder.Entity("Boolmify.Models.Favorite", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("FavoriteId")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserId", "ProductId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Favorites");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.Notification", b =>
+                {
+                    b.Property<int>("NotificationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("NotificationId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int?>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("NotificationId");
+
+                    b.HasIndex("OrderId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Notifications");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.OTP.OtpToken", b =>
+                {
+                    b.Property<int>("OtpTokenId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OtpTokenId"));
+
+                    b.Property<int>("AttemptCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CodeHash")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeviceId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsUsed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Purpose")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("OtpTokenId");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("Phone", "IsUsed");
+
+                    b.ToTable("OtpTokens");
+                });
+
             modelBuilder.Entity("Boolmify.Models.Occasion", b =>
                 {
                     b.Property<int>("OccasionId")
@@ -507,6 +615,9 @@ namespace Boolmify.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime?>("RequestedDeliveryDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -521,64 +632,6 @@ namespace Boolmify.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Orders");
-
-                    b.HasData(
-                        new
-                        {
-                            OrderId = 1,
-                            CreateAt = new DateTime(2025, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DeliveryDate = new DateTime(2025, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DiscountAmount = 50000m,
-                            FinalAmouont = 450000m,
-                            RecipientAddress = "تهران، خیابان آزادی، پلاک 101",
-                            RecipientName = "علی محمدی",
-                            RecipientPhone = "09120000001",
-                            Status = 0,
-                            TotalAmount = 500000m,
-                            UserId = 1
-                        },
-                        new
-                        {
-                            OrderId = 2,
-                            CreateAt = new DateTime(2025, 1, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DeliveryDate = new DateTime(2025, 1, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DiscountAmount = 50000m,
-                            FinalAmouont = 700000m,
-                            RecipientAddress = "اصفهان، میدان نقش جهان، کوچه 12",
-                            RecipientName = "زهرا رضایی",
-                            RecipientPhone = "09120000002",
-                            Status = 1,
-                            TotalAmount = 750000m,
-                            UserId = 2
-                        },
-                        new
-                        {
-                            OrderId = 3,
-                            CreateAt = new DateTime(2025, 1, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DeliveryDate = new DateTime(2025, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DiscountAmount = 0m,
-                            FinalAmouont = 1200000m,
-                            RecipientAddress = "مشهد، خیابان امام رضا، پلاک 45",
-                            RecipientName = "محمد احمدی",
-                            RecipientPhone = "09120000003",
-                            Status = 2,
-                            TotalAmount = 1200000m,
-                            UserId = 1002
-                        },
-                        new
-                        {
-                            OrderId = 4,
-                            CreateAt = new DateTime(2025, 1, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DeliveryDate = new DateTime(2025, 1, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DiscountAmount = 30000m,
-                            FinalAmouont = 270000m,
-                            RecipientAddress = "شیراز، خیابان زند، کوچه 3",
-                            RecipientName = "سارا کیانی",
-                            RecipientPhone = "09120000004",
-                            Status = 3,
-                            TotalAmount = 300000m,
-                            UserId = 1003
-                        });
                 });
 
             modelBuilder.Entity("Boolmify.Models.OrderItem", b =>
@@ -675,6 +728,9 @@ namespace Boolmify.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductId"));
 
+                    b.Property<int>("ArrangementType")
+                        .HasColumnType("int");
+
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
@@ -687,9 +743,6 @@ namespace Boolmify.Migrations
                     b.Property<decimal?>("DiscountPrice")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<string>("ImageUrl")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -700,6 +753,9 @@ namespace Boolmify.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<long>("SalesCount")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Sku")
                         .HasMaxLength(50)
@@ -712,9 +768,20 @@ namespace Boolmify.Migrations
                     b.Property<int>("StockQuantity")
                         .HasColumnType("int");
 
+                    b.Property<long>("ViewsCount")
+                        .HasColumnType("bigint");
+
                     b.HasKey("ProductId");
 
+                    b.HasIndex("ArrangementType");
+
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("Price");
+
+                    b.HasIndex("SalesCount");
+
+                    b.HasIndex("ViewsCount");
 
                     b.ToTable("Products");
                 });
@@ -756,6 +823,38 @@ namespace Boolmify.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ProductAddOnMaps");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.ProductImage", b =>
+                {
+                    b.Property<int>("ProductImageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductImageId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsPrimary")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("ProductImageId");
+
+                    b.HasIndex("ProductId", "SortOrder");
+
+                    b.ToTable("ProductImages");
                 });
 
             modelBuilder.Entity("Boolmify.Models.ProductOccasion", b =>
@@ -1167,6 +1266,42 @@ namespace Boolmify.Migrations
                     b.Navigation("Order");
                 });
 
+            modelBuilder.Entity("Boolmify.Models.Favorite", b =>
+                {
+                    b.HasOne("Boolmify.Models.Product", "Product")
+                        .WithMany("Favorites")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Boolmify.Models.AppUser", "User")
+                        .WithMany("Favorites")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.Notification", b =>
+                {
+                    b.HasOne("Boolmify.Models.Order", "Order")
+                        .WithMany()
+                        .HasForeignKey("OrderId");
+
+                    b.HasOne("Boolmify.Models.AppUser", "User")
+                        .WithMany("Notifications")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Boolmify.Models.Order", b =>
                 {
                     b.HasOne("Boolmify.Models.AppUser", "User")
@@ -1259,6 +1394,17 @@ namespace Boolmify.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("ProductAddOn");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.ProductImage", b =>
+                {
+                    b.HasOne("Boolmify.Models.Product", "Product")
+                        .WithMany("Images")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Boolmify.Models.ProductOccasion", b =>
@@ -1403,6 +1549,10 @@ namespace Boolmify.Migrations
                 {
                     b.Navigation("Comments");
 
+                    b.Navigation("Favorites");
+
+                    b.Navigation("Notifications");
+
                     b.Navigation("Orders");
 
                     b.Navigation("RefreshTokens");
@@ -1468,6 +1618,10 @@ namespace Boolmify.Migrations
                     b.Navigation("AddOns");
 
                     b.Navigation("Comments");
+
+                    b.Navigation("Favorites");
+
+                    b.Navigation("Images");
 
                     b.Navigation("ProductOccasions");
 

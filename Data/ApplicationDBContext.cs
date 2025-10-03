@@ -16,12 +16,17 @@
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
-            //seed data
+           
+
+
+
+
+//seed data
             builder.Entity<Order>().HasData(
                 new Order
                 {
                     OrderId = 1,
-                    UserId = 1,
+                    UserId = 2,
                     RecipientName = "علی محمدی",
                     RecipientPhone = "09120000001",
                     RecipientAddress = "تهران، خیابان آزادی، پلاک 101",
@@ -35,7 +40,7 @@
                 new Order
                 {
                     OrderId = 2,
-                    UserId = 2,
+                    UserId = 3,
                     RecipientName = "زهرا رضایی",
                     RecipientPhone = "09120000002",
                     RecipientAddress = "اصفهان، میدان نقش جهان، کوچه 12",
@@ -48,7 +53,7 @@
                 },
                 new Order
                 {
-                    OrderId = 3,
+                    OrderId = 4,
                     UserId = 1002,
                     RecipientName = "محمد احمدی",
                     RecipientPhone = "09120000003",
@@ -62,7 +67,7 @@
                 },
                 new Order
                 {
-                    OrderId = 4,
+                    OrderId = 5,
                     UserId = 1003,
                     RecipientName = "سارا کیانی",
                     RecipientPhone = "09120000004",
@@ -75,6 +80,7 @@
                     CreateAt = new DateTime(2025, 01, 04)
                 }
             );
+
             //productImage
             builder.Entity<ProductImage>(cfg =>
             {

@@ -629,64 +629,6 @@ namespace Boolmify.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Orders");
-
-                    b.HasData(
-                        new
-                        {
-                            OrderId = 1,
-                            CreateAt = new DateTime(2025, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DeliveryDate = new DateTime(2025, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DiscountAmount = 50000m,
-                            FinalAmouont = 450000m,
-                            RecipientAddress = "تهران، خیابان آزادی، پلاک 101",
-                            RecipientName = "علی محمدی",
-                            RecipientPhone = "09120000001",
-                            Status = 0,
-                            TotalAmount = 500000m,
-                            UserId = 1
-                        },
-                        new
-                        {
-                            OrderId = 2,
-                            CreateAt = new DateTime(2025, 1, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DeliveryDate = new DateTime(2025, 1, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DiscountAmount = 50000m,
-                            FinalAmouont = 700000m,
-                            RecipientAddress = "اصفهان، میدان نقش جهان، کوچه 12",
-                            RecipientName = "زهرا رضایی",
-                            RecipientPhone = "09120000002",
-                            Status = 1,
-                            TotalAmount = 750000m,
-                            UserId = 2
-                        },
-                        new
-                        {
-                            OrderId = 3,
-                            CreateAt = new DateTime(2025, 1, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DeliveryDate = new DateTime(2025, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DiscountAmount = 0m,
-                            FinalAmouont = 1200000m,
-                            RecipientAddress = "مشهد، خیابان امام رضا، پلاک 45",
-                            RecipientName = "محمد احمدی",
-                            RecipientPhone = "09120000003",
-                            Status = 2,
-                            TotalAmount = 1200000m,
-                            UserId = 1002
-                        },
-                        new
-                        {
-                            OrderId = 4,
-                            CreateAt = new DateTime(2025, 1, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DeliveryDate = new DateTime(2025, 1, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            DiscountAmount = 30000m,
-                            FinalAmouont = 270000m,
-                            RecipientAddress = "شیراز، خیابان زند، کوچه 3",
-                            RecipientName = "سارا کیانی",
-                            RecipientPhone = "09120000004",
-                            Status = 3,
-                            TotalAmount = 300000m,
-                            UserId = 1003
-                        });
                 });
 
             modelBuilder.Entity("Boolmify.Models.OrderItem", b =>

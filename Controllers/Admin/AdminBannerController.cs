@@ -24,7 +24,7 @@
         }
         
         
-        [HttpGet("{id}" ,  Name = "GetBannerById")]
+        [HttpGet("{id}" ,  Name = "GetById")]
         public async Task<ActionResult<BannerDto?>> GetByIdBannerAsync(int id)
         {
             var banner = await _bannerService.GetByIdBannerAsync(id);
