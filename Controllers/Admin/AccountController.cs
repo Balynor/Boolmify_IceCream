@@ -10,7 +10,7 @@
 
     namespace Boolmify.Controllers;
 [ApiController]
-[Route("Api/[Controller]")]
+[Route("api/[Controller]")]
     public class AccountController: ControllerBase
     {
         private readonly UserManager<AppUser> _userManager;
@@ -25,7 +25,7 @@
             
         }
             [AllowAnonymous]
-           [HttpPost("Login")]
+           [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
         {
           if (!ModelState.IsValid)
@@ -56,7 +56,7 @@
             
         }
         [AllowAnonymous]
-        [HttpPost("Register")]
+        [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterDto registerDto)
         {
             try

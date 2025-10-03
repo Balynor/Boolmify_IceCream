@@ -6,7 +6,7 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/[controller]")]
+    [Route("api/[controller]")]
     [Authorize(Roles = "Customer,Admin")]
     public class UserController:ControllerBase
     {
@@ -40,7 +40,7 @@
             return Ok(update);
         }
 
-        [HttpPost("Change_Password")]
+        [HttpPost("change_Password")]
         public async Task<ActionResult<bool>> ChangePassword([FromBody] ChangePassDto dto)
         {
             var UserId =  GetUserId();
@@ -49,7 +49,7 @@
             return Ok(resualt);
         }
         [Authorize]
-        [HttpPost("Logout")]
+        [HttpPost("logout")]
         public async Task<IActionResult> Logout()
         {
             var UserId =  GetUserId();

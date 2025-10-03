@@ -50,7 +50,7 @@
            {
                Phone = phone,
                CodeHash = codeHAsh,
-               ExpiresAt = DateTime.UtcNow.Add(OtpTtl),
+               ExpiresAt = DateTime.Now.Add(OtpTtl),
                Purpose = dto.Purpose,
                DeviceId = dto.DeviceId
            };
@@ -104,8 +104,10 @@
                 };
                 var createRes = await _userManager.CreateAsync(user);
                 if (!createRes.Succeeded)
-                    throw new InvalidOperationException("ایجاد کاربر ناموفق بود.");
-                await _userManager.AddToRoleAsync(user, "Customer");
+                {
+                    var errs = string.Join(" | ", createRes.Errors.Select(e => e.Description));
+                    throw new InvalidOperationException($"ایجاد کاربر ناموفق بود: {errs}");
+                }
             }
 
             var (accessToken, refreshToken) = await _tokenService.CreateToken(user);

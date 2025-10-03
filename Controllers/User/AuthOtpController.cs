@@ -23,6 +23,7 @@
         [HttpPost("request")]
         [ProducesResponseType(200)]
         [ProducesResponseType(400)]
+        [ProducesResponseType(429)]
         public async Task<IActionResult> Request([FromBody] RequestOtpDto dto)
         {
             if (!ModelState.IsValid) return ValidationProblem(ModelState);
@@ -35,6 +36,9 @@
             catch (InvalidOperationException ex)
             {
                 // ریت‌لیمیت یا شرایط نامعتبر
+                if (ex.Message.Contains("Try Again"))
+                    return StatusCode(429, new { error = ex.Message });
+
                 return BadRequest(new { error = ex.Message });
             }
         }
@@ -43,6 +47,7 @@
         [HttpPost("verify")]
         [ProducesResponseType(typeof(AuthResultDto), 200)]
         [ProducesResponseType(400)]
+        [ProducesResponseType(401)]
         public async Task<IActionResult> Verify([FromBody] VerifyOtpDto dto)
         {
             if (!ModelState.IsValid) return ValidationProblem(ModelState);
@@ -55,6 +60,9 @@
             }
             catch (InvalidOperationException ex)
             {
+                if (ex.Message.Contains("منقضی") || ex.Message.Contains("اشتباه"))
+                    return Unauthorized(new { error = ex.Message });
+
                 return BadRequest(new { error = ex.Message });
             }
         }

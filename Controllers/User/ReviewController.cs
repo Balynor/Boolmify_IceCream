@@ -7,7 +7,7 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/[controller]")]
+    [Route("api/[controller]")]
     
     public class ReviewController: ControllerBase
     {

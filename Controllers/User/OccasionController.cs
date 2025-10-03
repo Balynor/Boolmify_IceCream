@@ -5,7 +5,7 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("Api/[controller]")]
+    [Route("api/[controller]")]
     [AllowAnonymous]
     public class OccasionController:ControllerBase
     {

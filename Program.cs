@@ -115,6 +115,7 @@
     builder.Services.AddScoped<IProductLandingService, ProductLandingRepository>();
     builder.Services.AddScoped<ISmsSender, ConsoleSmsSender>();
     builder.Services.AddScoped<IOtpService, OtpService>();
+    builder.Services.AddScoped<ITicketService, TicketRepository>();
     
     
     
