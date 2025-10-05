@@ -5,6 +5,7 @@
     using Boolmify.Dtos.BannerDto;
     using Boolmify.Dtos.Cart;
     using Boolmify.Dtos.Category;
+    using Boolmify.Dtos.CommentsDtos;
     using Boolmify.Dtos.Coupon;
     using Boolmify.Dtos.Delivery;
     using Boolmify.Dtos.FAQ;
@@ -63,14 +64,19 @@
             CreateMap<CreateCategoryDto, Category>();
             CreateMap<UpdateCategoryDto, Category>();
 
-            // Cart
-            CreateMap<Cart, CartDto>().ReverseMap();
+            // --- Cart Mapping ---
+            CreateMap<Cart, CartDto>()
+                .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.User.Id))
+                .ReverseMap();
+
             CreateMap<CartItem, CartItemDto>()
                 .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product.ProductName))
                 .ForMember(dest => dest.UnitPrice, opt => opt.MapFrom(src => src.Product.Price))
                 .ForMember(dest => dest.TotalPrice, opt => opt.MapFrom(src => src.Quantity * src.Product.Price));
+
             CreateMap<AddToCartDto, CartItem>();
             CreateMap<UpdateCartItemDto, CartItem>();
+
 
             // Order
             CreateMap<Order, OrderDto>();
@@ -101,8 +107,21 @@
             CreateMap<CreateReviewDto, Review>();
 
 // UpdateReviewDto → Review
-            CreateMap<UpdateReviewDto, Review>();
+            CreateMap<UpdateReviewDto, Review>()
+                .ForMember(dest => dest.ReviewId, opt => opt.Ignore());
 
+            // Comment → CommentDto
+            CreateMap<Comment, CommentDto>()
+                .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.User.UserName))
+                .ForMember(dest => dest.Replies, opt => opt.MapFrom(src => src.Replies));
+
+            // CreateCommentDto → Comment
+            CreateMap<CreateCommentDto, Comment>();
+
+            // UpdateCommentDto → Comment
+            CreateMap<UpdateCommentDto, Comment>()
+                .ForMember(dest => dest.CommentId, opt => opt.Ignore()) // کلید رو تغییر نده
+                .ForMember(dest => dest.Content, opt => opt.MapFrom(src => src.Content));
             // Ticket
             CreateMap<Ticket, TicketDto>().ReverseMap();
             CreateMap<TicketMessage, TicketMessageDto>().ReverseMap();

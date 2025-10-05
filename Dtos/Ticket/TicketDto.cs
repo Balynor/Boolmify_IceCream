@@ -6,7 +6,7 @@
         public int  UserId { get; set; }
         public string UserName { get; set; } = default!;
         
-        public int  OrderId { get; set; }
+        public int?  OrderId { get; set; }
         
         public string  Subject { get; set; } = default!;
         public List<TicketMessageDto> Messages { get; set; } = default!;

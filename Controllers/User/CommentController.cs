@@ -6,7 +6,7 @@
 
     namespace Boolmify.Controllers.User;
         [ApiController]
-        [Route("api/[controller]")]
+        [Route("api/user/[controller]")]
     public class CommentController: ControllerBase
     {
         private readonly ICommentService _commentService;
@@ -25,7 +25,7 @@
         }
 
         // POST /api/Comment
-        [Authorize(Roles = "Customer")]
+        [Authorize(Roles = "User")]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateCommentDto dto)
         {
@@ -35,7 +35,7 @@
         }
 
         // PUT /api/Comment/5
-        [Authorize(Roles = "Customer")]
+        [Authorize(Roles = "User")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, [FromBody] UpdateCommentDto dto)
         {
@@ -49,7 +49,7 @@
         }
 
         // DELETE /api/Comment/5
-        [Authorize(Roles = "Customer")]
+        [Authorize(Roles = "User")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

@@ -1,11 +1,13 @@
     using System.Security.Claims;
     using Boolmify.Dtos.Favorite;
     using Boolmify.Interfaces.USerService;
+    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/user/[controller]")]
+    [Authorize(Roles ="Admin,User")]
     
     public class FavoriteController:ControllerBase
     {

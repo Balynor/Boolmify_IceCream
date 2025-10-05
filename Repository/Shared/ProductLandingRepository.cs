@@ -38,7 +38,7 @@
                _ => q.OrderByDescending(p => p.CreatedAt)
            };
            var total = await q.CountAsync();
-           var items = await q.Skip((query.PageSize - 1) * query.PageSize)
+           var items = await q.Skip((query.PageNumber - 1) * query.PageSize)
                .Take(query.PageSize).ProjectTo<ProductListItemDto>(_mapper.ConfigurationProvider).ToListAsync();
            return new QueryObject<ProductListItemDto>
            {

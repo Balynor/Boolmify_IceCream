@@ -4,7 +4,7 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("api/user/[controller]")]
+    [Route("api/shared/[controller]")]
     [AllowAnonymous]
     public class bannerController: ControllerBase
     {

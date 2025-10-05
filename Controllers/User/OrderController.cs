@@ -6,8 +6,8 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("api/[controller]")]
-    [Authorize(Roles = "Customer,Admin")]
+    [Route("api/user[controller]")]
+    [Authorize(Roles = "User,Admin")]
     public class OrderController: ControllerBase
     {
         private readonly IOrderService _orderService;

@@ -4,7 +4,7 @@
     {
         public int  CartId { get; set; }
 
-        public int  USerId { get; set; }
+        public int  UserId { get; set; }
         
         public virtual AppUser User { get; set; } = default!;
 

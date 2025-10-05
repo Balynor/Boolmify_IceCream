@@ -66,7 +66,8 @@
 
         public async Task<bool> RevokeTokenAsync(int userId)
         {
-            var token = _context.RefreshTokens.Where(t => t.UserId == userId && !t.IsRevoked);
+            var token = await _context.RefreshTokens.Where
+                (t => t.UserId == userId && !t.IsRevoked).ToListAsync();
             if (!token.Any())  return false;
             foreach(var t in token) t.IsRevoked = true;
             await _context.SaveChangesAsync();

@@ -5,7 +5,7 @@
 
     namespace Boolmify.Controllers;
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/shared/[controller]")]
     [Authorize(Roles = "Customer,Admin")]
     public class NotificationController:ControllerBase
     {

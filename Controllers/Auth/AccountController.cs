@@ -10,7 +10,7 @@
 
     namespace Boolmify.Controllers;
 [ApiController]
-[Route("api/[Controller]")]
+[Route("api/auth/[Controller]")]
     public class AccountController: ControllerBase
     {
         private readonly UserManager<AppUser> _userManager;

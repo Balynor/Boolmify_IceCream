@@ -24,10 +24,10 @@
             return Ok(reviews); 
         }
 
-        [HttpGet("{id}",  Name = "GetReviewById")]
-        public async Task<IActionResult> GetReviewAsync( [FromRoute] int id)
+        [HttpGet("{ProductId}",  Name = "GetReviewByProductId")]
+        public async Task<IActionResult> GetReviewAsync( [FromRoute] int productId)
         {
-            var  review = await _reviewService.GetReviewAsync(id);
+            var  review = await _reviewService.GetReviewAsync(productId);
             if (review == null) return NotFound("Review not found");
             return Ok(review);
         }
@@ -40,11 +40,11 @@
             return Ok(review);
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateReviewAsync(int reviewId, [FromBody] UpdateReviewDto dto)
+        [HttpPut("{reviewId}")]
+        public async Task<IActionResult> UpdateReviewAsync([FromRoute] int reviewId, [FromBody] UpdateReviewDto dto)
         {
-            if(reviewId != dto.ReviewId) return BadRequest("Id mismatch");
-            var reviewToUpdate = await _reviewService.UpdateReviewAsync(dto);
+            var reviewToUpdate = await _reviewService.UpdateReviewAsync(reviewId,dto);
+            if (reviewToUpdate ==  null) return NotFound("Review not found");
             return Ok(reviewToUpdate);
         }
        

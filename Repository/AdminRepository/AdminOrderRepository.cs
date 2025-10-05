@@ -25,7 +25,7 @@
                 .ThenInclude(oia=>oia.OrderItemsAddOns)
                 .ThenInclude(o => o.ProductAddOn)
                 .Include(p=>p.Payments)
-                .Include(cr=>cr.CouponRedemptions).AsQueryable();
+                .Include(cr=>cr.CouponRedemptions).ThenInclude(c=>c.Coupon).AsQueryable();
             
             if (userId.HasValue) query = query.Where(o => o.UserId == userId);
 

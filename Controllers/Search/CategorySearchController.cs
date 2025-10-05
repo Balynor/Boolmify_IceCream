@@ -4,7 +4,7 @@
 
     namespace Boolmify.Controllers;
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/search/[controller]")]
     [AllowAnonymous]
     public class CategorySearchController:ControllerBase
     {

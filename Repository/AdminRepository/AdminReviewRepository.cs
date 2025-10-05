@@ -32,9 +32,11 @@
             return _mapper.Map<ReviewDto>(reviewwithUser);
         }
 
-        public async Task<ReviewDto> UpdateReviewAsync(UpdateReviewDto dto)
+        public async Task<ReviewDto?> UpdateReviewAsync(int reviewId , UpdateReviewDto dto)
         {
-          var review = await _context.Reviews.Include(r=>r.User).FirstOrDefaultAsync(r=>r.ReviewId == dto.ReviewId);
+          var review = await _context.Reviews.Include(r=>r.User)
+              .FirstOrDefaultAsync(r=>r.ReviewId == reviewId);
+          
           if (review == null) return null;
           _mapper.Map(dto, review);
           review.UpdateAt = DateTime.Now;

@@ -4,6 +4,7 @@
     using Boolmify.Dtos.CommentsDtos;
     using Boolmify.Helper;
     using Boolmify.Interfaces.ADminRepository;
+    using Boolmify.Models;
     using Microsoft.AspNetCore.Mvc;
     using Microsoft.EntityFrameworkCore;
 
@@ -67,5 +68,44 @@
             _context.Comments.Remove(comment);
             await _context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<CommentDto> AddCommentAsync(int userId, CreateCommentDto dto)
+        {
+            var comment = _mapper.Map<Comment>(dto);
+            comment.UserId = userId;
+            comment.CreatedAt = DateTime.Now;
+            _context.Comments.Add(comment);
+            await _context.SaveChangesAsync();
+            var saved = await _context.Comments.Include(c => c.User)
+                .Include(c => c.Replies).FirstOrDefaultAsync(c => c.CommentId == comment.CommentId);
+            return _mapper.Map<CommentDto>(saved);
+        }
+
+
+        public async Task<List<CommentDto>> GetCommentsByProductAsync(int productId)
+        {
+            var comments = await _context.Comments
+                .Where(c => c.ProductId == productId && c.ParentCommentId == null)
+                .Include(c => c.User)
+                .Include(c => c.Replies)
+                .OrderByDescending(c => c.CreatedAt)
+                .ToListAsync();
+
+            // بازگشتی برای پر کردن Replies
+            List<CommentDto> MapToDto(List<Comment> entities)
+            {
+                return entities.Select(c => new CommentDto
+                {
+                    CommentId = c.CommentId,
+                    ProductId = c.ProductId,
+                    UserName = c.User.UserName,
+                    Content = c.Content,
+                    CreatedAt = c.CreatedAt,
+                    ParentCommentId = c.ParentCommentId,
+                    Replies = MapToDto(c.Replies ?? new List<Comment>())
+                }).ToList();
+            }
+            return MapToDto(comments);
         }
     }

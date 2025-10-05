@@ -6,8 +6,8 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("api/[controller]")]
-    [Authorize(Roles = "Customer")]
+    [Route("api/user/[controller]")]
+    [Authorize(Roles = "User")]
     public class TicketController: ControllerBase
     {
         private readonly ITicketService _ticketService;

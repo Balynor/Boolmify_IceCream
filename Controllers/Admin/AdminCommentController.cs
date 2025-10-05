@@ -1,3 +1,4 @@
+    using System.Security.Claims;
     using Boolmify.Dtos.CommentsDtos;
     using Boolmify.Helper;
     using Boolmify.Interfaces.ADminRepository;
@@ -19,7 +20,7 @@
         [HttpGet]
         public async Task<IActionResult> GetAllCommentsAsync([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
-            var comment = _commentService.GetAllCommentsAsync(pageNumber, pageSize);
+            var comment = await _commentService.GetAllCommentsAsync(pageNumber, pageSize);
             return Ok(comment);
         }
 
@@ -38,5 +39,20 @@
            if (!success) return BadRequest("Comment not found");
             return NoContent();
             
+        }
+        
+        [HttpPost]
+        public async Task<IActionResult> AddComment([FromBody] CreateCommentDto dto)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var result = await _commentService.AddCommentAsync(userId, dto);
+            return Ok(result);
+        }
+
+        [HttpGet("product/{productId}")]
+        public async Task<IActionResult> GetCommentsForProduct(int productId)
+        {
+            var comments = await _commentService.GetCommentsByProductAsync(productId);
+            return Ok(comments);
         }
     }

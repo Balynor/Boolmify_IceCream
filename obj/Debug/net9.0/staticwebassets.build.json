@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "lRjoBHUwYrApNj6RXBtJ4OUFYqvYrAIxLcyKxPJjBVs=",
+  "Hash": "ouOHCT39EyfwzIhpI7ESrh0HeXr0ArzrvWKObzeRiH4=",
   "Source": "Boolmify",
   "BasePath": "_content/Boolmify",
   "Mode": "Default",
@@ -15,6 +15,111 @@
       "Pattern": "**"
     }
   ],
-  "Assets": [],
-  "Endpoints": []
+  "Assets": [
+    {
+      "Identity": "/Users/mamali/RiderProjects/Boolmify/Boolmify/wwwroot/Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc.jpg",
+      "SourceId": "Boolmify",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/mamali/RiderProjects/Boolmify/Boolmify/wwwroot/",
+      "BasePath": "_content/Boolmify",
+      "RelativePath": "Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "p1jexdcdrf",
+      "Integrity": "7Wy3R3x46P8huuZOUc80UNRvSwrSOXjykTRAOig1OEA=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc.jpg"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc.jpg",
+      "AssetFile": "/Users/mamali/RiderProjects/Boolmify/Boolmify/wwwroot/Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "767393"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7Wy3R3x46P8huuZOUc80UNRvSwrSOXjykTRAOig1OEA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 04 Oct 2025 12:19:58 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-7Wy3R3x46P8huuZOUc80UNRvSwrSOXjykTRAOig1OEA="
+        }
+      ]
+    },
+    {
+      "Route": "Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc.p1jexdcdrf.jpg",
+      "AssetFile": "/Users/mamali/RiderProjects/Boolmify/Boolmify/wwwroot/Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "767393"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"7Wy3R3x46P8huuZOUc80UNRvSwrSOXjykTRAOig1OEA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 04 Oct 2025 12:19:58 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "p1jexdcdrf"
+        },
+        {
+          "Name": "label",
+          "Value": "Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-7Wy3R3x46P8huuZOUc80UNRvSwrSOXjykTRAOig1OEA="
+        }
+      ]
+    }
+  ]
 }

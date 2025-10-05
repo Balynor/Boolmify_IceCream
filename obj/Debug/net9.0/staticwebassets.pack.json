@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/mamali/RiderProjects/Boolmify/Boolmify/wwwroot/Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc.jpg",
+      "PackagePath": "staticwebassets/Uploads/Product/4e58d314-fb0d-4552-a1cd-00bcdc8fa6dc.jpg"
+    },
+    {
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.Boolmify.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.Boolmify.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.build.Boolmify.props",
+      "PackagePath": "build\\Boolmify.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.buildMultiTargeting.Boolmify.props",
+      "PackagePath": "buildMultiTargeting\\Boolmify.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0/staticwebassets/msbuild.buildTransitive.Boolmify.props",
+      "PackagePath": "buildTransitive\\Boolmify.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

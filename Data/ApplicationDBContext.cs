@@ -53,8 +53,8 @@
                 },
                 new Order
                 {
-                    OrderId = 4,
-                    UserId = 1002,
+                    OrderId = 3,
+                    UserId = 4,
                     RecipientName = "محمد احمدی",
                     RecipientPhone = "09120000003",
                     RecipientAddress = "مشهد، خیابان امام رضا، پلاک 45",
@@ -67,8 +67,8 @@
                 },
                 new Order
                 {
-                    OrderId = 5,
-                    UserId = 1003,
+                    OrderId = 4,
+                    UserId = 5,
                     RecipientName = "سارا کیانی",
                     RecipientPhone = "09120000004",
                     RecipientAddress = "شیراز، خیابان زند، کوچه 3",
@@ -173,19 +173,42 @@
             builder.Entity<Review>().HasOne(r=>r.User).WithMany(r=>r.Reviews)
                 .HasForeignKey(r=>r.UserId).OnDelete(DeleteBehavior.Cascade);
             
-            //Cart--User(n-1)
-            builder.Entity<Cart>().HasOne(c=>c.User).WithMany().HasForeignKey(c=>c.USerId).OnDelete(DeleteBehavior.Cascade);
-            //Cart--CartItem (1-n)
-            builder.Entity<Cart>().HasMany(c=>c.Items).WithOne(c=>c.Cart).HasForeignKey(c=>c.CartId).OnDelete(DeleteBehavior.Cascade);
-            
-            //CartItem--Product(1-n)
-            builder.Entity<CartItem>().HasOne(ci=>ci.Product).WithMany().HasForeignKey(ci=>ci.ProductId).OnDelete(DeleteBehavior.Restrict);
-            
-            //CartItemAddOn--ProductAddOn(n-n)
-            builder.Entity<CartItemAddOn>().HasKey(ci=>new {ci.CartItemId,ci.ProductAddOnId});
-            
-            builder.Entity<CartItemAddOn>().HasOne(cia=>cia.CartItem).WithMany(ci=>ci.CartItemAddOns).HasForeignKey(ci=>ci.CartItemId);
-            builder.Entity<CartItemAddOn>().HasOne(cia=>cia.ProductAddOn).WithMany().HasForeignKey(ci=>ci.ProductAddOnId);
+            // Cart ↔ User (n–1)
+            builder.Entity<Cart>()
+                .HasOne(c => c.User)
+                .WithMany()
+                .HasForeignKey(c => c.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+// Cart ↔ CartItem (1–n)
+            builder.Entity<Cart>()
+                .HasMany(c => c.Items)
+                .WithOne(i => i.Cart)
+                .HasForeignKey(i => i.CartId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+// CartItem ↔ Product (n–1)
+            builder.Entity<CartItem>()
+                .HasOne(i => i.Product)
+                .WithMany()
+                .HasForeignKey(i => i.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+// CartItemAddOn ↔ ProductAddOn (n–n)
+            builder.Entity<CartItemAddOn>()
+                .HasKey(x => new { x.CartItemId, x.ProductAddOnId });
+
+            builder.Entity<CartItemAddOn>()
+                .HasOne(x => x.CartItem)
+                .WithMany(i => i.CartItemAddOns)
+                .HasForeignKey(x => x.CartItemId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<CartItemAddOn>()
+                .HasOne(x => x.ProductAddOn)
+                .WithMany()
+                .HasForeignKey(x => x.ProductAddOnId)
+                .OnDelete(DeleteBehavior.Restrict);
             //Order--User(n-1)
             builder.Entity<Order>().HasOne(o=>o.User).WithMany(o=>o.Orders)
                 .HasForeignKey(o=>o.UserId).OnDelete(DeleteBehavior.Cascade);
@@ -233,7 +256,7 @@
             builder.Entity<Ticket>().HasOne(t=>t.User).WithMany(t=>t.Tickets).HasForeignKey(t=>t.UserId).OnDelete(DeleteBehavior.Restrict);
             
             //Ticket--Order(n-1)
-            builder.Entity<Ticket>().HasOne(t=>t.Order).WithMany(t=>t.Tickets).HasForeignKey(t=>t.OrderId).OnDelete(DeleteBehavior.Cascade);
+            builder.Entity<Ticket>().HasOne(t=>t.Order).WithMany(t=>t.Tickets).HasForeignKey(t=>t.OrderId).OnDelete(DeleteBehavior.SetNull);
             
             //Ticket--TicketMessage(1-n)
             builder.Entity<TicketMessage>().HasOne(tm=>tm.Ticket).WithMany(tm=>tm.Messages)

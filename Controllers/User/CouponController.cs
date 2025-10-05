@@ -6,8 +6,8 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("api/[controller]")]
-    [Authorize(Roles ="Admin,Customer")]
+    [Route("api/user/[controller]")]
+    [Authorize(Roles ="Admin,User")]
     public class CouponController: ControllerBase
     {
         private readonly ICouponService _couponService;

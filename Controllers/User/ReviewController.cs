@@ -7,7 +7,7 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/user/[controller]")]
     
     public class ReviewController: ControllerBase
     {
@@ -21,7 +21,7 @@
             int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
         [HttpPost]
-        [Authorize(Roles="Customer")]
+        [Authorize(Roles="User")]
         public async Task<ActionResult<ReviewDto>> AddReview([FromBody] CreateReviewDto dto)
         {
             var  userId = GetUserId();
@@ -37,7 +37,7 @@
         }
 
         [HttpPut("{id}")]
-        [Authorize(Roles="Customer")]
+        [Authorize(Roles="User")]
         public async Task<ActionResult<ReviewDto>> UpdateReview(int id, [FromBody] UpdateReviewDto dto)
         {
             if(id != dto.ReviewId) return BadRequest("Id mismatch");
@@ -48,7 +48,7 @@
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Roles="Customer")]
+        [Authorize(Roles="User")]
         public async Task<ActionResult> DeleteReview(int id)
         {
             var userId = GetUserId();

@@ -4,7 +4,7 @@
 
     namespace Boolmify.Controllers;
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/search/[controller]")]
     public class LandingController:ControllerBase
     {
         private readonly ILandingService _landingService;

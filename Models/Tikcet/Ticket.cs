@@ -7,8 +7,8 @@
         public int  TicketId { get; set; }
         public int  UserId { get; set; }
         public AppUser  User { get; set; } = default!;
-        public int  OrderId { get; set; }
-        public Order  Order { get; set; }
+        public int?  OrderId { get; set; }
+        public Order?  Order { get; set; }
         
         [Required , MaxLength(200)]
         public string  Subject { get; set; } = default!;

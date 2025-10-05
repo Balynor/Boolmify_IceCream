@@ -113,7 +113,7 @@
     builder.Services.AddScoped<IUserService, UserRepository>();
     builder.Services.AddScoped<INotificationService, NotificationRepository>();
     builder.Services.AddScoped<IProductLandingService, ProductLandingRepository>();
-    builder.Services.AddScoped<ISmsSender, ConsoleSmsSender>();
+    builder.Services.AddHttpClient<ISmsSender, GenericSmsSender>();
     builder.Services.AddScoped<IOtpService, OtpService>();
     builder.Services.AddScoped<ITicketService, TicketRepository>();
     
@@ -168,8 +168,9 @@
         app.UseSwagger();
         app.UseSwaggerUI();
     }
-    app.UseStaticFiles();
+
     app.UseHttpsRedirection();
+    app.UseStaticFiles();
     app.UseMiddleware<Boolmify.Middleware.ErrorHandlingMiddleware>();
     app.UseAuthentication();
     app.UseAuthorization();

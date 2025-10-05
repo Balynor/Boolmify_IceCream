@@ -6,7 +6,7 @@
     {
         Task<ReviewDto> AddReviewAsync(CreateReviewDto  dto , int id);
 
-        Task<ReviewDto> UpdateReviewAsync( UpdateReviewDto dto);
+        Task<ReviewDto?> UpdateReviewAsync(int reviewId , UpdateReviewDto dto );
 
         Task<List<ReviewDto>> GetAllReviewsAsync();
         

@@ -5,7 +5,7 @@
 
     namespace Boolmify.Controllers;
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/shared/[controller]")]
     [AllowAnonymous]
     public class ProductLandingController: ControllerBase
     {

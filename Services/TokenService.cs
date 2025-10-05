@@ -42,9 +42,9 @@
              {
                  var claims = new List<Claim>
                  {
-                     new Claim(ClaimTypes.NameIdentifier, user.Identifier),
-     
-                     new Claim(ClaimTypes.Name, user.UserName ?? user.Identifier),
+                     new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),          // مقدار صحیح برای UserId
+                     new Claim(ClaimTypes.Name, user.UserName ?? user.Id.ToString()),
+                     new Claim(ClaimTypes.Email, user.Email ?? string.Empty)
                  };
                  var roles = await _UserManager.GetRolesAsync(user);
                  foreach (var role in roles)
@@ -68,7 +68,10 @@
                  {
                      Token = refreshToken,
                      Expires = DateTime.Now.AddDays(7),
-                     UserId = user.Id
+                     UserId = user.Id,
+                     IsRevoked = false
+                     
+                     
                  });
                  await _context.SaveChangesAsync();
                  

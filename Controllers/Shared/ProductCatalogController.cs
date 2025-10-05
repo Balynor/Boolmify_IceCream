@@ -7,7 +7,7 @@
 
     namespace Boolmify.Controllers.User;
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/user/[controller]")]
     public class ProductCatalogController: ControllerBase
     {
         private readonly IProductCatalogService _productService;
