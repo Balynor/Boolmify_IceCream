@@ -6,7 +6,7 @@
     namespace Boolmify.Controllers;
     [ApiController]
     [Route("api/shared/[controller]")]
-    [Authorize(Roles = "Customer,Admin")]
+    [Authorize(Roles = "User,Admin")]
     public class NotificationController:ControllerBase
     {
         private int GetUserId() => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);

@@ -4,5 +4,5 @@
 
     public interface ICouponService
     {
-        Task<CouponDto> ApplyCouponAsync (int id , string code);
+        Task<CouponDto> ApplyCouponAsync (string code);
     }

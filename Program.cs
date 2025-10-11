@@ -116,7 +116,9 @@
     builder.Services.AddHttpClient<ISmsSender, GenericSmsSender>();
     builder.Services.AddScoped<IOtpService, OtpService>();
     builder.Services.AddScoped<ITicketService, TicketRepository>();
-    
+    builder.Logging.AddConsole();
+    builder.Logging.SetMinimumLevel(LogLevel.Debug);
+
     
     
     builder.Services.AddIdentity<AppUser, IdentityRole<int>>(option =>

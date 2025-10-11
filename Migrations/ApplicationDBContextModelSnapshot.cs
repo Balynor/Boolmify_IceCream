@@ -153,12 +153,12 @@ namespace Boolmify.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
-                    b.Property<int>("USerId")
+                    b.Property<int>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("CartId");
 
-                    b.HasIndex("USerId");
+                    b.HasIndex("UserId");
 
                     b.ToTable("Carts");
                 });
@@ -507,9 +507,6 @@ namespace Boolmify.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("DeviceId")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("ExpiresAt")
                         .HasColumnType("datetime2");
 
@@ -520,9 +517,6 @@ namespace Boolmify.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
-
-                    b.Property<string>("Purpose")
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("OtpTokenId");
 
@@ -964,7 +958,8 @@ namespace Boolmify.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReviewId"));
 
                     b.Property<string>("Comment")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -973,6 +968,9 @@ namespace Boolmify.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdateAt")
@@ -1037,7 +1035,8 @@ namespace Boolmify.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -1194,7 +1193,7 @@ namespace Boolmify.Migrations
                 {
                     b.HasOne("Boolmify.Models.AppUser", "User")
                         .WithMany()
-                        .HasForeignKey("USerId")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1231,7 +1230,7 @@ namespace Boolmify.Migrations
                     b.HasOne("Boolmify.Models.ProductAddOn", "ProductAddOn")
                         .WithMany()
                         .HasForeignKey("ProductAddOnId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Boolmify.Models.ProductAddOn", null)

@@ -19,14 +19,11 @@
         public DateTime?  UpdateAt { get; set; }
 
         public List<TicketMessage> Messages { get; set; } = new();
-
-
-
     }
 
     public enum TicketStatus
     {
-        Open,
-        Inprogress,
-        Closed
+        Open =0,
+        Inprogress = 1,
+        Closed= 2
     }

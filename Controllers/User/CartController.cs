@@ -7,7 +7,7 @@
     namespace Boolmify.Controllers.User;
     [ApiController]
     [Route("api/user/[controller]")]
-    [Authorize("User,Admin")]
+    [Authorize(Roles = "User")]
     public class CartController: ControllerBase
     {
         private readonly ICartService _cartService;

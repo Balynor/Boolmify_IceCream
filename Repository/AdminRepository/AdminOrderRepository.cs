@@ -39,7 +39,7 @@
                 RecipientName = o.RecipientName,
                 RecipientPhone = o.RecipientPhone,
                 RecipientAddress = o.RecipientAddress,
-                DeliveryDate = o.DeliveryDate,
+                DeliveryDate = o.DeliveryDate ?? DateTime.Now.AddDays(2),
                 Status = o.Status.ToString(),
                 TotalAmount = o.TotalAmount,
                 CreateAt = o.CreateAt,
@@ -75,7 +75,7 @@
                             Value = o.CouponRedemptions.Coupon.Value,
                             MaxDiscountAmount = o.CouponRedemptions.Coupon.MaxDiscountAmount,
                             MinOrderAmount = o.CouponRedemptions.Coupon.MinOrderAmount,
-                            ValidForm = o.CouponRedemptions.Coupon.ValidFrom,
+                            ValidFrom = o.CouponRedemptions.Coupon.ValidFrom,
                             ValidTo = o.CouponRedemptions.Coupon.ValidTo,
                             IsActive = o.CouponRedemptions.Coupon.IsActive
                         }
@@ -104,7 +104,7 @@
                 RecipientName = order.RecipientName,
                 RecipientPhone = order.RecipientPhone,
                 RecipientAddress = order.RecipientAddress,
-                DeliveryDate = order.DeliveryDate,
+                DeliveryDate = order.DeliveryDate ?? DateTime.Now.AddDays(2),
                 Status = order.Status.ToString(),
                 TotalAmount = order.TotalAmount,
                 CreateAt = order.CreateAt,
@@ -140,7 +140,7 @@
                             Value = order.CouponRedemptions.Coupon.Value,
                             MaxDiscountAmount = order.CouponRedemptions.Coupon.MaxDiscountAmount,
                             MinOrderAmount = order.CouponRedemptions.Coupon.MinOrderAmount,
-                            ValidForm = order.CouponRedemptions.Coupon.ValidFrom,
+                            ValidFrom = order.CouponRedemptions.Coupon.ValidFrom,
                             ValidTo = order.CouponRedemptions.Coupon.ValidTo,
                             IsActive = order.CouponRedemptions.Coupon.IsActive
                         }
@@ -222,7 +222,7 @@
         RecipientName = order.RecipientName,
         RecipientPhone = order.RecipientPhone,
         RecipientAddress = order.RecipientAddress,
-        DeliveryDate = order.DeliveryDate,
+        DeliveryDate = order.DeliveryDate ?? DateTime.Now.AddDays(2),
         Status = order.Status.ToString(),
         TotalAmount = order.TotalAmount,
         CreateAt = order.CreateAt,
@@ -259,7 +259,7 @@
                     Value = order.CouponRedemptions.Coupon.Value,
                     MaxDiscountAmount = order.CouponRedemptions.Coupon.MaxDiscountAmount,
                     MinOrderAmount = order.CouponRedemptions.Coupon.MinOrderAmount,
-                    ValidForm = order.CouponRedemptions.Coupon.ValidFrom,
+                    ValidFrom = order.CouponRedemptions.Coupon.ValidFrom,
                     ValidTo = order.CouponRedemptions.Coupon.ValidTo,
                     IsActive = order.CouponRedemptions.Coupon.IsActive
                 }

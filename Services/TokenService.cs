@@ -44,13 +44,9 @@
                  {
                      new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),          // مقدار صحیح برای UserId
                      new Claim(ClaimTypes.Name, user.UserName ?? user.Id.ToString()),
-                     new Claim(ClaimTypes.Email, user.Email ?? string.Empty)
+                     new Claim(ClaimTypes.Email, user.Email ?? string.Empty),
+                     new Claim(ClaimTypes.Role , user.Role.ToString())
                  };
-                 var roles = await _UserManager.GetRolesAsync(user);
-                 foreach (var role in roles)
-                 {
-                     claims.Add(new Claim(ClaimTypes.Role, role));
-                 }
                  var creds = new SigningCredentials(_key, SecurityAlgorithms.HmacSha512Signature);
                  var tokenDescriptor = new SecurityTokenDescriptor
                  {

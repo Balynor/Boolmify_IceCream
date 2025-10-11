@@ -27,20 +27,9 @@
         public async Task<IActionResult> Request([FromBody] RequestOtpDto dto)
         {
             if (!ModelState.IsValid) return ValidationProblem(ModelState);
-
-            try
-            {
-                await _otpService.RequestAsync(dto);
-                return Ok(new { message = "کد ارسال شد" });
-            }
-            catch (InvalidOperationException ex)
-            {
-                // ریت‌لیمیت یا شرایط نامعتبر
-                if (ex.Message.Contains("Try Again"))
-                    return StatusCode(429, new { error = ex.Message });
-
-                return BadRequest(new { error = ex.Message });
-            }
+            var result = await _otpService.RequestAsync(dto);
+            if (!result.Sent) return Ok(new { message = result.Message, remainingSeconds = result.RemainingSeconds });
+            return Ok(new { message = result.Message });
         }
 
         // تایید کد OTP و صدور توکن‌ها (ثبت‌نام خودکار در صورت نبود کاربر)

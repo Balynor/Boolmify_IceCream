@@ -28,37 +28,62 @@
             _pepper = config["Security:Otp:Pepper"] ?? "ChangeThisPepperInProduction";
 
         }
-        private const int OtpLength = 6;
-        private readonly TimeSpan OtpTtl = TimeSpan.FromMinutes(2);
+        private const int OtpLength = 4;
+        private readonly TimeSpan OtpTtl = TimeSpan.FromMinutes(5);
         private const int MaxAttempts = 5;
-        private readonly TimeSpan CooldownBetweenRequest = TimeSpan.FromSeconds(60);
+        private readonly TimeSpan CooldownBetweenRequest = TimeSpan.FromSeconds(10);
         
         
-        public async Task RequestAsync(RequestOtpDto dto)
+        public async Task<RequestOtpResult> RequestAsync(RequestOtpDto dto)
         {
            var phone = NormalizePhone(dto.Phone);
+           var now = DateTime.Now;
            // rate limit: حداقل ۶۰ ثانیه فاصله بین درخواست‌ها
            var last = await _context.OtpTokens.Where(x => x.Phone == phone && !x.IsUsed)
                .OrderByDescending(x => x.CreatedAt).FirstOrDefaultAsync();
-           
-           if (last != null && DateTime.Now - last.CreatedAt < CooldownBetweenRequest) 
-               throw new InvalidOperationException("Try Again later");
+           if (last != null && last.ExpiresAt > now)
+           {
+               var remaining = (int)(last.ExpiresAt - now).TotalSeconds;
+               return new RequestOtpResult
+               {
+                   Sent = false,
+                   RemainingSeconds = remaining,
+                   Message = $"کد قبلی شما هنوز معتبر است ({remaining} ثانیه باقی مانده)"
+               };
+           }
+
+           if (last != null && DateTime.Now - last.CreatedAt < CooldownBetweenRequest)
+           {
+               var wait = (int)(CooldownBetweenRequest - (now - last.CreatedAt)).TotalSeconds;
+               return new RequestOtpResult
+               {
+                   Sent = false,
+                   RemainingSeconds = wait,
+                   Message = $"لطفاً {wait} ثانیه دیگر تلاش کنید."
+               };
+           }
            var code = GenerateNumericCode(OtpLength);
            var codeHAsh = HashOtp(code, phone);
-
+           Console.WriteLine($"[DEBUG OTP] phone={phone}, code={code}, hash={codeHAsh}");
            var token = new OtpToken
            {
                Phone = phone,
                CodeHash = codeHAsh,
-               ExpiresAt = DateTime.Now.Add(OtpTtl),
-               Purpose = dto.Purpose,
-               DeviceId = dto.DeviceId
+               ExpiresAt = now.Add(OtpTtl),
+               CreatedAt = now
            };
             _context.OtpTokens.Add(token);
             await _context.SaveChangesAsync();
             // ارسال SMS
             var msg = $"کد ورود شما: {code}\nاعتبار تا {OtpTtl.TotalMinutes:#} دقیقه.";
             await _sms.SendAsync(phone, msg);
+
+            return new RequestOtpResult
+            {
+                Sent = true,
+                RemainingSeconds = (int)OtpTtl.TotalSeconds,
+                Message = "کد جدید ارسال شد."
+            };
         }
 
         public async Task<AuthResultDto> VerifyAsync(VerifyOtpDto dto)
@@ -67,10 +92,9 @@
             var now = DateTime.Now;
 
             var token = await _context.OtpTokens
-                .Where(x => x.Phone == phone && !x.IsUsed && x.Purpose == dto.Purpose)
+                .Where(x => x.Phone == phone && !x.IsUsed)
                 .OrderByDescending(x => x.CreatedAt)
                 .FirstOrDefaultAsync();
-
             if (token == null)
                 throw new InvalidOperationException("کدی یافت نشد. دوباره درخواست دهید.");
 
@@ -81,6 +105,10 @@
                 throw new InvalidOperationException("تعداد تلاش بیش از حد مجاز است.");
 
             var incomingHash = HashOtp(dto.Code, phone);
+            Console.WriteLine($"[DEBUG VERIFY] phone={phone}, code={dto.Code}, hash={incomingHash}");
+            Console.WriteLine($"[DEBUG VERIFY] db_hash={token.CodeHash}");
+
+
             if (!SlowEquals(incomingHash, token.CodeHash))
             {
                 token.AttemptCount++;
@@ -145,6 +173,7 @@
 
         private string HashOtp(string code, string phone)
         {
+            phone = phone.Trim();
             using var h = new HMACSHA256(Encoding.UTF8.GetBytes(_pepper));
             var data = Encoding.UTF8.GetBytes($"{code}|{phone}");
             return Convert.ToHexString(h.ComputeHash(data));

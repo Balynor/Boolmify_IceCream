@@ -19,7 +19,7 @@
             _context = context;
             _mapper = mapper;
         }
-        public async Task<IEnumerable<TicketDto>> GetUserTicketsAsync(int userId)
+        public async Task<IEnumerable<TicketDto>> GetAllForUserAsync(int userId)
         {
             return await _context.Tickets.Include(t => t.Messages)
                 .ThenInclude(m => m.Sender).Include(t => t.User)
@@ -27,7 +27,7 @@
 
         }
 
-        public async Task<TicketDto?> GetTicketByIdAsync(int userId, int ticketId)
+        public async Task<TicketDto?> GetByIdForUserAsync(int userId, int ticketId)
         {
             return await _context.Tickets.Include(t => t.Messages)
                 .ThenInclude(m => m.Sender).Include(t => t.User)
@@ -36,7 +36,7 @@
 
         }
         //sakht ticket aval  va avalin piam
-        public async Task<int> CreateTicketAsync(CreateTicketDto dto, int userId)
+        public async Task<int> CreateAsync(CreateTicketDto dto, int userId)
         {
             var ticket = new Ticket
             {

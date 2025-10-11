@@ -4,7 +4,7 @@
 
     public enum UserRole
     {
-        Customer = 0,
+        User = 0,
         Admin = 1
     }
 
@@ -13,7 +13,7 @@
         
         public string Identifier { get; set; } = string.Empty;
         
-        public UserRole Role { get; set; } = UserRole.Customer;
+        public UserRole Role { get; set; } = UserRole.User;
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 

@@ -17,32 +17,38 @@
         }
         public async Task SendAsync(string phone, string message)
         {
-            var baseUrl = _config["Sms:BaseUrl"]!;
-            var apiKey = _config["Sms:ApiKey"]!;
-            var apiKeyHeader = _config["Sms:ApiKeyHeader"] ?? "x-api-key";
-            var sender = _config["Sms:Sender"];
+            var apiKey = _config["Sms:ApiKey"];
+            var baseUrl = _config["Sms:BaseUrl"];
+            var templateId = int.Parse(_config["Sms:TemplateId"]);
 
-            _http.DefaultRequestHeaders.Remove(apiKeyHeader);
-            _http.DefaultRequestHeaders.Add(apiKeyHeader, apiKey);
+            _http.DefaultRequestHeaders.Remove("x-api-key");
+            _http.DefaultRequestHeaders.Add("x-api-key", apiKey);
+
+            // کد استخراج عدد از متن پیام (مثلاً "کد ورود شما: 1234")
+            var match = System.Text.RegularExpressions.Regex.Match(message, @"\b\d{4,6}\b");
+            var code = match.Success ? match.Value : "";
+
 
             var payload = new
             {
-                sender = sender,      // اگر لازم نبود، حذفش کن
-                to = phone,
-                message = message
+                Mobile = phone.StartsWith("98") ? phone : $"98{phone.TrimStart('0')}",
+                TemplateId = templateId,
+                Parameters = new[]
+                {
+                    new { Name = "CODE", Value = code }
+                }
             };
 
             var json = JsonSerializer.Serialize(payload);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            // مسیر ارسال طبق مستندات پنل‌ات
-            var res = await _http.PostAsync($"{baseUrl}/v1/sms/send", content);
-
-            if (!res.IsSuccessStatusCode)
+            var response = await _http.PostAsync($"{baseUrl}/send/verify", content);
+            if (!response.IsSuccessStatusCode)
             {
-                var err = await res.Content.ReadAsStringAsync();
-                throw new InvalidOperationException($"SMS failed: {err}");
+                var err = await response.Content.ReadAsStringAsync();
+                throw new InvalidOperationException($"SMS.IR failed: {err}");
             }
+        
 
         }
     }

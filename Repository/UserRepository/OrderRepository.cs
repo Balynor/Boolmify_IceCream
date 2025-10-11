@@ -22,7 +22,7 @@
         public async Task<OrderDto> CreateOrderAsync(int userId, CreateOrderDto dto)
         {
           var cart = await _context.Carts.Include(c=>c.Items)
-              .ThenInclude(i => i.Product).FirstOrDefaultAsync(c=>c.USerId == userId);
+              .ThenInclude(i => i.Product).FirstOrDefaultAsync(c=>c.UserId == userId);
           if (cart == null || !cart.Items.Any()) throw new Exception("No cart found");
           var totalAmount = cart.Items.Sum(i => i.Quantity * i.Product.Price);
           var order = new Order

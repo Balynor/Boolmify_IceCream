@@ -10,7 +10,7 @@
         public string RecipientName { get; set; } =  default!;
         public string RecipientPhone { get; set; } = default!;
         public string RecipientAddress { get; set; } =  default!;
-        public DateTime DeliveryDate { get; set; }
+        public DateTime? DeliveryDate { get; set; }
         
         public DateTime? RequestedDeliveryDate { get; set; }
         public OrderStatus Status { get; set; } =  OrderStatus.Pending;

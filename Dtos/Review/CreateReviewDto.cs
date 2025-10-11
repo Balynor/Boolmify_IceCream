@@ -1,4 +1,5 @@
     using System.ComponentModel.DataAnnotations;
+    using Boolmify.Helper;
 
     namespace Boolmify.Dtos.Review;
 
@@ -9,6 +10,7 @@
         [Required]
         [Range(1, 5)]
         public int  Rating { get; set; }
+        [DisallowUrl]
         [StringLength(1000)]
         public string? Comment { get; set; }
     }

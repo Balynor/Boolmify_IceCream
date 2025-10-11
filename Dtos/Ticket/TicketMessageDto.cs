@@ -1,3 +1,4 @@
+    using System.Diagnostics.CodeAnalysis;
     using Boolmify.Models;
 
     namespace Boolmify.Dtos.Ticket;

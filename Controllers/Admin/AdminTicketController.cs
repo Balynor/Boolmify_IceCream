@@ -35,7 +35,7 @@
         }
 
         [HttpPost]
-        public async Task<ActionResult<TicketDto>> CreateTicketAsync(int id , [FromBody] CreateTicketDto dto)
+        public async Task<ActionResult<TicketDto>> CreateTicketAsync([FromBody] CreateTicketDto dto)
         {
             var Ticket = await _ticketService.CreateAsync(dto);
             if (Ticket == null) return NotFound("Ticket creation failed");

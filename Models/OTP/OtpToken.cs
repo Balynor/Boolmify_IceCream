@@ -16,9 +16,5 @@
 
         public int AttemptCount { get; set; } = 0;
         public bool IsUsed { get; set; } = false;
-
-        public string?  Purpose { get; set; }
-        public string?  DeviceId { get; set; }
         
-
     }

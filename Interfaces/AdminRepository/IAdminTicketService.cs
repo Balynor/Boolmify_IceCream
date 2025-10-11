@@ -17,4 +17,6 @@
         Task<TicketDto> UpdateAsync(UpdateTicketStatusDto  dto);
         Task<bool> DeleteAsync(int id);
         
+       
+        
     }

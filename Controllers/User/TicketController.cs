@@ -20,20 +20,20 @@
             int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         // GET: api/user/Allticket/
         [HttpGet]
-        public async Task<IActionResult> GetTicketAsync()
+        public async Task<IActionResult> GetAllAsync()
         {
             var userId = GetUserId();
-            var ticket =await _ticketService.GetUserTicketsAsync(userId);
+            var ticket =await _ticketService.GetAllForUserAsync(userId);
             if (ticket == null) return NotFound("Ticket not found");
             return Ok(ticket);
         }
         
         // GET: api/user/ticket/{ticketId}
-        [HttpGet("{ticketId}")]
-        public async Task<IActionResult> GetTicketAsync(int ticketId)
+        [HttpGet("{ticketId}" , Name = "GetUserTicketById")]
+        public async Task<IActionResult> GetByIdAsync(int ticketId)
         {
             var userId = GetUserId();
-            var ticket = await _ticketService.GetTicketByIdAsync(userId,  ticketId);
+            var ticket = await _ticketService.GetByIdForUserAsync(userId,  ticketId);
             if (ticket == null) return NotFound("Ticket not found");
             return Ok(ticket);
         }
@@ -43,8 +43,8 @@
         public async Task<IActionResult> CreateTicketAsync([FromBody]CreateTicketDto dto)
         {
             var userId = GetUserId();
-            var tiketId = await _ticketService.CreateTicketAsync(dto, userId);
-            return CreatedAtAction(nameof(GetTicketAsync) , new {tiketId }, new {tiketId});
+            var ticketId = await _ticketService.CreateAsync(dto, userId);
+            return CreatedAtRoute("GetUserTicketById" , new {ticketId }, new {ticketId});
         }
 
 

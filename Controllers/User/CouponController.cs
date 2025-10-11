@@ -20,10 +20,10 @@
             int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
         [HttpPost("apply")]
-        public async Task<ActionResult<CouponDto>> ApplyCoupon(int id,[FromQuery] string code)
+        public async Task<ActionResult<CouponDto>> ApplyCoupon([FromQuery] string code)
         {
             var userId = GetUserId();
-            var coupon = await _couponService.ApplyCouponAsync(id, code);
+            var coupon = await _couponService.ApplyCouponAsync(code);
             if (coupon == null) return BadRequest(new { message = "Invalid or expired coupon" });
             return Ok(coupon);
         }

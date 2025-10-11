@@ -1,4 +1,5 @@
     using System.ComponentModel.DataAnnotations;
+    using Boolmify.Helper;
 
     namespace Boolmify.Dtos.Ticket;
 
@@ -9,5 +10,6 @@
         
         [Required]
         [StringLength(2000)]
+        [DisallowUrl]
         public string Content { get; set; } = default!;
     }

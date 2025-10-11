@@ -4,8 +4,8 @@
 
     public interface ITicketService
     {
-        Task<IEnumerable<TicketDto>> GetUserTicketsAsync(int userId);
-        Task<TicketDto?> GetTicketByIdAsync(int userId , int ticketId);
-        Task<int> CreateTicketAsync(CreateTicketDto dto ,  int userId); // sakht ticket jadid
+        Task<IEnumerable<TicketDto>> GetAllForUserAsync(int userId);
+        Task<TicketDto?> GetByIdForUserAsync(int userId , int ticketId);
+        Task<int> CreateAsync(CreateTicketDto dto ,  int userId); // sakht ticket jadid
         Task<int> AddMessageAsync (int ticketId, int  userId, CreateTicketMessageDto dto); //ezafe kardan piam jadid be tiket mojod
     }

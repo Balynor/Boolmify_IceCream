@@ -67,7 +67,7 @@
                 {
                     UserName = registerDto.Identifier,
                     Identifier = registerDto.Identifier,
-                    Role = UserRole.Customer
+                    Role = UserRole.User
                 };
                 if (registerDto.Identifier.Contains("@"))
                 {

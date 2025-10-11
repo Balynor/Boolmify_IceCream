@@ -181,3 +181,4 @@
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/AutoMapper.dll
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Boolmify.staticwebassets.runtime.json
+/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/IPE.SmsIrClient.dll

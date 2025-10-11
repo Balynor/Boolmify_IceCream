@@ -20,10 +20,10 @@
         public async Task<CartDto> GetCartByUserIdAsync(int id)
         {
            var cart =await _context.Carts.Include(c=>c.Items).ThenInclude(i=>i.Product)
-               .FirstOrDefaultAsync(c=>c.USerId == id);
+               .FirstOrDefaultAsync(c=>c.UserId == id);
            if (cart == null)
            {
-               cart = new Cart { USerId = id };
+               cart = new Cart { UserId = id };
                await _context.Carts.AddAsync(cart);
                await _context.SaveChangesAsync();
            }
@@ -33,10 +33,10 @@
         public async Task<CartDto> AddToCartAsync(int UserId, int ProductId, int Quantity)
         {
             var cart = await _context.Carts.Include(c=>c.Items)
-                .FirstOrDefaultAsync(i=>i.USerId == UserId);
+                .FirstOrDefaultAsync(i=>i.UserId == UserId);
             if (cart == null)
             {
-              cart = new Cart { USerId = UserId };
+              cart = new Cart { UserId = UserId };
                 await _context.Carts.AddAsync(cart);
             }
             var existingItem = cart.Items.FirstOrDefault(i => i.ProductId == ProductId);
@@ -59,7 +59,7 @@
         public async Task<CartDto> RemoveFromCartAsync(int UserId, int ProductId )
         {
             var cart = await _context.Carts.Include(c=>c.Items)
-                .FirstOrDefaultAsync(i=>i.USerId == UserId);
+                .FirstOrDefaultAsync(i=>i.UserId == UserId);
             
             if (cart == null) throw new Exception("Cart not found");
             
@@ -76,7 +76,7 @@
         public async Task<CartDto> UpdateQuantityAsync(int UserId, int ProductId, int Quantity)
         {
             var cart = await _context.Carts.Include(c=>c.Items)
-                .FirstOrDefaultAsync(i=>i.USerId == UserId);
+                .FirstOrDefaultAsync(i=>i.UserId == UserId);
             
             if (cart == null) throw new Exception("Cart not found");
             

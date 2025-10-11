@@ -90,7 +90,10 @@
             CreateMap<UpdateOrderDto, Order>();
 
             // Coupon
-            CreateMap<Coupon, CouponDto>().ReverseMap();
+            CreateMap<Coupon, CouponDto>()
+                .ForMember(dest => dest.DiscountType, opt => opt.MapFrom(src => src.DiscountType.ToString()))
+                .ReverseMap();
+
             CreateMap<CreateCouponDto, Coupon>();
             CreateMap<UpdateCouponDto, Coupon>();
 

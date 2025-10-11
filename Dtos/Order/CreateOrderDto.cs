@@ -13,8 +13,7 @@
 
         [Required]
         public string RecipientAddress { get; set; } = default!;
-
-        [Required]
+        
         public DateTime? DeliveryDate { get; set; }
 
         public string? CouponCode { get; set; }

@@ -20,6 +20,7 @@
             int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
         [HttpPost]
+        
         public async Task<ActionResult<OrderDto>> CreateOrder([FromBody] CreateOrderDto dto)
         {
             var userId = GetUserId();
@@ -28,12 +29,12 @@
             return Ok(order);
         }
 //History
-        [HttpGet("{id}" , Name = "UserGetMyOrderById")]
-        public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrderById(int id)
+        [HttpGet(  "My" ,Name = "UserGetMyOrderById")]
+        public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrderById()
         {
             var userId = GetUserId();
             var order = await _orderService.GetMyOrdersAsync(userId);
-            if (order == null) return null;
+            if (order == null || !order.Any()) return NotFound(new { message = " No Orders  found" });
             return Ok(order);
         }
 
@@ -41,7 +42,7 @@
         public async Task<ActionResult<OrderDto>> GetOrderByIdAsync(int id)
         {
             var userId = GetUserId();
-            var order = await _orderService.GetOrderByIdAsync(id, userId);
+            var order = await _orderService.GetOrderByIdAsync(userId , id);
             if (order == null) return NotFound(new { message = "Order not found" });
             return Ok(order);
         }

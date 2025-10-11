@@ -24,7 +24,7 @@
             return Ok(favorites);
         }
 
-        [HttpGet("{ProductId}")]
+        [HttpGet("{productId}")]
         public async Task<ActionResult<IEnumerable<FavoriteDto>>> GetFavoriteAsync(int productId)
         {
             var favorite = await _favoriteService.GetFavoritesByProductAsync(productId);

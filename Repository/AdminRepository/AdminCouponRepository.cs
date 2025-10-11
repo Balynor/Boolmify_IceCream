@@ -28,7 +28,7 @@
                     Value = c.Value,
                     MaxDiscountAmount = c.MaxDiscountAmount,
                     MinOrderAmount = c.MinOrderAmount,
-                    ValidForm = c.ValidFrom,
+                    ValidFrom = c.ValidFrom,
                     ValidTo = c.ValidTo,
                     IsActive = c.IsActive
                 }).ToListAsync();
@@ -47,7 +47,7 @@
                Value = coupon.Value,
                MaxDiscountAmount = coupon.MaxDiscountAmount,
                MinOrderAmount = coupon.MinOrderAmount,
-               ValidForm = coupon.ValidFrom,
+               ValidFrom = coupon.ValidFrom,
                ValidTo = coupon.ValidTo,
                IsActive = coupon.IsActive
            };

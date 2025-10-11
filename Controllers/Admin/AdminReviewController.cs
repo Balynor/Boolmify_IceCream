@@ -17,11 +17,24 @@
             _reviewService = reviewService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAllReviewsAsync()
+
+        [HttpGet("ApprovedReviews")]
+        public async Task<IActionResult> GetAllApprovedReviewsAsync([FromQuery] int pageNumber, [FromQuery] int pageSize)
         {
-            var reviews = await _reviewService.GetAllReviewsAsync();
-            return Ok(reviews); 
+            var approvedReviews = await _reviewService.GetAllApprovedReviewsAsync(pageNumber, pageSize);
+            if (approvedReviews == null || !approvedReviews.Any())
+                return NotFound(new { message = "هیچ Review تأییدشده‌ای یافت نشد." });
+
+            return Ok(approvedReviews);
+        }
+        [HttpGet]
+        public async Task<IActionResult> GetAllPendingReviewsAsync([FromQuery] int pageNumber, [FromQuery] int pageSize)
+        {
+            var pendingReviews = await _reviewService.GetAllPendingReviewsAsync(pageNumber, pageSize);
+            if (pendingReviews == null || !pendingReviews.Any())
+                return NotFound(new { message = "هیچ Review در انتظار تأییدی یافت نشد." });
+
+            return Ok(pendingReviews);
         }
 
         [HttpGet("{ProductId}",  Name = "GetReviewByProductId")]
@@ -55,4 +68,25 @@
             if (!reviewToDelete) return NotFound("Review not found");
             return NoContent();
         }
+        [Authorize(Roles = "Admin")]
+        [HttpPatch("{reviewId}/approve")]
+        public async Task<IActionResult> ApproveReview(int reviewId)
+        {
+            var result = await _reviewService.ApproveReviewAsync(reviewId);
+            if (!result)
+                return NotFound(new { message = "Review پیدا نشد." });
+
+            return Ok(new { message = "Review با موفقیت تأیید شد." });
+        }
+        
+        [HttpPatch("{reviewId}/reject")]
+        public async Task<IActionResult> RejectReviewAsync(int reviewId)
+        {
+            var result = await _reviewService.RejectReviewAsync(reviewId);
+            if (!result)
+                return NotFound(new { message = "Review پیدا نشد." });
+
+            return Ok(new { message = "Review با موفقیت رد شد." });
+        }
+
     }

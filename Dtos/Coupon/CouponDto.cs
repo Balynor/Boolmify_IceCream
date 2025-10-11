@@ -10,7 +10,7 @@
         public decimal?  MaxDiscountAmount { get; set; }
         public decimal?  MinOrderAmount { get; set; }
 
-        public DateTime?  ValidForm { get; set; }
+        public DateTime? ValidFrom { get; set; } 
         public DateTime?  ValidTo { get; set; }
 
         public bool  IsActive { get; set; }
