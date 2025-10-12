@@ -200,7 +200,7 @@
         default:
             title = "وضعیت سفارش تغییر کرد";
             message = $"سفارش #{order.OrderId} الان در وضعیت {parsedStatus} قرار گرفت.";
-            type = NotificationType.GeneralMessage;
+            type = NotificationType.OrderStatusChanged;
             break;
 
     }

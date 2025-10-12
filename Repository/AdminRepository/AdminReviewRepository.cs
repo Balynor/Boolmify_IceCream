@@ -3,6 +3,7 @@
     using Boolmify.Data;
     using Boolmify.Dtos.Review;
     using Boolmify.Helper;
+    using Boolmify.Interfaces;
     using Boolmify.Interfaces.ADminRepository;
     using Boolmify.Models;
     using Microsoft.EntityFrameworkCore;
@@ -13,11 +14,13 @@
     {
         private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
+        private readonly INotificationService _notifService;
 
-        public AdminReviewRepository(ApplicationDBContext context , IMapper mapper)
+        public AdminReviewRepository(ApplicationDBContext context , IMapper mapper ,  INotificationService notifService)
         {
             _context = context;
             _mapper = mapper;
+            _notifService = notifService;
         }
         public async Task<ReviewDto> AddReviewAsync(CreateReviewDto dto, int id)
         {
@@ -99,24 +102,32 @@
 
         public async Task<bool> ApproveReviewAsync(int reviewId)
         {
-            var review = await _context.Reviews.FindAsync(reviewId);
+            
+            var review = await _context.Reviews.Include(r=>r.User)
+                .FirstOrDefaultAsync(r=>r.ReviewId==reviewId);
             if (review == null) return false;
             review.Status = ReviewStatus.Approved;
             review.UpdateAt = DateTime.Now;
             await _context.SaveChangesAsync();
+            await _notifService.CreateAsync(review.UserId, "Taeid nazar shoma",
+                $"Nazar shoma darbare mahsoul '{review.Product?.ProductName ?? "namashkhas"}' taeed shod ",
+                NotificationType.ReviewStatusChanged);
             return true;
 
         }
 
         public async Task<bool> RejectReviewAsync(int reviewId)
         {
-            var review = await _context.Reviews.FindAsync(reviewId);
+            var review = await _context.Reviews.Include(r=>r.User)
+                .FirstOrDefaultAsync(r=>r.ReviewId==reviewId);
             if (review == null) return false;
 
             review.Status = ReviewStatus.Rejected;
             review.UpdateAt = DateTime.Now;
-
             await _context.SaveChangesAsync();
+            await _notifService.CreateAsync(review.UserId, "Rad shodan nazar shoma",
+                $"Moteassefane nazar shoma darbare mahsoul '{review.Product?.ProductName ?? "namashkhas"}' rad shod ❌",
+                NotificationType.ReviewStatusChanged);
             return true;
         }
     }

@@ -2,6 +2,7 @@
     using AutoMapper.QueryableExtensions;
     using Boolmify.Data;
     using Boolmify.Dtos.Ticket;
+    using Boolmify.Interfaces;
     using Boolmify.Interfaces.USerService;
     using Boolmify.Models;
     using Microsoft.EntityFrameworkCore;
@@ -12,12 +13,14 @@
     {
         private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
-        
+        private readonly INotificationService _notifService;
 
-        public TicketRepository(ApplicationDBContext context, IMapper mapper)
+        public TicketRepository(ApplicationDBContext context, IMapper mapper , INotificationService notifService)
         {
             _context = context;
             _mapper = mapper;
+            _notifService = notifService;
+            
         }
         public async Task<IEnumerable<TicketDto>> GetAllForUserAsync(int userId)
         {
@@ -44,19 +47,25 @@
                 OrderId = dto.OrderId,
                 Subject = dto.Subject,
                 Status = TicketStatus.Open,
-                CreatedAt = DateTime.UtcNow,
+                CreatedAt = DateTime.Now,
                 Messages = new List<TicketMessage>
                 {
                     new TicketMessage
                     {
                         SenderId = userId,
                         Content = dto.Message,
-                        CreatedAt = DateTime.UtcNow
+                        CreatedAt = DateTime.Now
                     }
                 }
             };
             _context.Tickets.Add(ticket);
             await _context.SaveChangesAsync();
+            await _notifService.CreateAsync(
+                userId: userId,
+                title: "Ticket jadid sabt shod",
+                message: $"Ticket jadid ba subject '{ticket.Subject}' sakhte shod.",
+                type: NotificationType.TicketStatusChanged
+            );
             return ticket.TicketId;
         }
         //ezafe kardan piam jadid be ticket mojod
@@ -74,6 +83,12 @@
             };
             _context.TicketMessages.Add(message);
             await _context.SaveChangesAsync();
+            await _notifService.CreateAsync(            userId: userId,
+                title: "Peyam be ticket ezafe shod",
+                message: $"Peyam jadid be ticket '{ticket.Subject}' ezafe shod.",
+                type: NotificationType.TicketStatusChanged
+            );
+
             return message.TicketMessageId;
         }
     }

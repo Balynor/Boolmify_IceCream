@@ -28,16 +28,14 @@
     
    public enum NotificationType
     {
-        // سفارش
-        OrderCreated = 1,
-        OrderCancelled = 2,
-        OrderShipped = 3,
-        OrderDelivered = 4,
-
-        // پرداخت
-        PaymentSucceeded = 10,
-        PaymentFailed = 11,
-
-        // سایر
-        GeneralMessage = 20
+        GeneralMessage,
+        PaymentSucceeded,
+        PaymentFailed,
+        OrderShipped,
+        OrderDelivered,
+        OrderCancelled,
+        OrderCreated,
+        OrderStatusChanged,
+        TicketStatusChanged,
+        ReviewStatusChanged
     }

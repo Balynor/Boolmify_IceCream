@@ -11,7 +11,7 @@
         
         
         //system
-        Task CreateAsync (int userId , string title , string message , Models.NotificationType type , int? orderId = null);
+        Task CreateAsync (int userId , string title , string message , NotificationType type , int? orderId = null);
         
         
     }
