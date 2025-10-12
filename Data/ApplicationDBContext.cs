@@ -1,5 +1,6 @@
     using Boolmify.Models;
     using Boolmify.Models.OTP;
+    using Boolmify.Models.Wallet;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
     using Microsoft.EntityFrameworkCore;
@@ -305,6 +306,19 @@
                 cfg.HasIndex(x => new { x.Phone, x.IsUsed }); // برای جستجوی آخرین کد فعال
                 cfg.HasIndex(x => x.CreatedAt);
             });
+            // Wallet ↔ User (1–1)
+                builder.Entity<Wallet>()
+                .HasOne(w => w.User)
+                .WithOne(u=>u.Wallet) // اگر در AppUser navigation نداری
+                .HasForeignKey<Wallet>(w => w.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Wallet ↔ WalletTransaction (1–n)
+                builder.Entity<WalletTransaction>()
+                .HasOne(t => t.wallet)
+                .WithMany(w => w.Transactions)
+                .HasForeignKey(t => t.WalletId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
         
         //Notification
@@ -349,5 +363,8 @@
         public DbSet<TicketMessage> TicketMessages { get; set; } = default!;
         
         public DbSet<OtpToken> OtpTokens { get; set; } = default!;
+        public DbSet<Wallet>  Wallets { get; set; } =  default!;
+        
+        public DbSet<WalletTransaction>  Transactions { get; set; } =  default!;
 
     }

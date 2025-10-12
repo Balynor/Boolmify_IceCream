@@ -14,6 +14,9 @@
         public string Identifier { get; set; } = string.Empty;
         
         public UserRole Role { get; set; } = UserRole.User;
+        
+        public virtual Wallet.Wallet? Wallet { get; set; }
+
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 

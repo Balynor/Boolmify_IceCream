@@ -17,6 +17,7 @@
     using Boolmify.Dtos.Review;
     using Boolmify.Dtos.Ticket;
     using Boolmify.Models;
+    using Boolmify.Models.Wallet;
 
     namespace Boolmify.Mapping;
 
@@ -24,6 +25,19 @@
     {
         public MappingProfile()
         {
+            //Notification
+            CreateMap<Notification, NotificationDto>()
+                .ForMember(d => d.Type, opt => opt.MapFrom(s => s.Type.ToString()));
+
+// ✅ Wallet mapping
+            CreateMap<Wallet, WalletDto>()
+                .ForMember(dest => dest.Balance, opt => opt.MapFrom(src => src.Balance))
+                .ForMember(dest => dest.Transactions, opt => opt.MapFrom(src => src.Transactions));
+
+            CreateMap<WalletTransaction, WalletTransactionDto>()
+                .ForMember(dest => dest.Type, opt => opt.MapFrom(src => src.Type.ToString()))
+                .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => src.CreatedAt));
+
             
             // addonproduct
             CreateMap<ProductAddOn, ProductAddOnDto>().ReverseMap();
