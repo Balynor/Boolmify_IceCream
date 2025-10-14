@@ -7,7 +7,7 @@
     namespace Boolmify.Controllers.User;
     [ApiController]
     [Route("api/user/[controller]")]
-    [Authorize]
+    [Authorize(Roles = "User")]
     public class WalletController: ControllerBase
     {
         private readonly IWalletService _walletService;

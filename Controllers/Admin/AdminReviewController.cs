@@ -37,7 +37,7 @@
             return Ok(pendingReviews);
         }
 
-        [HttpGet("{ProductId}",  Name = "GetReviewByProductId")]
+        [HttpGet("{productId}",  Name = "GetReviewByProductId")]
         public async Task<IActionResult> GetReviewAsync( [FromRoute] int productId)
         {
             var  review = await _reviewService.GetReviewAsync(productId);
