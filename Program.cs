@@ -76,9 +76,6 @@
             
     });
     builder.Services.AddSignalR();
-
-    
-    
     builder.Services.AddScoped<ITokenService , TokenService > ();
     builder.Services.AddScoped<IAdminUserService, AdminUserRepository>();
     builder.Services.AddScoped<IAdminBannerService, AdminBannerRepository>();
