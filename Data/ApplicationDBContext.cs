@@ -17,66 +17,7 @@
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
-//seed data
-            builder.Entity<Order>().HasData(
-                new Order
-                {
-                    OrderId = 1,
-                    UserId = 2,
-                    RecipientName = "علی محمدی",
-                    RecipientPhone = "09120000001",
-                    RecipientAddress = "تهران، خیابان آزادی، پلاک 101",
-                    DeliveryDate = new DateTime(2025, 01, 10),
-                    Status = OrderStatus.Pending,
-                    TotalAmount = 500000,
-                    FinalAmouont = 450000,
-                    DiscountAmount = 50000,
-                    CreateAt = new DateTime(2025, 01, 05),
-                },
-                new Order
-                {
-                    OrderId = 2,
-                    UserId = 3,
-                    RecipientName = "زهرا رضایی",
-                    RecipientPhone = "09120000002",
-                    RecipientAddress = "اصفهان، میدان نقش جهان، کوچه 12",
-                    DeliveryDate = new DateTime(2025, 01, 11),
-                    Status = OrderStatus.Paid,
-                    TotalAmount = 750000,
-                    FinalAmouont = 700000,
-                    DiscountAmount = 50000,
-                    CreateAt = new DateTime(2025, 01, 06)
-                },
-                new Order
-                {
-                    OrderId = 3,
-                    UserId = 4,
-                    RecipientName = "محمد احمدی",
-                    RecipientPhone = "09120000003",
-                    RecipientAddress = "مشهد، خیابان امام رضا، پلاک 45",
-                    DeliveryDate = new DateTime(2025, 01, 12),
-                    Status = OrderStatus.Shipped,
-                    TotalAmount = 1200000,
-                    FinalAmouont = 1200000,
-                    DiscountAmount = 0,
-                    CreateAt = new DateTime(2025, 01, 07)
-                },
-                new Order
-                {
-                    OrderId = 4,
-                    UserId = 5,
-                    RecipientName = "سارا کیانی",
-                    RecipientPhone = "09120000004",
-                    RecipientAddress = "شیراز، خیابان زند، کوچه 3",
-                    DeliveryDate = new DateTime(2025, 01, 08),
-                    Status = OrderStatus.Delivered,
-                    TotalAmount = 300000,
-                    FinalAmouont = 270000,
-                    DiscountAmount = 30000,
-                    CreateAt = new DateTime(2025, 01, 04)
-                }
-            );
-
+//seed data..
             //productImage
             builder.Entity<ProductImage>(cfg =>
             {
@@ -309,11 +250,16 @@
                 .OnDelete(DeleteBehavior.Cascade);
 
             // Wallet ↔ WalletTransaction (1–n)
-                builder.Entity<WalletTransaction>()
+            builder.Entity<WalletTransaction>()
                 .HasOne(t => t.wallet)
                 .WithMany(w => w.Transactions)
                 .HasForeignKey(t => t.WalletId)
                 .OnDelete(DeleteBehavior.Cascade);
+            
+            builder.Entity<WalletTransaction>()
+                .Property(t => t.Amount)
+                .HasPrecision(18, 2);
+
         }
         
         //Notification

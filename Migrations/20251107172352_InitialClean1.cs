@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Boolmify.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate2 : Migration
+    public partial class InitialClean1 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,10 +18,10 @@ namespace Boolmify.Migrations
                 columns: new[] { "OrderId", "CreateAt", "DeliveryDate", "Description", "DiscountAmount", "FinalAmouont", "GiftFrom", "GiftMessage", "RecipientAddress", "RecipientName", "RecipientPhone", "RequestedDeliveryDate", "Status", "TotalAmount", "UserId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2025, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2025, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 50000m, 450000m, null, null, "تهران، خیابان آزادی، پلاک 101", "علی محمدی", "09120000001", null, 0, 500000m, 2 },
-                    { 2, new DateTime(2025, 1, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2025, 1, 11, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 50000m, 700000m, null, null, "اصفهان، میدان نقش جهان، کوچه 12", "زهرا رضایی", "09120000002", null, 1, 750000m, 3 },
-                    { 3, new DateTime(2025, 1, 7, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2025, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 0m, 1200000m, null, null, "مشهد، خیابان امام رضا، پلاک 45", "محمد احمدی", "09120000003", null, 2, 1200000m, 4 },
-                    { 4, new DateTime(2025, 1, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2025, 1, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 30000m, 270000m, null, null, "شیراز، خیابان زند، کوچه 3", "سارا کیانی", "09120000004", null, 3, 300000m, 5 }
+                    { 1, new DateTime(2025, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2025, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 50000m, 450000m, null, null, "تهران، خیابان آزادی، پلاک 101", "علی محمدی", "09120000001", null, 0, 500000m, 1 },
+                    { 2, new DateTime(2025, 1, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2025, 1, 11, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 50000m, 700000m, null, null, "اصفهان، میدان نقش جهان، کوچه 12", "زهرا رضایی", "09120000002", null, 1, 750000m, 2 },
+                    { 3, new DateTime(2025, 1, 7, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2025, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 0m, 1200000m, null, null, "مشهد، خیابان امام رضا، پلاک 45", "محمد احمدی", "09120000003", null, 2, 1200000m, 1002 },
+                    { 4, new DateTime(2025, 1, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2025, 1, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 30000m, 270000m, null, null, "شیراز، خیابان زند، کوچه 3", "سارا کیانی", "09120000004", null, 3, 300000m, 1003 }
                 });
         }
 

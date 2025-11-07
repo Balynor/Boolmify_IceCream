@@ -637,7 +637,7 @@ namespace Boolmify.Migrations
                             RecipientPhone = "09120000001",
                             Status = 0,
                             TotalAmount = 500000m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -651,7 +651,7 @@ namespace Boolmify.Migrations
                             RecipientPhone = "09120000002",
                             Status = 1,
                             TotalAmount = 750000m,
-                            UserId = 3
+                            UserId = 2
                         },
                         new
                         {
@@ -665,7 +665,7 @@ namespace Boolmify.Migrations
                             RecipientPhone = "09120000003",
                             Status = 2,
                             TotalAmount = 1200000m,
-                            UserId = 4
+                            UserId = 1002
                         },
                         new
                         {
@@ -679,7 +679,7 @@ namespace Boolmify.Migrations
                             RecipientPhone = "09120000004",
                             Status = 3,
                             TotalAmount = 300000m,
-                            UserId = 5
+                            UserId = 1003
                         });
                 });
 
@@ -1090,6 +1090,7 @@ namespace Boolmify.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TransactionId"));
 
                     b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("CreatedAt")

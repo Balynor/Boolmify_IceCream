@@ -182,3 +182,4 @@
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/Boolmify.pdb
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/Boolmify.genruntimeconfig.cache
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/ref/Boolmify.dll
+/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Bogus.dll

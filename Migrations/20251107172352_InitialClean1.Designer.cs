@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Boolmify.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20251004152506_InitialCreate4")]
-    partial class InitialCreate4
+    [Migration("20251107172352_InitialClean1")]
+    partial class InitialClean1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -156,12 +156,12 @@ namespace Boolmify.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
-                    b.Property<int>("USerId")
+                    b.Property<int>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("CartId");
 
-                    b.HasIndex("USerId");
+                    b.HasIndex("UserId");
 
                     b.ToTable("Carts");
                 });
@@ -510,9 +510,6 @@ namespace Boolmify.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("DeviceId")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("ExpiresAt")
                         .HasColumnType("datetime2");
 
@@ -523,9 +520,6 @@ namespace Boolmify.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
-
-                    b.Property<string>("Purpose")
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("OtpTokenId");
 
@@ -582,7 +576,7 @@ namespace Boolmify.Migrations
                     b.Property<DateTime>("CreateAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("DeliveryDate")
+                    b.Property<DateTime?>("DeliveryDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
@@ -646,7 +640,7 @@ namespace Boolmify.Migrations
                             RecipientPhone = "09120000001",
                             Status = 0,
                             TotalAmount = 500000m,
-                            UserId = 2
+                            UserId = 1
                         },
                         new
                         {
@@ -660,7 +654,7 @@ namespace Boolmify.Migrations
                             RecipientPhone = "09120000002",
                             Status = 1,
                             TotalAmount = 750000m,
-                            UserId = 3
+                            UserId = 2
                         },
                         new
                         {
@@ -674,7 +668,7 @@ namespace Boolmify.Migrations
                             RecipientPhone = "09120000003",
                             Status = 2,
                             TotalAmount = 1200000m,
-                            UserId = 4
+                            UserId = 1002
                         },
                         new
                         {
@@ -688,7 +682,7 @@ namespace Boolmify.Migrations
                             RecipientPhone = "09120000004",
                             Status = 3,
                             TotalAmount = 300000m,
-                            UserId = 5
+                            UserId = 1003
                         });
                 });
 
@@ -967,7 +961,8 @@ namespace Boolmify.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReviewId"));
 
                     b.Property<string>("Comment")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -976,6 +971,9 @@ namespace Boolmify.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdateAt")
@@ -1040,7 +1038,8 @@ namespace Boolmify.Migrations
 
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -1058,6 +1057,63 @@ namespace Boolmify.Migrations
                     b.HasIndex("TicketId");
 
                     b.ToTable("TicketMessages");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.Wallet.Wallet", b =>
+                {
+                    b.Property<int>("WalletId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("WalletId"));
+
+                    b.Property<decimal>("Balance")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CraetedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("WalletId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Wallets");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.Wallet.WalletTransaction", b =>
+                {
+                    b.Property<int>("TransactionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TransactionId"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WalletId")
+                        .HasColumnType("int");
+
+                    b.HasKey("TransactionId");
+
+                    b.HasIndex("WalletId");
+
+                    b.ToTable("Transactions");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>
@@ -1197,7 +1253,7 @@ namespace Boolmify.Migrations
                 {
                     b.HasOne("Boolmify.Models.AppUser", "User")
                         .WithMany()
-                        .HasForeignKey("USerId")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1234,7 +1290,7 @@ namespace Boolmify.Migrations
                     b.HasOne("Boolmify.Models.ProductAddOn", "ProductAddOn")
                         .WithMany()
                         .HasForeignKey("ProductAddOnId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Boolmify.Models.ProductAddOn", null)
@@ -1551,6 +1607,28 @@ namespace Boolmify.Migrations
                     b.Navigation("Ticket");
                 });
 
+            modelBuilder.Entity("Boolmify.Models.Wallet.Wallet", b =>
+                {
+                    b.HasOne("Boolmify.Models.AppUser", "User")
+                        .WithOne("Wallet")
+                        .HasForeignKey("Boolmify.Models.Wallet.Wallet", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.Wallet.WalletTransaction", b =>
+                {
+                    b.HasOne("Boolmify.Models.Wallet.Wallet", "wallet")
+                        .WithMany("Transactions")
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("wallet");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<int>", null)
@@ -1617,6 +1695,8 @@ namespace Boolmify.Migrations
                     b.Navigation("Reviews");
 
                     b.Navigation("Tickets");
+
+                    b.Navigation("Wallet");
                 });
 
             modelBuilder.Entity("Boolmify.Models.Cart", b =>
@@ -1697,6 +1777,11 @@ namespace Boolmify.Migrations
             modelBuilder.Entity("Boolmify.Models.Ticket", b =>
                 {
                     b.Navigation("Messages");
+                });
+
+            modelBuilder.Entity("Boolmify.Models.Wallet.Wallet", b =>
+                {
+                    b.Navigation("Transactions");
                 });
 #pragma warning restore 612, 618
         }

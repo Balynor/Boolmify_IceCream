@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "fqkRyPhsvh0=",
+  "dgSpecHash": "eV3Gfpsu/1o=",
   "success": true,
   "projectFilePath": "/Users/mamali/RiderProjects/Boolmify/Boolmify/Boolmify.csproj",
   "expectedPackageFiles": [
@@ -8,6 +8,7 @@
     "/Users/mamali/.nuget/packages/automapper.extensions.microsoft.dependencyinjection/12.0.1/automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
     "/Users/mamali/.nuget/packages/azure.core/1.38.0/azure.core.1.38.0.nupkg.sha512",
     "/Users/mamali/.nuget/packages/azure.identity/1.11.4/azure.identity.1.11.4.nupkg.sha512",
+    "/Users/mamali/.nuget/packages/bogus/35.5.1/bogus.35.5.1.nupkg.sha512",
     "/Users/mamali/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/mamali/.nuget/packages/ipe.smsir/1.2.7/ipe.smsir.1.2.7.nupkg.sha512",
     "/Users/mamali/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/9.0.8/microsoft.aspnetcore.authentication.jwtbearer.9.0.8.nupkg.sha512",
