@@ -16,6 +16,8 @@
     using Microsoft.EntityFrameworkCore;
     using Microsoft.IdentityModel.Tokens;
     using Microsoft.OpenApi.Models;
+    using Boolmify.Middleware;
+    using Boolmify.Hub;
     
     //Seed roles
   
@@ -65,7 +67,7 @@
     builder.Configuration
         .SetBasePath(Directory.GetCurrentDirectory())
         .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-        .AddUserSecrets<Program>(optional: true) // این خط مهمه
+        .AddUserSecrets<Program>(optional: true) 
         .AddEnvironmentVariables();
 
     builder.Services.AddDbContext<ApplicationDBContext>(options =>
@@ -158,7 +160,7 @@
     });
     var app = builder.Build();
 
-    app.MapHub<Boolmify.Hub.NotificationsHub>("/hubs/notifications");
+    app.MapHub<NotificationsHub>("/hubs/notifications");
     // Seed roles & admin
     using (var scope = app.Services.CreateScope())
     {
@@ -174,7 +176,7 @@
 
     app.UseHttpsRedirection();
     app.UseStaticFiles();
-    app.UseMiddleware<Boolmify.Middleware.ErrorHandlingMiddleware>();
+    app.UseMiddleware<ErrorHandlingMiddleware>();
     app.UseAuthentication();
     app.UseAuthorization();
     app.MapControllers();

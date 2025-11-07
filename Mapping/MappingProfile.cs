@@ -29,7 +29,7 @@
             CreateMap<Notification, NotificationDto>()
                 .ForMember(d => d.Type, opt => opt.MapFrom(s => s.Type.ToString()));
 
-// ✅ Wallet mapping
+            // ✅ Wallet mapping
             CreateMap<Wallet, WalletDto>()
                 .ForMember(dest => dest.Balance, opt => opt.MapFrom(src => src.Balance))
                 .ForMember(dest => dest.Transactions, opt => opt.MapFrom(src => src.Transactions));
@@ -120,10 +120,10 @@
             CreateMap<Review, ReviewDto>()
                 .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.User.UserName));
 
-// CreateReviewDto → Review
+            // CreateReviewDto → Review
             CreateMap<CreateReviewDto, Review>();
 
-// UpdateReviewDto → Review
+            // UpdateReviewDto → Review
             CreateMap<UpdateReviewDto, Review>()
                 .ForMember(dest => dest.ReviewId, opt => opt.Ignore());
 

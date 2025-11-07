@@ -1,14 +1,18 @@
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/appsettings.Development.json
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/appsettings.json
+/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Boolmify.staticwebassets.runtime.json
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Boolmify.staticwebassets.endpoints.json
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Boolmify
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Boolmify.deps.json
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Boolmify.runtimeconfig.json
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Boolmify.dll
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Boolmify.pdb
+/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/AutoMapper.dll
+/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Azure.Core.dll
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Azure.Identity.dll
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Humanizer.dll
+/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/IPE.SmsIrClient.dll
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Microsoft.AspNetCore.Cryptography.Internal.dll
 /Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
@@ -161,6 +165,7 @@
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/Boolmify.csproj.CoreCompileInputs.cache
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/Boolmify.MvcApplicationPartsAssemblyInfo.cs
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/Boolmify.MvcApplicationPartsAssemblyInfo.cache
+/Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/Boolmify.sourcelink.json
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/scopedcss/bundle/Boolmify.styles.css
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/staticwebassets.build.json
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/staticwebassets.development.json
@@ -177,8 +182,3 @@
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/Boolmify.pdb
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/Boolmify.genruntimeconfig.cache
 /Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/ref/Boolmify.dll
-/Users/mamali/RiderProjects/Boolmify/Boolmify/obj/Debug/net9.0/Boolmify.sourcelink.json
-/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/AutoMapper.dll
-/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/AutoMapper.Extensions.Microsoft.DependencyInjection.dll
-/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/Boolmify.staticwebassets.runtime.json
-/Users/mamali/RiderProjects/Boolmify/Boolmify/bin/Debug/net9.0/IPE.SmsIrClient.dll

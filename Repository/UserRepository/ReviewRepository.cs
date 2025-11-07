@@ -3,8 +3,10 @@
     using Boolmify.Data;
     using Boolmify.Dtos.Review;
     using Boolmify.Helper;
+    using Boolmify.Interfaces;
     using Boolmify.Interfaces.USerService;
     using Boolmify.Models;
+    using Microsoft.AspNetCore.SignalR;
     using Microsoft.EntityFrameworkCore;
 
     namespace Boolmify.Repository.UserRepository;
@@ -13,8 +15,9 @@
     {
         private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
+        private readonly INotificationService _notifService;
 
-        public ReviewRepository(ApplicationDBContext context, IMapper mapper)
+        public ReviewRepository(ApplicationDBContext context, IMapper mapper ,  INotificationService notifService)
         {
             _context = context;
             _mapper = mapper;
@@ -49,6 +52,13 @@
 
             await _context.Reviews.AddAsync(review);
             await _context.SaveChangesAsync();
+            
+            await _notifService.CreateAsync(
+                userId: 0,
+                title: "نظر جدید ثبت شد",
+                message: $"کاربر {userId} نظری برای محصول #{review.ProductId} ارسال کرده است.",
+                type: NotificationType.ReviewStatusChanged
+            );
             return _mapper.Map<ReviewDto>(review);
         }
 
@@ -75,9 +85,15 @@
             review.Comment = dto.Comment;
             review.UpdateAt = DateTime.Now;
             review.Status = ReviewStatus.Pending;
-
-
+            
             await _context.SaveChangesAsync();
+            
+            await _notifService.CreateAsync(
+                userId: 0,
+                title: "ویرایش نظر کاربر",
+                message: $"کاربر {userId} نظر خود را برای محصول #{review.ProductId} ویرایش کرده است.",
+                type: NotificationType.ReviewStatusChanged
+            );
 
             return _mapper.Map<ReviewDto>(review);
         }
@@ -92,6 +108,14 @@
 
             _context.Reviews.Remove(review);
             await _context.SaveChangesAsync();
+            
+            await _notifService.CreateAsync(
+                userId: 0,
+                title: "حذف نظر",
+                message: $"کاربر {userId} نظر خود را برای محصول #{review.ProductId} حذف کرد.",
+                type: NotificationType.ReviewStatusChanged
+            );
+            
             return true;
         }
     }

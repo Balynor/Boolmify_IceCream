@@ -15,6 +15,45 @@
         private readonly ApplicationDBContext  _context;
         private readonly IMapper _mapper;
         private readonly IHubContext<NotificationsHub>  _hub;
+
+        private (string Title, string Message) GetNotifMessage(NotificationType type)
+        {
+            return type switch
+            {
+                NotificationType.GeneralMessage =>
+                    ("پیام سیستم", "پیام جدیدی از طرف مدیریت دریافت کرده‌اید."),
+
+                NotificationType.PaymentSucceeded =>
+                    ("پرداخت موفق", "پرداخت شما با موفقیت انجام شد. از خرید شما سپاسگزاریم."),
+
+                NotificationType.PaymentFailed =>
+                    ("پرداخت ناموفق", "پرداخت شما با خطا مواجه شد. لطفاً مجدداً تلاش کنید یا با پشتیبانی تماس بگیرید."),
+
+                NotificationType.OrderCreated =>
+                    ("سفارش جدید", "سفارش شما با موفقیت ثبت شد و در حال بررسی است."),
+
+                NotificationType.OrderStatusChanged =>
+                    ("تغییر وضعیت سفارش", "وضعیت سفارش شما به‌روزرسانی شد. لطفاً جزئیات را بررسی کنید."),
+
+                NotificationType.OrderShipped =>
+                    ("سفارش ارسال شد", "سفارش شما ارسال گردید و به‌زودی تحویل داده خواهد شد."),
+
+                NotificationType.OrderDelivered =>
+                    ("تحویل سفارش", "سفارش شما با موفقیت تحویل داده شد. از اعتماد شما سپاسگزاریم."),
+
+                NotificationType.OrderCancelled =>
+                    ("لغو سفارش", "سفارش شما لغو شد. در صورت بروز مشکل با پشتیبانی تماس بگیرید."),
+
+                NotificationType.TicketStatusChanged =>
+                    ("پشتیبانی", "پیام جدیدی در تیکت پشتیبانی شما ثبت شده است."),
+
+                NotificationType.ReviewStatusChanged =>
+                    ("وضعیت نظر", "نظر شما بررسی و وضعیت آن به‌روزرسانی شد."),
+
+                _ => ("پیام سیستم", "اعلان جدیدی از سیستم دریافت شده است.")
+            };
+            
+        }
         public NotificationRepository(ApplicationDBContext context, IMapper mapper , IHubContext<NotificationsHub> hub)
         {
             _context = context;
@@ -70,7 +109,7 @@
             _context.Notifications.Add(not);
             await _context.SaveChangesAsync();
             
-            await _hub.Clients.User(userId.ToString()).SendAsync("NotificationRecived", new
+            await _hub.Clients.User(userId.ToString()).SendAsync("ReceiveNotification", new
             {
                 not.NotificationId,
                 not.Title,

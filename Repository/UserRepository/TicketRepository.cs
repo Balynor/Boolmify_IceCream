@@ -83,12 +83,18 @@
             };
             _context.TicketMessages.Add(message);
             await _context.SaveChangesAsync();
-            await _notifService.CreateAsync(            userId: userId,
-                title: "Peyam be ticket ezafe shod",
-                message: $"Peyam jadid be ticket '{ticket.Subject}' ezafe shod.",
+            await _notifService.CreateAsync(
+                userId: userId,
+                title: "پیام جدید در تیکت شما",
+                message: $"پیام جدیدی به تیکت '{ticket.Subject}' اضافه شد.",
                 type: NotificationType.TicketStatusChanged
             );
-
+            await _notifService.CreateAsync(
+                userId: 0,
+                title:"تیکت جدید یا پاسخ جدید",
+                message : $"کاربر {userId} پیامی جدید در تیکت '{ticket.Subject}' ارسال کرده است.",
+                type: NotificationType.TicketStatusChanged
+            );
             return message.TicketMessageId;
         }
     }

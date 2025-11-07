@@ -38,7 +38,7 @@
         {
            var phone = NormalizePhone(dto.Phone);
            var now = DateTime.Now;
-           // rate limit: حداقل ۶۰ ثانیه فاصله بین درخواست‌ها
+           // rate limit: حداقل ۱۰ ثانیه فاصله بین درخواست‌ها
            var last = await _context.OtpTokens.Where(x => x.Phone == phone && !x.IsUsed)
                .OrderByDescending(x => x.CreatedAt).FirstOrDefaultAsync();
            if (last != null && last.ExpiresAt > now)

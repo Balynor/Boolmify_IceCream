@@ -62,7 +62,7 @@
 
         public async Task<PaymentDto?> VerifyPaymentAsync(int orderId, string transactionId, bool isSuccess, string? message = null)
         {
-           var payment = await _context.Payments.FirstOrDefaultAsync(o => o.OrderId == orderId);
+           var payment = await _context.Payments.Include(p=>p.Order).FirstOrDefaultAsync(o => o.OrderId == orderId);
            if (payment == null) return null;
            if (isSuccess)
            {
@@ -70,28 +70,32 @@
                payment.TransactionId = transactionId;
                payment.PaidAt = DateTime.Now;
                payment.GatewayMessage = message ?? "Payment successful";
-               await _notifService.CreateAsync(
-                   userId: payment.Order.UserId,
-                   title: "پرداخت موفق",
-                   message: $"پرداخت سفارش #{payment.OrderId} با موفقیت انجام شد.",
-                   type: NotificationType.PaymentSucceeded,
-                   orderId: payment.OrderId
-               );
            }
            else
            {
                payment.Status = PaymentStatus.Failed;
                payment.TransactionId = transactionId;
                payment.GatewayMessage = message ?? "Payment failed";
-               await _notifService.CreateAsync(
-                   userId: payment.Order.UserId,
-                   title: "پرداخت ناموفق",
-                   message: $"پرداخت سفارش #{payment.OrderId} کامل نشد. لطفاً مجدداً تلاش کنید.",
-                   type: NotificationType.PaymentFailed,
-                   orderId: payment.OrderId
-               );
            }
            await _context.SaveChangesAsync();
+           await _notifService.CreateAsync(
+               userId: payment.Order.UserId,
+               title: isSuccess ? "پرداخت موفق" : "پرداخت ناموفق",
+               message: isSuccess
+                   ? $"پرداخت سفارش #{payment.OrderId} با موفقیت انجام شد."
+                   : $"پرداخت سفارش #{payment.OrderId} کامل نشد. لطفاً مجدداً تلاش کنید.",
+               type: isSuccess ? NotificationType.PaymentSucceeded : NotificationType.PaymentFailed,
+               orderId: payment.OrderId
+           );
+           
+           await _notifService.CreateAsync(
+               userId: 0,
+               title: isSuccess ? "پرداخت موفق کاربر" : "پرداخت ناموفق کاربر",
+               message: $"کاربر با شناسه {payment.Order.UserId} تراکنش مربوط به سفارش #{payment.OrderId} را انجام داد ({(isSuccess ? "موفق" : "ناموفق")}).",
+               type: isSuccess ? NotificationType.PaymentSucceeded : NotificationType.PaymentFailed,
+               orderId: payment.OrderId
+           );
+           
            return _mapper.Map<PaymentDto>(payment);
         }
     }

@@ -55,7 +55,16 @@
           await _context.Orders.AddAsync(order);
           cart.Items.Clear();
           await _context.SaveChangesAsync();
-          await _notifService.CreateAsync(userId: userId,
+          
+          await _notifService.CreateAsync(
+              userId: userId,
+              title: "سفارش شما ثبت شد",
+              message: $"سفارش #{order.OrderId} با مبلغ {order.FinalAmouont:n0} ثبت شد.",
+              type: NotificationType.OrderCreated,
+              orderId: order.OrderId);
+          
+          await _notifService.CreateAsync(
+              userId: 0,
               title: "سفارش شما ثبت شد",
               message: $"سفارش #{order.OrderId} با مبلغ {order.FinalAmouont:n0} ثبت شد.",
               type: NotificationType.OrderCreated,

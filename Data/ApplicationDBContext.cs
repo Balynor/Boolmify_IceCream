@@ -17,11 +17,6 @@
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
-           
-
-
-
-
 //seed data
             builder.Entity<Order>().HasData(
                 new Order
